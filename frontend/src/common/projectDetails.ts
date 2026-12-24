@@ -9,8 +9,8 @@ export interface ProjectDetail {
     title: { en: string; zh: string };
     text: { en: string; zh: string };
     link?: { label: string; url: string };
-    /** A 4:3 capture on S3, listed in scripts/sync-media.mjs. */
-    image?: { path: string; alt: { en: string; zh: string } };
+    /** A 4:3 capture in src/assets/projects. */
+    image?: { name: string; alt: { en: string; zh: string } };
   }>;
   stack: string[];
   repository?: string;
@@ -38,7 +38,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
         },
         link: { label: "berli.app", url: BerliLink.url },
         image: {
-          path: "projects/berli/people",
+          name: "berli-people",
           alt: {
             en: "BERLi for People home page, with the product dashboard: contracts, employees, clients, workload and a calendar",
             zh: "BERLi for People 首页，展示产品仪表盘：合同、员工、客户、工作量与日历",
@@ -56,7 +56,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
           url: "https://www.berli.app/en/berli/edu",
         },
         image: {
-          path: "projects/berli/edu",
+          name: "berli-edu",
           alt: {
             en: "BERLi for Edu home page: Learning is better with a friend, with illustrated cats",
             zh: "BERLi for Edu 首页：Learning is better with a friend，配有猫咪插画",

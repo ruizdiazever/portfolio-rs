@@ -3,7 +3,7 @@ import Layout from "$lib/layouts/Layout.astro";
 import { Icon } from "astro-icon/components";
 import { getLocale } from "@paraglide/runtime";
 import * as m from "@paraglide/messages.js";
-import Media from "$lib/components/common/Media.astro";
+import Capture from "$lib/components/projects/Capture.astro";
 import { projectDetails } from "$lib/common/projectDetails";
 
 interface Props {
@@ -75,17 +75,10 @@ const locale = getLocale();
                         </a>
                     )}
                     {section.image && (
-                        <div data-capture class="mt-5">
-                            <Media
-                                path={section.image.path}
-                                widths={[800, 1600]}
-                                width={800}
-                                height={600}
-                                sizes="(min-width: 768px) 680px, 100vw"
-                                alt={section.image.alt[locale]}
-                                class="w-full rounded-lg border"
-                            />
-                        </div>
+                        <Capture
+                            name={section.image.name}
+                            alt={section.image.alt[locale]}
+                        />
                     )}
                 </section>
             ))
@@ -119,13 +112,3 @@ const locale = getLocale();
         }
     </article>
 </Layout>
-
-<script>
-    // A capture that is not on S3 yet leaves no broken frame behind.
-    for (const capture of document.querySelectorAll<HTMLElement>("[data-capture]")) {
-        const image = capture.querySelector("img");
-        const hide = () => (capture.hidden = true);
-        if (image?.complete && image.naturalWidth === 0) hide();
-        image?.addEventListener("error", hide);
-    }
-</script>

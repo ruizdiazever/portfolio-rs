@@ -179,31 +179,16 @@ test("the contact email is only put together on request", async ({
   await expect(link).toHaveText(/^[^@\s]+@[^@\s]+$/);
 });
 
-test.describe("BERLi captures", () => {
-  const capture = "https://s3.berli.app/portfolio/v1/projects/berli/**";
-
-  test("shows both products", async ({ page }) => {
-    await page.route(capture, (route) =>
-      route.fulfill({
-        contentType: "image/svg+xml",
-        body: '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"/>',
-      }),
-    );
-    await page.goto("/en/projects/berli-system");
-    for (const name of ["BERLi for People", "BERLi for Edu"]) {
-      await expect(page.getByRole("heading", { name })).toBeVisible();
-      const image = page.getByAltText(new RegExp(name));
-      await image.scrollIntoViewIfNeeded();
-      await expect(image).toBeVisible();
-    }
-  });
-
-  test("hides a capture that does not load", async ({ page }) => {
-    await page.route(capture, (route) => route.fulfill({ status: 404 }));
-    await page.goto("/en/projects/berli-system");
-    await page.locator("footer").scrollIntoViewIfNeeded();
-    await expect(page.locator("[data-capture]:visible")).toHaveCount(0);
-  });
+test("the BERLi page shows a capture of both products", async ({ page }) => {
+  await page.goto("/en/projects/berli-system");
+  for (const name of ["BERLi for People", "BERLi for Edu"]) {
+    await expect(page.getByRole("heading", { name })).toBeVisible();
+    const image = page.getByAltText(new RegExp(name));
+    await image.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => image.evaluate((element) => (element as HTMLImageElement).naturalWidth))
+      .toBeGreaterThan(0);
+  }
 });
 
 test("the browser records the article visit", async ({ page }) => {
