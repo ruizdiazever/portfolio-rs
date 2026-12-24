@@ -20,7 +20,6 @@ pub mod common {
 pub mod redis {
     pub mod feedback;
     pub mod models;
-    pub mod scrub;
     pub mod visualizations;
 }
 
