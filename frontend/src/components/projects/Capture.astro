@@ -1,0 +1,39 @@
+---
+interface Props {
+    /** File name in src/assets/projects, without the width and extension. */
+    name: string;
+    alt: string;
+}
+
+const { name, alt } = Astro.props;
+
+const files = import.meta.glob<string>("/src/assets/projects/*.{avif,webp}", {
+    eager: true,
+    query: "?url",
+    import: "default",
+});
+
+const url = (width: number, format: "avif" | "webp") => {
+    const file = files[`/src/assets/projects/${name}-${width}.${format}`];
+    if (!file) throw new Error(`Missing capture ${name}-${width}.${format}`);
+    return file;
+};
+const srcset = (format: "avif" | "webp") =>
+    `${url(800, format)} 800w, ${url(1600, format)} 1600w`;
+const sizes = "(min-width: 768px) 680px, 100vw";
+---
+
+<picture>
+    <source type="image/avif" srcset={srcset("avif")} sizes={sizes} />
+    <img
+        src={url(800, "webp")}
+        srcset={srcset("webp")}
+        sizes={sizes}
+        alt={alt}
+        width="800"
+        height="600"
+        loading="lazy"
+        decoding="async"
+        class="mt-5 w-full rounded-lg border"
+    />
+</picture>

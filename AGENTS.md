@@ -97,8 +97,8 @@ test when behavior has a user-visible contract. Use a free port for local runs; 
 - URL builders are request-scoped. Never capture the locale at module load.
 - Static JSON is validated once and cached. Do not re-parse it for every call.
 - Requests for content come from S3. `public/` is only for root-level files. Game
-  capsules are the one content-image exception, served by Steam's CDN and
-  allowlisted in the CSP.
+  capsules come from Steam's CDN and project captures ship with the build;
+  those are the only exceptions. The CSP allowlists the external hosts.
 - The feedback dialog is a native `<dialog>` with `showModal()`, `autofocus`,
   `closedby` and a backdrop. Do not reintroduce a focus trap or `role="dialog"`.
 - `light-dark()` tokens and the `<meta name="color-scheme">` element own the
@@ -230,6 +230,8 @@ commit a real secret. `.env.template` files are safe examples.
 Originals live in `frontend/media-src/`. Generated AVIF, WebP and PNG files are
 published to `s3.berli.app/portfolio/v1` by `pnpm -C frontend media:sync`; the
 build never reads originals. Reference content with `<Media>` or `media()`.
+Project captures are the exception: `src/assets/projects/` holds them already
+optimized, and the build ships them with the site.
 Game capsules are referenced directly from Steam's CDN; do not copy them into
 the media source tree.
 
