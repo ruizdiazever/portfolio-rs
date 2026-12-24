@@ -36,12 +36,12 @@
         "Ever Ruiz Diaz",
         "Community"
       ],
-      "pinned": true,
+      "pinned": false,
       "active": true,
       "url": "/blog/organizations-using-rust",
       "description": {
-        "en": "A short poem, then a field guide to the companies and foundations investing in Rust.",
-        "zh": "一首短诗，以及一份使用 Rust 的公司与基金会清单。"
+        "en": "A field guide to the companies and foundations investing in Rust, and a short poem to close.",
+        "zh": "一份使用 Rust 的公司与基金会清单，最后附上一首短诗。"
       },
       "readTime": 3,
       "tags": [

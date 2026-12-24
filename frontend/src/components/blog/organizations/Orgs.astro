@@ -2,6 +2,7 @@
 import Post from "$lib/components/common/Post.astro";
 import Table from "$lib/components/blog/organizations/table.svelte";
 import TableDescription from "$lib/components/blog/organizations/tableDescription.svelte";
+import { getOrganizations } from "$lib/common/getOrgs";
 import { getPost } from "$lib/common/getPostById";
 import { getLocale } from "@paraglide/runtime";
 import LinkPost from "$lib/components/common/LinkPost.astro";
@@ -42,7 +43,19 @@ const t = translations[getLocale() === "zh" ? "zh" : "en"];
     date={post.date}
 >
     <div class="w-full">
-        <h2 id="tomorrow" class="blog-content-title">
+        <TableDescription />
+        <Table client:idle data={getOrganizations().organizations} />
+        <h2 id="community" class="blog-content-title pt-6">
+            <a href="#community">{t.communityTitle}</a>
+        </h2>
+        <p class="blog-content-paragraph">
+            {t.communityText}
+            <LinkPost
+                url="https://github.com/ruizdiazever/portfolio-rs/blob/main/frontend/src/assets/organizations.json"
+                title="GitHub Repository"
+            />.
+        </p>
+        <h2 id="tomorrow" class="blog-content-title pt-6">
             <a href="#tomorrow">{t.tomorrowTitle}</a>
         </h2>
         <p class="blog-content-paragraph">
@@ -62,18 +75,6 @@ const t = translations[getLocale() === "zh" ? "zh" : "en"];
                     ),
                 )
             }
-        </p>
-        <TableDescription />
-        <Table client:idle />
-        <h2 id="community" class="blog-content-title pt-6">
-            <a href="#community">{t.communityTitle}</a>
-        </h2>
-        <p class="blog-content-paragraph">
-            {t.communityText}
-            <LinkPost
-                url="https://github.com/ruizdiazever/portfolio-rs/blob/main/frontend/src/assets/organizations.json"
-                title="GitHub Repository"
-            />.
         </p>
     </div>
 </Post>

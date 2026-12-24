@@ -25,6 +25,8 @@ export interface ActivityOverview {
     issues: number;
     reviews: number;
     repositories: ActivityRepository[];
+    /** The yearly total counts private work the breakdown cannot show. */
+    includesPrivate: boolean;
 }
 
 export interface GitHubContributionsResponse {

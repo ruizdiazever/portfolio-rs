@@ -69,9 +69,13 @@ test.describe("home", () => {
     const headings = (await page.locator("main h2").allTextContents()).map(
       (heading) => heading.trim(),
     );
-    expect(headings.indexOf("Daily tools")).toBeLessThan(
-      headings.indexOf("Writing"),
-    );
+    expect(headings.slice(0, 5)).toEqual([
+      "Selected work",
+      "Experience",
+      "Writing",
+      "Daily tools",
+      "Questions",
+    ]);
     await expect(
       page.getByRole("link", { name: "Zed editor" }),
     ).toHaveAttribute("href", "https://zed.dev");

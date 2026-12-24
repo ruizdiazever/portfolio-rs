@@ -1,5 +1,5 @@
 use crate::common::extra_data::get_extra_data;
-use crate::common::ip::{get_client_ip, MetadataSession};
+use crate::common::ip::get_client_ip;
 use crate::common::send_feedback::send_feedback;
 use crate::redis::feedback::{save_feedback_to_redis, Output};
 use crate::redis::models::Payload;
@@ -32,17 +32,17 @@ async fn post_feedback(
         return Err(Error::TooManyRequests);
     }
 
-    let meta = &MetadataSession {
-        user_agent,
-        ip_address,
-    };
-
-    let extra_data = get_extra_data(&ctx.ctx, &ctx.env.ipinfo_token, meta).await?;
+    let extra_data = get_extra_data(&user_agent)?;
     let result_redis = save_feedback_to_redis(&ctx, payload.clone(), extra_data.clone()).await?;
 
-    if let Err(error) = send_feedback(&ctx.env, &payload, &extra_data).await {
-        tracing::error!("Feedback saved but email delivery failed: {error:?}");
-    }
+    // Redis already has the feedback. A slow mail server must not turn a saved
+    // message into a timeout that asks the reader to send it again.
+    let env = ctx.env.clone();
+    tokio::spawn(async move {
+        if let Err(error) = send_feedback(&env, &payload, &extra_data).await {
+            tracing::error!("Feedback saved but email delivery failed: {error:?}");
+        }
+    });
 
     Ok(Json(Output {
         success: result_redis.success,

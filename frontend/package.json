@@ -23,12 +23,14 @@
     "@astrojs/mdx": "^8.1.4",
     "@astrojs/node": "^11.1.12",
     "@astrojs/svelte": "9.1.4",
+    "@fontsource/inter": "^5.3.2",
     "@tanstack/table-core": "^8.21.3",
     "astro": "^7.4.10",
     "astro-icon": "^1.2.0",
     "lucide": "^1.73.0",
     "mdast-util-to-string": "^4.0.0",
     "morphicons": "^2.0.2",
+    "pdfkit": "^0.21.0",
     "reading-time": "^1.5.0",
     "rehype-class-names": "^2.0.0",
     "satori-astro": "^0.4.1",
@@ -46,6 +48,7 @@
     "@playform/compress": "0.2.5",
     "@playwright/test": "^1.65.0",
     "@tailwindcss/vite": "^4.3.5",
+    "@types/pdfkit": "^0.17.7",
     "bits-ui": "^2.20.6",
     "clsx": "^2.1.1",
     "shiki": "^3.23.0",
@@ -62,7 +65,11 @@
       "sharp"
     ],
     "overrides": {
-      "satori": "0.63.2"
+      "satori": "0.63.2",
+      "svgo": "^4.1.0",
+      "fflate": "^0.7.5",
+      "terser": "^5.51.3",
+      "@playform/compress>sharp": "^0.35.5"
     }
   },
   "packageManager": "pnpm@10.26.1"

@@ -124,6 +124,36 @@ async function openFeedbackDialog(page: Page) {
   }).toPass({ timeout: 20_000 });
 }
 
+test("the 404 page and the article back link keep the language", async ({
+  page,
+}) => {
+  await page.goto("/zh/this-page-does-not-exist");
+  await expect(page.getByRole("link", { name: "回到首页" })).toHaveAttribute(
+    "href",
+    "/zh",
+  );
+
+  await page.goto("/zh/blog/portfolio-wasm");
+  await expect(page.locator("#back-button a")).toHaveAttribute("href", "/zh");
+});
+
+test("the browser records the article visit", async ({ page }) => {
+  const id = "9a5f3584-5a8a-4c22-8460-2d775d54d89b";
+  let body: unknown;
+  await page.route("**/api/visit", (route) => {
+    body = route.request().postDataJSON();
+    return route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ success: true, visits: 41 }),
+    });
+  });
+
+  await page.goto("/en/blog/portfolio-wasm");
+  await expect(page.locator("[data-post-views]")).toHaveText("41");
+  expect(body).toEqual({ project_id: id });
+});
+
 test.describe("feedback", () => {
   test("validates and submits feedback", async ({ page }) => {
     await page.route("**/api/feedback", (route) =>
@@ -144,6 +174,12 @@ test.describe("feedback", () => {
     ).toBeVisible();
     await expect(dialog.getByLabel("Feedback")).toBeVisible();
 
+    await dialog.getByRole("button", { name: "Submit" }).click();
+    await expect(
+      dialog.getByText("Enter your feedback before submitting."),
+    ).toBeVisible();
+
+    await dialog.getByRole("textbox").fill("   ");
     await dialog.getByRole("button", { name: "Submit" }).click();
     await expect(
       dialog.getByText("Enter your feedback before submitting."),

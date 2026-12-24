@@ -13,26 +13,24 @@ pub fn get_client_ip(headers: &HeaderMap, peer: IpAddr) -> String {
         return peer.to_string();
     }
 
-    if let Some(forwarded) = headers.get("Forwarded") {
-        if let Ok(forwarded) = forwarded.to_str() {
-            for part in forwarded.split(',') {
-                for parameter in part.split(';') {
-                    if let Some(value) = parameter.trim().strip_prefix("for=") {
-                        if let Some(ip) = parse_ip(value) {
-                            return ip.to_string();
-                        }
-                    }
-                }
-            }
-        }
-    }
+    // Each proxy appends the address it saw, so the last public entry is the
+    // one our own edge wrote. Anything before it is client input, and the
+    // edge does not rewrite `Forwarded`, so that header is never read.
+    let chain: Vec<IpAddr> = headers
+        .get_all("X-Forwarded-For")
+        .iter()
+        .filter_map(|value| value.to_str().ok())
+        .flat_map(|value| value.split(','))
+        .filter_map(parse_ip)
+        .collect();
 
-    if let Some(forwarded_for) = headers.get("X-Forwarded-For") {
-        if let Ok(forwarded_for) = forwarded_for.to_str() {
-            if let Some(ip) = forwarded_for.split(',').find_map(parse_ip) {
-                return ip.to_string();
-            }
-        }
+    if let Some(ip) = chain
+        .iter()
+        .rev()
+        .find(|ip| !is_trusted_proxy(**ip))
+        .or(chain.last())
+    {
+        return ip.to_string();
     }
 
     peer.to_string()
@@ -80,17 +78,24 @@ mod tests {
     }
 
     #[test]
-    fn forwarded_header_wins_for_a_trusted_proxy() {
+    fn forwarded_header_is_never_trusted() {
         let headers = headers(&[
             ("Forwarded", "for=203.0.113.7;proto=https"),
             ("X-Forwarded-For", "198.51.100.9"),
         ]);
 
-        assert_eq!(get_client_ip(&headers, proxy()), "203.0.113.7");
+        assert_eq!(get_client_ip(&headers, proxy()), "198.51.100.9");
     }
 
     #[test]
-    fn x_forwarded_for_is_the_fallback() {
+    fn client_supplied_forwarded_for_entries_are_ignored() {
+        let headers = headers(&[("X-Forwarded-For", "203.0.113.99, 198.51.100.9")]);
+
+        assert_eq!(get_client_ip(&headers, proxy()), "198.51.100.9");
+    }
+
+    #[test]
+    fn private_proxy_hops_are_skipped() {
         let headers = headers(&[("X-Forwarded-For", "198.51.100.9, 10.0.0.1")]);
 
         assert_eq!(get_client_ip(&headers, proxy()), "198.51.100.9");

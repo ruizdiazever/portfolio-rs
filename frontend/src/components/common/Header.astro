@@ -6,6 +6,7 @@ import { getLocale } from "@paraglide/runtime";
 import * as m from "@paraglide/messages.js";
 import MorphIcon from "morphicons/astro";
 import { Sun, Terminal } from "lucide";
+import { getUrls } from "$lib/common/urls";
 import { languageIcons } from "$lib/common/languageIcons";
 
 interface Props {
@@ -19,6 +20,14 @@ let showSeparator = false;
 function handleSeparatorChange(event: CustomEvent<{ show: boolean }>) {
     showSeparator = event.detail.show;
 }
+
+const urls = getUrls();
+const currentPath = Astro.url.pathname.replace(/\/+$/, "");
+const navLinks = [
+    { href: `${urls.home}#work`, label: m.work() },
+    { href: urls.articles, label: m.blog() },
+    { href: urls.cv, label: m.cv() },
+].map((link) => ({ ...link, current: link.href === currentPath }));
 
 const otherLocale = getLocale() === "en" ? "zh" : "en";
 const languageHref = Astro.url.pathname
@@ -52,6 +61,21 @@ const languageIcon = otherLocale === "zh" ? languageIcons.zh : languageIcons.en;
                     </p>
                 </a>
                 <div class="flex shrink-0 items-center">
+                    <ul class="mr-3 hidden items-center gap-x-5 text-sm font-medium md:flex">
+                        {
+                            navLinks.map((link) => (
+                                <li>
+                                    <a
+                                        href={link.href}
+                                        aria-current={link.current ? "page" : undefined}
+                                        class="text-muted-foreground transition-colors duration-150 ease-out hover:text-foreground aria-[current=page]:text-foreground"
+                                    >
+                                        {link.label}
+                                    </a>
+                                </li>
+                            ))
+                        }
+                    </ul>
                     <a
                         href={languageHref}
                         hreflang={otherLocale}

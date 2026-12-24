@@ -9,7 +9,7 @@
       "home": true,
       "url": "/projects/berli-system",
       "title": "BERLi",
-      "repository": "https://github.com/berli-app",
+      "repository": "",
       "description": {
         "en": "A modular work OS for teams: projects, timesheets, HR, and notes.",
         "zh": "面向团队的模块化工作操作系统：项目、工时、HR 与笔记。"

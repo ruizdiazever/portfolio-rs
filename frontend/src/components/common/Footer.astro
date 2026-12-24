@@ -12,6 +12,9 @@ const { wide = false } = Astro.props;
 
 const urls = getUrls();
 const links = [
+    { href: `${urls.home}#work`, label: m.work() },
+    { href: urls.articles, label: m.blog() },
+    { href: urls.cv, label: m.cv() },
     { href: urls.about, label: m.about() },
     { href: urls.contact, label: m.contact() },
     { href: urls.privacy, label: m.privacy() },

@@ -25,7 +25,6 @@ pub struct ConfigPortfolio {
     pub smtp_port: u16,
     pub smtp_username: String,
     pub smtp_password: String,
-    pub ipinfo_token: String,
 }
 
 impl fmt::Debug for ConfigPortfolio {
@@ -42,7 +41,6 @@ impl fmt::Debug for ConfigPortfolio {
             .field("smtp_port", &self.smtp_port)
             .field("smtp_username", &self.smtp_username)
             .field("smtp_password", &"<redacted>")
-            .field("ipinfo_token", &"<redacted>")
             .finish()
     }
 }
@@ -104,7 +102,6 @@ mod tests {
             smtp_port: 587,
             smtp_username: "test@example.com".into(),
             smtp_password: "secret".into(),
-            ipinfo_token: "token".into(),
         }
     }
 
@@ -126,7 +123,6 @@ mod tests {
         let rendered = format!("{config:?}");
         assert!(!rendered.contains("secret"));
         assert!(!rendered.contains("change-me"));
-        assert!(!rendered.contains("\"token\""));
         assert!(rendered.contains("<redacted>"));
     }
 }

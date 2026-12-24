@@ -148,7 +148,7 @@ test.describe("seo", () => {
     ).toHaveAttribute("href", "https://www.everdev.it/zh/sections/about");
     await expect(page.locator('meta[name="description"]')).toHaveAttribute(
       "content",
-      /tech lead|software engineer/i,
+      /senior backend engineer/i,
     );
     await expect(
       page.locator('meta[property="og:image"]').first(),

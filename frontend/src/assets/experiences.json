@@ -1,47 +1,236 @@
 {
   "entries": [
     {
-      "startDate": "2023-01-01",
+      "startDate": "2025-12-01",
       "endDate": null,
       "position": {
-        "en": "Tech Lead",
-        "zh": "技术主管"
+        "en": "Software Engineer",
+        "zh": "软件工程师",
+        "it": "Software Engineer",
+        "es": "Ingeniero de software"
       },
-      "company": "Anritsu",
-      "url": "https://www.anritsu.com/en-gb/",
+      "company": {
+        "en": "Renua",
+        "zh": "Renua",
+        "it": "Renua",
+        "es": "Renua"
+      },
+      "url": null,
+      "location": {
+        "en": "Rome, Italy",
+        "zh": "意大利罗马",
+        "it": "Roma, Italia",
+        "es": "Roma, Italia"
+      },
       "description": {
-        "en": "I design the REST and GraphQL interfaces behind M4, review code, and keep the platform workable across VMs and cloud. Those interfaces now serve three product lines.",
-        "zh": "负责 M4 背后的 REST 与 GraphQL 接口设计、代码评审，并让平台在虚拟机和云上都能稳定运行；这些接口目前服务三条产品线。"
+        "en": "I own the backend, infrastructure and architecture of an IoT product: API design, data pipelines and database modelling, on Linux servers I run and automate.",
+        "zh": "负责一款 IoT 产品的后端、基础设施与架构：API 设计、数据管道与数据库建模，并管理和自动化其 Linux 服务器。"
+      },
+      "highlights": {
+        "en": [
+          "Oversee backend development, infrastructure and architecture for an IoT product, from API design to data pipelines and database modelling.",
+          "Build a platform meant to be reliable and to scale, with Python, FastAPI, IoTDB, PostgreSQL and Redis.",
+          "Run Docker Swarm and GitHub Actions on Linux servers I administer and automate with Bash."
+        ],
+        "zh": [
+          "负责 IoT 产品的后端开发、基础设施与架构，涵盖 API 设计、数据管道与数据库建模。",
+          "使用 Python、FastAPI、IoTDB、PostgreSQL 与 Redis，构建可靠且易于扩展的平台。",
+          "在自己管理的 Linux 服务器上运行 Docker Swarm 与 GitHub Actions，并用 Bash 自动化。"
+        ],
+        "it": [
+          "Responsabile dello sviluppo backend, dell’infrastruttura e dell’architettura di un prodotto IoT: progettazione di API, pipeline di dati e modellazione del database.",
+          "Sviluppo di una piattaforma affidabile e scalabile con Python, FastAPI, IoTDB, PostgreSQL e Redis.",
+          "Gestione di Docker Swarm e GitHub Actions su server Linux che amministro e automatizzo con Bash."
+        ],
+        "es": [
+          "Responsable del desarrollo backend, la infraestructura y la arquitectura de un producto IoT: diseño de API, pipelines de datos y modelado de bases de datos.",
+          "Desarrollo de una plataforma fiable y escalable con Python, FastAPI, IoTDB, PostgreSQL y Redis.",
+          "Gestión de Docker Swarm y GitHub Actions en servidores Linux que administro y automatizo con Bash."
+        ]
       },
       "current": true
+    },
+    {
+      "startDate": "2023-01-01",
+      "endDate": "2025-11-30",
+      "position": {
+        "en": "Software Engineer",
+        "zh": "软件工程师",
+        "it": "Software Engineer",
+        "es": "Ingeniero de software"
+      },
+      "company": {
+        "en": "Anritsu",
+        "zh": "Anritsu",
+        "it": "Anritsu",
+        "es": "Anritsu"
+      },
+      "url": "https://www.anritsu.com/en-gb/",
+      "location": {
+        "en": "Rome, Italy",
+        "zh": "意大利罗马",
+        "it": "Roma, Italia",
+        "es": "Roma, Italia"
+      },
+      "description": {
+        "en": "I designed the REST and GraphQL interfaces behind M4, reviewed code, and kept the platform workable across VMs and cloud. Those interfaces serve three product lines.",
+        "zh": "负责 M4 背后的 REST 与 GraphQL 接口设计、代码评审，并让平台在虚拟机和云上都能稳定运行；这些接口服务三条产品线。"
+      },
+      "highlights": {
+        "en": [
+          "Designed, built and maintained the Python architecture and the REST and GraphQL interfaces behind M4, serving three product lines.",
+          "Integrated the APIs with Prometheus and Grafana.",
+          "Covered the code with unit tests and GitLab CI/CD, and automated Linux tasks with Python and Bash."
+        ],
+        "zh": [
+          "设计、开发并维护 M4 背后的 Python 架构以及 REST 与 GraphQL 接口，服务三条产品线。",
+          "将 API 与 Prometheus 和 Grafana 集成。",
+          "编写单元测试，使用 GitLab CI/CD，并用 Python 与 Bash 自动化 Linux 任务。"
+        ],
+        "it": [
+          "Progettazione, sviluppo e manutenzione dell’architettura Python e delle interfacce REST e GraphQL di M4, al servizio di tre linee di prodotto.",
+          "Integrazione delle API con Prometheus e Grafana.",
+          "Unit test e CI/CD con GitLab, automazione di attività Linux con Python e Bash."
+        ],
+        "es": [
+          "Diseño, desarrollo y mantenimiento de la arquitectura Python y de las interfaces REST y GraphQL de M4, al servicio de tres líneas de producto.",
+          "Integración de las API con Prometheus y Grafana.",
+          "Pruebas unitarias y CI/CD con GitLab, y automatización de tareas Linux con Python y Bash."
+        ]
+      },
+      "current": false
     },
     {
       "startDate": "2022-07-01",
       "endDate": "2022-12-31",
       "position": {
-        "en": "Senior Software Engineer",
-        "zh": "高级软件工程师"
+        "en": "Software Developer",
+        "zh": "软件开发工程师",
+        "it": "Software Developer",
+        "es": "Desarrollador de software"
       },
-      "company": "Italian Air Force",
+      "company": {
+        "en": "Italian Air Force",
+        "zh": "意大利空军",
+        "it": "Aeronautica Militare",
+        "es": "Fuerza Aérea Italiana"
+      },
       "url": "https://www.aeronautica.difesa.it/",
+      "location": {
+        "en": "Rome, Italy",
+        "zh": "意大利罗马",
+        "it": "Roma, Italia",
+        "es": "Roma, Italia"
+      },
       "description": {
         "en": "Modernized a weather system: moved a Flask API to FastAPI services, tripled throughput, halved latency, and made deploys simpler.",
         "zh": "改造气象系统：将 Flask API 迁移到 FastAPI 服务，吞吐量提升至约 3 倍、延迟降低约一半，同时让部署更简单。"
+      },
+      "highlights": {
+        "en": [
+          "Migrated a weather system from Flask to FastAPI services, tripling throughput and halving latency.",
+          "Developed microservices and automated tests, migrations and deployments."
+        ],
+        "zh": [
+          "将气象系统从 Flask 迁移到 FastAPI 服务，吞吐量提升至约 3 倍，延迟降低约一半。",
+          "开发微服务，并自动化测试、迁移与部署。"
+        ],
+        "it": [
+          "Migrazione di un sistema meteo da Flask a servizi FastAPI: throughput triplicato e latenza dimezzata.",
+          "Sviluppo di microservizi e automazione di test, migrazioni e deploy."
+        ],
+        "es": [
+          "Migración de un sistema meteorológico de Flask a servicios FastAPI: triple de rendimiento y mitad de latencia.",
+          "Desarrollo de microservicios y automatización de pruebas, migraciones y despliegues."
+        ]
       },
       "current": false
     },
     {
       "startDate": "2021-10-01",
-      "endDate": "2022-06-30",
+      "endDate": "2022-07-31",
       "position": {
         "en": "Software Developer",
-        "zh": "软件开发工程师"
+        "zh": "软件开发工程师",
+        "it": "Software Developer",
+        "es": "Desarrollador de software"
       },
-      "company": "Qi4M",
-      "url": "https://www.qi4m.com/",
+      "company": {
+        "en": "BE Consulting",
+        "zh": "BE Consulting",
+        "it": "BE Consulting",
+        "es": "BE Consulting"
+      },
+      "url": null,
+      "location": {
+        "en": "Rome, Italy",
+        "zh": "意大利罗马",
+        "it": "Roma, Italia",
+        "es": "Roma, Italia"
+      },
       "description": {
         "en": "Integrated ML components into Python workflows and built a Vue and Flask service for a client-facing product.",
         "zh": "把机器学习组件接入 Python 业务流程，并用 Vue 与 Flask 交付一套面向客户的服务。"
+      },
+      "highlights": {
+        "en": [
+          "Developed API services in Python with Flask and integrated them with data science workflows.",
+          "Improved the user experience of a client-facing Vue frontend."
+        ],
+        "zh": [
+          "使用 Python 与 Flask 开发 API 服务，并接入数据科学流程。",
+          "改进面向客户的 Vue 前端体验。"
+        ],
+        "it": [
+          "Sviluppo di servizi API in Python con Flask e integrazione con i flussi di data science.",
+          "Miglioramento della UX di un frontend Vue rivolto ai clienti."
+        ],
+        "es": [
+          "Desarrollo de servicios API en Python con Flask e integración con flujos de ciencia de datos.",
+          "Mejora de la UX de un frontend Vue orientado a clientes."
+        ]
+      },
+      "current": false
+    },
+    {
+      "startDate": "2020-07-01",
+      "endDate": "2021-08-01",
+      "position": {
+        "en": "Data Analyst",
+        "zh": "数据分析师",
+        "it": "Data Analyst",
+        "es": "Analista de datos"
+      },
+      "company": {
+        "en": "IBM",
+        "zh": "IBM",
+        "it": "IBM",
+        "es": "IBM"
+      },
+      "url": "https://www.ibm.com/",
+      "location": {
+        "en": "Buenos Aires, Argentina",
+        "zh": "阿根廷布宜诺斯艾利斯",
+        "it": "Buenos Aires, Argentina",
+        "es": "Buenos Aires, Argentina"
+      },
+      "description": {
+        "en": "Curated, organized and migrated data with Python.",
+        "zh": "使用 Python 进行数据整理、组织与迁移。"
+      },
+      "highlights": {
+        "en": [
+          "Curated, organized and migrated data with Python."
+        ],
+        "zh": [
+          "使用 Python 进行数据整理、组织与迁移。"
+        ],
+        "it": [
+          "Cura, organizzazione e migrazione di dati con Python."
+        ],
+        "es": [
+          "Curación, organización y migración de datos con Python."
+        ]
       },
       "current": false
     }

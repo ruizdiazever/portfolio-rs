@@ -5,11 +5,11 @@ use axum::{
     routing::get,
     Json, Router,
 };
-use reqwest::Client;
 use serde_json::json;
 use std::{net::SocketAddr, sync::Arc, time::Duration};
 use tower::{timeout::TimeoutLayer, ServiceBuilder};
 use tower_http::trace::TraceLayer;
+use uuid::Uuid;
 
 use crate::cfg::ConfigPortfolio;
 use crate::common::rate_limit::RateLimiter;
@@ -23,26 +23,22 @@ pub type Result<T, E = Error> = std::result::Result<T, E>;
 #[derive(Clone)]
 pub struct ApiContext {
     pub env: Arc<ConfigPortfolio>,
-    pub ctx: Client,
     pub redis_client: redis::Client,
     pub rate_limiter: RateLimiter,
+    /// Lives only in memory, so a stored visitor hash cannot be reversed by
+    /// hashing every possible address.
+    pub visitor_salt: Uuid,
 }
 
 pub async fn serve(config: ConfigPortfolio, redis_client: redis::Client) -> Result<(), Error> {
     let server = config.api_server_url.clone();
 
     let cors_layer = cors_config(&config)?;
-    let ctx = Client::builder()
-        .timeout(Duration::from_secs(5))
-        .connect_timeout(Duration::from_secs(3))
-        .user_agent(concat!("portfolio-api/", env!("CARGO_PKG_VERSION")))
-        .build()?;
-
     let api_context = ApiContext {
         env: Arc::new(config),
-        ctx,
         redis_client,
         rate_limiter: RateLimiter::default(),
+        visitor_salt: Uuid::new_v4(),
     };
 
     let app = api_router(api_context).layer(cors_layer);
@@ -141,11 +137,10 @@ mod tests {
                 smtp_port: 587,
                 smtp_username: "test@example.com".into(),
                 smtp_password: String::new(),
-                ipinfo_token: String::new(),
             }),
-            ctx: Client::new(),
             redis_client: redis::Client::open("redis://127.0.0.1/").expect("test redis URL"),
             rate_limiter: RateLimiter::default(),
+            visitor_salt: Uuid::nil(),
         }
     }
 

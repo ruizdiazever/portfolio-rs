@@ -4,6 +4,7 @@ import * as m from "@paraglide/messages.js";
 import { Icon } from "astro-icon/components";
 import Faq from "$lib/components/sections/Faq.astro";
 import PageHeader from "$lib/components/common/PageHeader.astro";
+import { CONTACT_EMAIL } from "$lib/common/consts";
 import { faqEntries } from "$lib/common/faq";
 
 const faq = faqEntries();
@@ -15,6 +16,10 @@ interface Props {
 const { canonical } = Astro.props;
 
 const channels = [
+    {
+        label: m.email(),
+        href: `mailto:${CONTACT_EMAIL}`,
+    },
     {
         label: "LinkedIn",
         href: "https://www.linkedin.com/in/everdev/",
@@ -47,8 +52,9 @@ const channels = [
                         channels.map((channel) => (
                             <a
                                 href={channel.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
+                                {...(channel.href.startsWith("https:")
+                                    ? { target: "_blank", rel: "noopener noreferrer" }
+                                    : {})}
                                 class="group inline-flex items-center gap-1 text-md font-medium text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground"
                             >
                                 {channel.label}

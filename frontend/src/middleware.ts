@@ -14,6 +14,7 @@ const machinePaths = new Set([
   "/llms.txt",
   "/agent.md",
   "/agent.json",
+  "/cv.json",
   "/AGENTS.md",
 ]);
 
@@ -104,7 +105,7 @@ function markdownResponse(body: string): Response {
 export const onRequest = defineMiddleware(async (context, next) => {
   const { pathname } = context.url;
 
-  if (machinePaths.has(pathname)) return next();
+  if (machinePaths.has(pathname) || pathname.startsWith("/cv/")) return next();
 
   // The library used to be the books page. Keep the old links working and
   // carry a filter query across to the new route.

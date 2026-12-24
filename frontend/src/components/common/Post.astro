@@ -5,7 +5,6 @@ import Media from "$lib/components/common/Media.astro";
 import Feedback from "$lib/components/common/feedback.svelte";
 import { formatMonth } from "$lib/common/formatDate";
 import Toast from "$lib/components/common/toast.svelte";
-import { postVisitRequest } from "$lib/common/postView.ts";
 import { getVisitRequest } from "$lib/common/getViews.ts";
 import * as m from "@paraglide/messages.js";
 
@@ -23,8 +22,7 @@ interface Props {
 let { id, title, description, readTime, tags, date, author }: Props =
     Astro.props;
 
-await postVisitRequest(id);
-let views = await getVisitRequest(id);
+const views = await getVisitRequest(id);
 ---
 
 <div class="relative mx-auto blog mt-10 w-full min-w-0 max-w-full">
@@ -35,8 +33,7 @@ let views = await getVisitRequest(id);
         lg:top-36 lg:left-8 lg:ml-10"
     >
         <a
-            href="/"
-            rel="external"
+            href={`/${getLocale()}`}
             class="group border inline-flex h-10 items-center justify-center
         rounded-full px-4 text-sm bg-background text-foreground
         transition-colors hover:bg-muted focus-visible:outline-none
@@ -97,10 +94,16 @@ let views = await getVisitRequest(id);
 
                         <span
                             class="tabular-nums"
+                            data-post-views={id}
                         >
                             {views.visits}
                         </span>
-                        {views.visits === 1 ? m.viewSingular() : m.views()}
+                        <span
+                            data-post-views-label
+                            data-one={m.viewSingular()}
+                            data-many={m.views()}
+                            >{views.visits === 1 ? m.viewSingular() : m.views()}</span
+                        >
                     </span>
                 </div>
             </div>
@@ -136,6 +139,25 @@ let views = await getVisitRequest(id);
 </div>
 
 <script>
+    import { postVisit } from "$lib/common/postView";
+
+    // The browser records the visit. When the server did it, every reader
+    // reached the API as the same client and counted once a day in total.
+    const counter = document.querySelector<HTMLElement>("[data-post-views]");
+    if (counter?.dataset.postViews) {
+        postVisit(counter.dataset.postViews).then((visits) => {
+            if (!visits) return;
+            counter.textContent = String(visits);
+            const label = document.querySelector<HTMLElement>(
+                "[data-post-views-label]",
+            );
+            if (label) {
+                label.textContent =
+                    (visits === 1 ? label.dataset.one : label.dataset.many) ?? "";
+            }
+        });
+    }
+
     const backButton = document.getElementById("back-button");
 
     document

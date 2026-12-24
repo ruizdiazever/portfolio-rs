@@ -3,10 +3,10 @@ import Media from "$lib/components/common/Media.astro";
 import PageHeader from "$lib/components/common/PageHeader.astro";
 import * as m from "@paraglide/messages.js";
 import { getLocale } from "@paraglide/runtime";
+import { BerliLink } from "$lib/common/consts";
 
 const links = [
-    { label: "Anritsu", href: "https://www.anritsu.com/en-gb/" },
-    { label: "BERLi", href: "https://github.com/berli-app" },
+    { label: BerliLink.title, href: BerliLink.url },
     { label: "GitHub", href: "https://github.com/ruizdiazever" },
     { label: "X", href: "https://x.com/everruizdiazo" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/everdev/" },
