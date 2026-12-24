@@ -1,22 +1,83 @@
+import { BerliLink, RaauLink } from "./consts";
+
 export interface ProjectDetail {
   title: string;
   tagline: { en: string; zh: string };
   body: { en: string; zh: string };
+  /** The case in short sections. Only state what can be checked. */
+  sections?: Array<{
+    title: { en: string; zh: string };
+    text: { en: string; zh: string };
+    link?: { label: string; url: string };
+    /** A 4:3 capture on S3, listed in scripts/sync-media.mjs. */
+    image?: { path: string; alt: { en: string; zh: string } };
+  }>;
   stack: string[];
   repository?: string;
+  /** The live site, when the work is public but the code is not. */
+  website?: string;
 }
 
 export const projectDetails: Record<string, ProjectDetail> = {
   "berli-system": {
     title: "BERLi",
     tagline: {
-      en: "A modular work OS for teams: projects, timesheets, HR, and notes in one async workspace.",
-      zh: "面向团队的模块化工作操作系统：项目、工时、HR 与笔记，集中在一个异步工作空间。",
+      en: "Two products under one name: a work OS for teams, and a reading app for tutors, families and students.",
+      zh: "同一个名字下的两款产品：面向团队的工作操作系统，以及面向导师、家庭与学生的阅读应用。",
     },
     body: {
-      en: "BERLi is a multi-tenant work OS for teams that run on projects, people, and time. Projects, timesheets, HR records, expenses, notes, documents, and reporting live in one workspace, with modules each customer can switch on or off. The API is Rust and Axum with SQLx and Postgres; Redis holds sessions and queues; the interface is Astro and Svelte. Identity, RBAC, and audit are shared across every module. The repositories are private while the platform is in progress.",
-      zh: "BERLi 是面向团队的多租户工作操作系统，围绕项目、人员与时间运转。项目、工时、HR 档案、报销、笔记、文档与报表都在同一个工作空间里，客户可以按需开启或关闭模块。API 使用 Rust、Axum、SQLx 与 Postgres；Redis 负责会话与队列；界面使用 Astro 与 Svelte。身份、RBAC 与审计是所有模块共享的基础能力。平台仍在开发中，仓库暂为私有。",
+      en: "I am co-founder of BERLi. It is hosted in the EU, on infrastructure we run.",
+      zh: "我是 BERLi 的联合创始人。它托管在欧盟，运行在我们自己的基础设施上。",
     },
+    sections: [
+      {
+        title: { en: "BERLi for People", zh: "BERLi for People" },
+        text: {
+          en: "The work OS for async teams. Projects, timesheets, notes, expenses, documents and HR live in one workspace, in 12 languages. Each organization switches modules on or off.",
+          zh: "面向异步团队的工作操作系统。项目、工时、笔记、报销、文档与 HR 都在同一个工作空间里，支持 12 种语言。每个组织可以按需开启或关闭模块。",
+        },
+        link: { label: "berli.app", url: BerliLink.url },
+        image: {
+          path: "projects/berli/people",
+          alt: {
+            en: "BERLi for People home page, with the product dashboard: contracts, employees, clients, workload and a calendar",
+            zh: "BERLi for People 首页，展示产品仪表盘：合同、员工、客户、工作量与日历",
+          },
+        },
+      },
+      {
+        title: { en: "BERLi for Edu", zh: "BERLi for Edu" },
+        text: {
+          en: "Every kid gets their own library, with AI help on every page: ask what happened, who someone is or what a word means, by voice or by typing. Kids sign in with a badge instead of an email. A whiteboard tutor called Manul and three learning games come next.",
+          zh: "每个孩子都有自己的书库，每一页都有 AI 帮助：可以用语音或文字询问发生了什么、某个人物是谁、某个词是什么意思。孩子用徽章登录，不需要邮箱。接下来是白板导师 Manul 和三款学习游戏。",
+        },
+        link: {
+          label: "berli.app/en/berli/edu",
+          url: "https://www.berli.app/en/berli/edu",
+        },
+        image: {
+          path: "projects/berli/edu",
+          alt: {
+            en: "BERLi for Edu home page: Learning is better with a friend, with illustrated cats",
+            zh: "BERLi for Edu 首页：Learning is better with a friend，配有猫咪插画",
+          },
+        },
+      },
+      {
+        title: { en: "How it is built", zh: "如何构建" },
+        text: {
+          en: "The API is Rust and Axum with SQLx and Postgres. Redis holds sessions and queues. The interface is Astro and Svelte.",
+          zh: "API 使用 Rust、Axum、SQLx 与 Postgres；Redis 负责会话与队列；界面使用 Astro 与 Svelte。",
+        },
+      },
+      {
+        title: { en: "What every module shares", zh: "模块的共同基础" },
+        text: {
+          en: "Identity, RBAC, and audit sit below the modules, so none of them has its own version of who can do what. Passkeys come first at sign-in, and AI features can be switched off per organization. The code is private while the platform is in progress.",
+          zh: "身份、RBAC 与审计位于所有模块之下，任何模块都不需要自己再实现一套权限。登录优先使用通行密钥，AI 功能可以按组织关闭。平台仍在开发中，代码暂不公开。",
+        },
+      },
+    ],
     stack: [
       "Rust",
       "Axum",
@@ -29,7 +90,6 @@ export const projectDetails: Record<string, ProjectDetail> = {
       "Proxmox",
       "Caddy",
     ],
-    repository: "https://github.com/berli-app",
   },
   "picu-iot": {
     title: "Picu IoT",
@@ -64,5 +124,6 @@ export const projectDetails: Record<string, ProjectDetail> = {
       "Proxmox",
       "Caddy",
     ],
+    website: RaauLink.url,
   },
 };

@@ -12,7 +12,6 @@ pub mod common {
     pub mod html;
     pub mod ip;
     pub mod rate_limit;
-    pub mod req;
     pub mod send_feedback;
     pub mod ui;
     pub mod user_agent;

@@ -35,9 +35,11 @@ conventions and keeps the surface small enough to maintain.
 | `llms.txt` | `/llms.txt` | Orientation, profile summary and links to the important resources |
 | Agent brief | `/agent.md` | Complete plain-text profile with work, writing, games, reading and contact |
 | Agent manifest | `/agent.json` | The same facts as validated JSON: profile, capabilities, endpoints, counts and signals |
+| CV | `/cv/en.pdf`, `/cv/it.pdf`, `/cv/es.pdf` | One-column, tagged PDF rendered on request |
+| JSON Resume | `/cv.json` | The CV in the open JSON Resume format, without private contact details |
 | JSON-LD | every HTML page | `Person`, `WebSite` and the page entity: `ProfilePage`, `BlogPosting`, `CollectionPage`, `AboutPage`, `ContactPage` or `SoftwareSourceCode`. Home and contact carry `FAQPage` |
-| RSS | `/en/feed.xml`, `/zh/feed.xml` | Writing feed |
-| JSON Feed | `/en/feed.json`, `/zh/feed.json` | Writing feed as JSON |
+| RSS | `/en/feed.xml` | Writing feed |
+| JSON Feed | `/en/feed.json` | Writing feed as JSON |
 | Sitemap | `/sitemap.xml` | Indexable pages, with hreflang alternates. `/sitemap-index.xml` indexes it. Root-level; bypasses locale redirects |
 | Robots | `/robots.txt` | Crawling, AI crawler groups and content signals. Root-level; bypasses locale redirects |
 | Agent guide | `/AGENTS.md` | What the site offers and what an agent may do, in Markdown |

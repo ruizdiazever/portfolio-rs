@@ -15,11 +15,8 @@ const pages: Array<{
   { path: "/en/blog/articles", heading: "Writing" },
   { path: "/zh/blog/articles", heading: "写作" },
   { path: "/en/blog/hardware/minisforum-ms-01", heading: "Updating the MS-01 BIOS" },
-  { path: "/zh/blog/hardware/minisforum-ms-01", heading: "更新 MS-01 BIOS" },
   { path: "/en/blog/organizations-using-rust", heading: "Organizations using Rust" },
-  { path: "/zh/blog/organizations-using-rust", heading: "使用 Rust 的组织" },
   { path: "/en/blog/portfolio-wasm", heading: "Building a Rust/WASM portfolio" },
-  { path: "/zh/blog/portfolio-wasm", heading: "用 Rust 与 WASM 重做作品集" },
   { path: "/en/projects/berli-system", heading: "BERLi" },
   { path: "/en/projects/picu-iot", heading: "Picu IoT" },
   { path: "/en/projects/raau-design", heading: "RAAU Design" },
@@ -124,6 +121,108 @@ async function openFeedbackDialog(page: Page) {
   }).toPass({ timeout: 20_000 });
 }
 
+test("the 404 page keeps the language", async ({
+  page,
+}) => {
+  await page.goto("/zh/this-page-does-not-exist");
+  await expect(page.getByRole("link", { name: "回到首页" })).toHaveAttribute(
+    "href",
+    "/zh",
+  );
+});
+
+test.describe("articles exist in English only", () => {
+  test("the old Chinese addresses redirect", async ({ request }) => {
+    for (const path of [
+      "/blog/portfolio-wasm",
+      "/blog/organizations-using-rust",
+      "/blog/hardware/minisforum-ms-01",
+      "/feed.xml",
+      "/feed.json",
+    ]) {
+      const response = await request.get(`/zh${path}`, { maxRedirects: 0 });
+      expect(response.status(), path).toBe(301);
+      expect(response.headers()["location"], path).toBe(`/en${path}`);
+    }
+  });
+
+  test("the Chinese index links to the English articles", async ({ page }) => {
+    await page.goto("/zh/blog/articles");
+    const link = page.getByRole("link", { name: "Building a Rust/WASM portfolio" });
+    await expect(link).toHaveAttribute("href", "/en/blog/portfolio-wasm");
+    await expect(page.locator('a[href^="/zh/blog/"]:not([href="/zh/blog/articles"])')).toHaveCount(0);
+  });
+
+  test("an article advertises no Chinese version", async ({ page }) => {
+    await page.goto("/en/blog/portfolio-wasm");
+    await expect(page.locator('link[hreflang="zh"]')).toHaveCount(0);
+    await expect(page.locator('link[hreflang="en"]')).toHaveCount(1);
+    await expect(
+      page.getByRole("link", { name: /中文, Switch to Chinese/ }),
+    ).toHaveAttribute("href", "/zh/blog/articles");
+  });
+});
+
+test("the contact email is only put together on request", async ({
+  page,
+  request,
+}) => {
+  for (const path of ["/en/sections/contact", "/agent.md", "/cv.json", "/en/sections/cv"]) {
+    const body = await (await request.get(path)).text();
+    expect(body, path).not.toMatch(/[\w.]+@gmail\.com/);
+  }
+
+  await page.goto("/en/sections/contact");
+  await page.getByRole("button", { name: "Show email" }).click();
+  const link = page.locator('a[href^="mailto:"]');
+  await expect(link).toBeFocused();
+  await expect(link).toHaveText(/^[^@\s]+@[^@\s]+$/);
+});
+
+test.describe("BERLi captures", () => {
+  const capture = "https://s3.berli.app/portfolio/v1/projects/berli/**";
+
+  test("shows both products", async ({ page }) => {
+    await page.route(capture, (route) =>
+      route.fulfill({
+        contentType: "image/svg+xml",
+        body: '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"/>',
+      }),
+    );
+    await page.goto("/en/projects/berli-system");
+    for (const name of ["BERLi for People", "BERLi for Edu"]) {
+      await expect(page.getByRole("heading", { name })).toBeVisible();
+      const image = page.getByAltText(new RegExp(name));
+      await image.scrollIntoViewIfNeeded();
+      await expect(image).toBeVisible();
+    }
+  });
+
+  test("hides a capture that does not load", async ({ page }) => {
+    await page.route(capture, (route) => route.fulfill({ status: 404 }));
+    await page.goto("/en/projects/berli-system");
+    await page.locator("footer").scrollIntoViewIfNeeded();
+    await expect(page.locator("[data-capture]:visible")).toHaveCount(0);
+  });
+});
+
+test("the browser records the article visit", async ({ page }) => {
+  const id = "9a5f3584-5a8a-4c22-8460-2d775d54d89b";
+  let body: unknown;
+  await page.route("**/api/visit", (route) => {
+    body = route.request().postDataJSON();
+    return route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ success: true, visits: 41 }),
+    });
+  });
+
+  await page.goto("/en/blog/portfolio-wasm");
+  await expect(page.locator("[data-post-views]")).toHaveText("41");
+  expect(body).toEqual({ project_id: id });
+});
+
 test.describe("feedback", () => {
   test("validates and submits feedback", async ({ page }) => {
     await page.route("**/api/feedback", (route) =>
@@ -144,6 +243,12 @@ test.describe("feedback", () => {
     ).toBeVisible();
     await expect(dialog.getByLabel("Feedback")).toBeVisible();
 
+    await dialog.getByRole("button", { name: "Submit" }).click();
+    await expect(
+      dialog.getByText("Enter your feedback before submitting."),
+    ).toBeVisible();
+
+    await dialog.getByRole("textbox").fill("   ");
     await dialog.getByRole("button", { name: "Submit" }).click();
     await expect(
       dialog.getByText("Enter your feedback before submitting."),

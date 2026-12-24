@@ -1,5 +1,6 @@
 ---
 import Layout from "$lib/layouts/Layout.astro";
+import { getLocale } from "@paraglide/runtime";
 import * as m from "@paraglide/messages.js";
 
 Astro.response.status = 500;
@@ -19,7 +20,7 @@ const defaultTitle = m.serverErrorTitle();
         >
             {m.serverErrorBody()}
         </p>
-        <a href="/" class="mt-6 font-medium text-foreground">
+        <a href={`/${getLocale()}`} class="mt-6 font-medium text-foreground">
             {m.goHome()}
             <span aria-hidden="true"> &rarr;</span>
         </a>

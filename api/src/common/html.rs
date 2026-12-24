@@ -48,7 +48,6 @@ pub fn render_feedback_template(
     data_map.insert("reaction".to_string(), json!(feedback.reaction));
     data_map.insert("msg".to_string(), json!(feedback.msg));
     data_map.insert("language".to_string(), json!(feedback.language));
-    data_map.insert("location".to_string(), json!(extra.location));
     data_map.insert("browser".to_string(), json!(extra.browser));
     data_map.insert("device".to_string(), json!(extra.device));
     data_map.insert("os".to_string(), json!(extra.os));

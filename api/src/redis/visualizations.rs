@@ -22,8 +22,9 @@ const VISITOR_SCRIPT: &str = r#"
     end
 "#;
 
-fn generate_visitor_id(ip: &str, user_agent: &str) -> String {
+fn generate_visitor_id(salt: Uuid, ip: &str, user_agent: &str) -> String {
     let mut hasher = Sha256::new();
+    hasher.update(salt.as_bytes());
     hasher.update(ip.as_bytes());
     hasher.update(user_agent.as_bytes());
     hasher
@@ -47,7 +48,7 @@ pub async fn sum_visit(
             Error::Anyhow(anyhow::anyhow!("RedisDB error"))
         })?;
 
-    let visitor_id = generate_visitor_id(&meta.ip_address, &meta.user_agent);
+    let visitor_id = generate_visitor_id(ctx.visitor_salt, &meta.ip_address, &meta.user_agent);
     let visitor_key = format!("visitor:{project_id}:{visitor_id}");
     let field = format!("{}:{}", VISITS_FIELD_PREFIX, project_id);
 
@@ -89,11 +90,12 @@ pub async fn get_visit(ctx: &ApiContext, project_id: Uuid) -> Result<i64, Error>
 #[cfg(test)]
 mod tests {
     use super::generate_visitor_id;
+    use uuid::Uuid;
 
     #[test]
     fn visitor_id_is_deterministic_hex() {
-        let first = generate_visitor_id("203.0.113.7", "curl/8");
-        let second = generate_visitor_id("203.0.113.7", "curl/8");
+        let first = generate_visitor_id(Uuid::nil(), "203.0.113.7", "curl/8");
+        let second = generate_visitor_id(Uuid::nil(), "203.0.113.7", "curl/8");
 
         assert_eq!(first, second);
         assert_eq!(first.len(), 64);
@@ -101,10 +103,24 @@ mod tests {
     }
 
     #[test]
-    fn visitor_id_changes_with_ip_or_user_agent() {
-        let base = generate_visitor_id("203.0.113.7", "curl/8");
+    fn visitor_id_depends_on_the_salt() {
+        assert_ne!(
+            generate_visitor_id(Uuid::nil(), "203.0.113.7", "curl/8"),
+            generate_visitor_id(Uuid::max(), "203.0.113.7", "curl/8")
+        );
+    }
 
-        assert_ne!(base, generate_visitor_id("203.0.113.8", "curl/8"));
-        assert_ne!(base, generate_visitor_id("203.0.113.7", "curl/9"));
+    #[test]
+    fn visitor_id_changes_with_ip_or_user_agent() {
+        let base = generate_visitor_id(Uuid::nil(), "203.0.113.7", "curl/8");
+
+        assert_ne!(
+            base,
+            generate_visitor_id(Uuid::nil(), "203.0.113.8", "curl/8")
+        );
+        assert_ne!(
+            base,
+            generate_visitor_id(Uuid::nil(), "203.0.113.7", "curl/9")
+        );
     }
 }

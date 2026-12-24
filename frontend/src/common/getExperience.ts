@@ -1,15 +1,27 @@
 import { z } from "zod";
 import experiencesData from "$lib/assets/experiences.json";
 
+const cvText = z.object({
+  en: z.string(),
+  zh: z.string(),
+  it: z.string(),
+  es: z.string(),
+});
+const cvList = z.object({
+  en: z.array(z.string()),
+  zh: z.array(z.string()),
+  it: z.array(z.string()),
+  es: z.array(z.string()),
+});
+
 const entrySchema = z.object({
   startDate: z.coerce.date(),
   endDate: z.coerce.date().nullable(),
-  position: z.object({
-    en: z.string(),
-    zh: z.string(),
-  }),
-  company: z.string(),
-  url: z.url(),
+  position: cvText,
+  company: cvText,
+  url: z.url().nullable(),
+  location: cvText,
+  highlights: cvList,
   description: z.object({
     en: z.string(),
     zh: z.string(),

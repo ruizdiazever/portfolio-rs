@@ -1,8 +1,6 @@
 ---
-import * as PostEn from "$lib/components/blog/wasm/article-en.mdx";
-import * as PostZh from "$lib/components/blog/wasm/article-zh.md";
-import PostAstro from "$lib/components/common/Post.astro";
-import { getLocale } from "@paraglide/runtime";
+import { Content } from "$lib/components/blog/wasm/article-en.mdx";
+import Post from "$lib/components/common/Post.astro";
 import { getPost } from "$lib/common/getPostById";
 
 const ID = "9a5f3584-5a8a-4c22-8460-2d775d54d89b";
@@ -10,32 +8,15 @@ const post = getPost(ID);
 if (!post) throw new Error("Post not found");
 ---
 
-{
-    getLocale() === "en" ? (
-        <PostAstro
-            id={ID}
-            title={post.title[getLocale()]}
-            url={post.url}
-            description={post.description.en}
-            readTime={post.readTime}
-            author={post.author}
-            tags={post.tags}
-            date={post.date}
-        >
-            <PostEn.Content />
-        </PostAstro>
-    ) : (
-        <PostAstro
-            id={ID}
-            title={post.title[getLocale()]}
-            url={post.url}
-            description={post.description.zh}
-            readTime={post.readTime}
-            author={post.author}
-            tags={post.tags}
-            date={post.date}
-        >
-            <PostZh.Content />
-        </PostAstro>
-    )
-}
+<Post
+    id={ID}
+    title={post.title}
+    url={post.url}
+    description={post.description}
+    readTime={post.readTime}
+    author={post.author}
+    tags={post.tags}
+    date={post.date}
+>
+    <Content />
+</Post>

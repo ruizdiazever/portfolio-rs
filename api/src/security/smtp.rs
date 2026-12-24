@@ -53,7 +53,14 @@ fn send_email_blocking(
 
     let credentials = Credentials::new(config.smtp_username.clone(), config.smtp_password.clone());
 
-    let mailer = SmtpTransport::relay(&config.smtp_host)?
+    // Port 465 speaks TLS from the first byte. Every other submission port,
+    // 587 included, starts in plain text and must upgrade with STARTTLS.
+    let transport = if config.smtp_port == 465 {
+        SmtpTransport::relay(&config.smtp_host)?
+    } else {
+        SmtpTransport::starttls_relay(&config.smtp_host)?
+    };
+    let mailer = transport
         .port(config.smtp_port)
         .credentials(credentials)
         .build();

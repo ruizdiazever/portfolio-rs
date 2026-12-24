@@ -148,6 +148,10 @@ click or system change. The SVG is server-rendered, so there is no layout shift
 while the custom element upgrades. Do not keep a second hand-drawn copy of these
 states.
 
+From `md` up, three text links (Work, Writing, CV) sit before the icon controls:
+14px, 510 weight, muted until hovered or current. Below `md` they live in the
+footer, so the mobile header stays one row.
+
 ### Page header
 
 Top-level section pages use one shared header, left aligned to the page's
@@ -195,7 +199,7 @@ same information.
 
 ### Project cards
 
-A bordered card with a title, a three-line description, a repository link and a
+A bordered card with a title, a three-line description, an optional repository link and a
 technology row. Technology targets are at least 24px. The row stays on one line:
 when the remaining marks do not fit they collapse into a `+N` count, and the
 count names the hidden marks on hover and for screen readers. The full

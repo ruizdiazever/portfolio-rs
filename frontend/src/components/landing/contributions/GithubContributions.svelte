@@ -159,8 +159,13 @@
                 </div>
 
                 <div class="min-w-0 flex-1">
+                    <!-- Scrollable on narrow screens, so the keyboard must reach it. -->
+                    <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
                     <div
                         class="contributions-scroller overflow-x-auto [scrollbar-width:thin]"
+                        role="region"
+                        aria-label={m.viewGithubContributions()}
+                        tabindex="0"
                     >
                         <div
                             class="relative"
@@ -362,6 +367,9 @@
                                     </p>
                                     <p class="text-xs text-muted-foreground">
                                         {m.activityPublicNote()}
+                                        {#if activity.includesPrivate}
+                                            {m.privateIncluded()}
+                                        {/if}
                                     </p>
                                     <dl class="grid grid-cols-2 gap-2">
                                         {#each [

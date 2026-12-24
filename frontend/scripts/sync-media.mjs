@@ -128,6 +128,14 @@ async function build() {
     formats: ["webp"],
   });
 
+  for (const product of ["people", "edu"]) {
+    await responsive({
+      src: `media-src/projects/berli/${product}.png`,
+      key: `projects/berli/${product}`,
+      widths: [800, 1600],
+    });
+  }
+
   for (const [src, key] of books) {
     await responsive({ src, key, widths: [480] });
   }

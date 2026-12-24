@@ -1,10 +1,17 @@
-import { postServerVisit } from "./serverApi";
+import { API_URL } from "astro:env/client";
+import { fetchJson } from "./api";
 
-export async function postVisitRequest(projectId: string): Promise<number> {
+/** Returns the new count, or undefined when the API could not record it. */
+export async function postVisit(projectId: string): Promise<number | undefined> {
   try {
-    const { visits } = await postServerVisit(projectId);
-    return Number.isFinite(visits) ? visits : 0;
+    const { visits } = await fetchJson<{ visits: number }>(`${API_URL}/visit`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ project_id: projectId }),
+      keepalive: true,
+    });
+    return Number.isFinite(visits) ? visits : undefined;
   } catch {
-    return 0;
+    return undefined;
   }
 }

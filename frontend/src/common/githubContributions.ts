@@ -5,6 +5,8 @@ import type {
 } from "$lib/components/landing/contributions/types";
 
 const TTL = 15 * 60 * 1000;
+/** After a failure, wait before trying again so pages do not queue on GitHub. */
+const RETRY_AFTER = 60 * 1000;
 
 type Snapshot = {
     at: number;
@@ -19,9 +21,18 @@ const emptyActivity: ActivityOverview = {
     issues: 0,
     reviews: 0,
     repositories: [],
+    includesPrivate: false,
+};
+
+const emptySnapshot: Snapshot = {
+    at: 0,
+    weeks: [],
+    totalContributions: 0,
+    activity: emptyActivity,
 };
 
 let snapshot: Snapshot | undefined;
+let failedAt = 0;
 let inFlight: Promise<Snapshot> | undefined;
 
 async function fetchSnapshot(token: string): Promise<Snapshot> {
@@ -35,6 +46,7 @@ async function fetchSnapshot(token: string): Promise<Snapshot> {
             query: `{
                 user(login: "ruizdiazever") {
                     contributionsCollection {
+                        restrictedContributionsCount
                         contributionCalendar {
                             weeks {
                                 contributionDays {
@@ -119,6 +131,8 @@ async function fetchSnapshot(token: string): Promise<Snapshot> {
             reviews:
                 collection?.pullRequestReviewContributions?.totalCount ?? 0,
             repositories,
+            includesPrivate:
+                (collection?.restrictedContributionsCount ?? 0) > 0,
         },
     };
 }
@@ -128,6 +142,7 @@ export async function getGithubContributions(
 ): Promise<Snapshot> {
     if (snapshot && Date.now() - snapshot.at < TTL) return snapshot;
     if (inFlight) return inFlight;
+    if (Date.now() - failedAt < RETRY_AFTER) return snapshot ?? emptySnapshot;
 
     inFlight = fetchSnapshot(token)
         .then((next) => {
@@ -136,14 +151,8 @@ export async function getGithubContributions(
         })
         .catch((error) => {
             console.error("Error fetching GitHub contributions:", error);
-            return (
-                snapshot ?? {
-                    at: 0,
-                    weeks: [],
-                    totalContributions: 0,
-                    activity: emptyActivity,
-                }
-            );
+            failedAt = Date.now();
+            return snapshot ?? emptySnapshot;
         })
         .finally(() => {
             inFlight = undefined;

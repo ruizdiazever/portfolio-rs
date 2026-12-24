@@ -9,7 +9,6 @@ tokio = { version = "1.54.1", features = ["full"] }
 redis = { version = "1.8.1", features = ["tokio-comp"] }
 tower = { version = "0.5.3", features = ["timeout", "util"] }
 tower-http = { version = "0.7.1", features = ["trace", "cors"] }
-reqwest = { version = "0.13.5", features = ["json"] }
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.154"
 uuid = { version = "1.29.2", features = ["v4", "serde"] }

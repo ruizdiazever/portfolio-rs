@@ -11,6 +11,7 @@ import { getEntriesFromJson } from "$lib/common/getExperience.ts";
 import { getProjectsFromJson } from "$lib/common/getProjectCards.ts";
 import { getVisitRequest } from "$lib/common/getViews.ts";
 import { getUrls } from "$lib/common/urls";
+import { ARTICLE_LOCALE } from "$lib/common/siteRoutes";
 import * as m from "@paraglide/messages.js";
 import { getLocale } from "@paraglide/runtime";
 import Divider from "$lib/components/common/Divider.astro";
@@ -28,80 +29,24 @@ const postViews = await Promise.all(
 ---
 
 <h1 class="sr-only">Ever Ruiz Diaz</h1>
-<Hero transition:name="hero" />
-<Contributions transition:name="contributions" />
+<Hero />
+<Contributions />
 <Sections />
 
-<div class="space-y-16 mt-16" transition:name="main">
-    <DailyTools />
-
-    <section transition:name="blog-section">
-        <div
-            class="flex justify-between items-start gap-4 mb-6"
-            transition:name="blog-header"
-        >
-            <h2
-                class="text-2xl font-medium tracking-[-0.022em] md:text-3xl"
-                transition:name="blog-title"
-            >
-                {m.blog()}
-            </h2>
-            <a
-                href={urls.articles}
-                class="flex shrink-0 items-center gap-2 text-sm text-secondary-foreground font-medium"
-                transition:name="blog-more-link"
-            >
-                {m.more()}
-                <Icon name="arrow-right" aria-hidden="true" size="0.8rem" />
-            </a>
-        </div>
-        <div class="space-y-6" transition:name="blog-posts">
-            {
-                posts
-                    .sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0))
-                    .map((post, index, filteredPosts) => {
-                        const postView = postViews.find(
-                            (view) => view.projectId === post.id,
-                        );
-                        return (
-                            <div transition:name={`blog-post-${post.id}`}>
-                                <Blog
-                                    title={post.title[getLocale()]}
-                                    pinned={post.pinned}
-                                    url={`/${getLocale()}${post.url}`}
-                                    description={post.description[getLocale()]}
-                                    views={postView?.visits || 0}
-                                    tags={post.tags}
-                                    date={post.date}
-                                />
-                                {index < filteredPosts.length - 1 && (
-                                    <Divider
-                                        transition:name={`blog-divider-${index}`}
-                                    />
-                                )}
-                            </div>
-                        );
-                    })
-            }
-        </div>
-    </section>
-
-    <section id="work" transition:name="sof-section">
+<div class="space-y-16 mt-16">
+    <section id="work">
         <h2
             class="text-2xl font-medium tracking-[-0.022em] md:text-3xl mb-6"
-            transition:name="sof-title"
         >
             {m.software()}
         </h2>
         <div
             class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:auto-rows-fr"
-            transition:name="software-grid"
         >
             {
                 projects.map((entry) => (
                     <div
                         class="h-full"
-                        transition:name={`project-${entry.title}`}
                     >
                         <Project
                             url={`/${getLocale()}${entry.url}`}
@@ -116,26 +61,24 @@ const postViews = await Promise.all(
         </div>
     </section>
 
-    <section transition:name="experience-section">
+    <section>
         <h2
             class="text-2xl font-medium tracking-[-0.022em] md:text-3xl mb-6"
-            transition:name="experience-title"
         >
             {m.experience()}
         </h2>
         <div
             class="after:absolute after:bottom-0 after:top-4 after:w-px after:bg-border relative isolate pl-6 after:left-0 after:-z-10 grid gap-10"
-            transition:name="experience-grid"
         >
             {
                 entries.map((entry) => (
-                    <div transition:name={`experience-${entry.company}`}>
+                    <div>
                         <Experience
                             startDate={entry.startDate}
                             endDate={entry.endDate}
                             current={entry.current}
                             position={entry.position[getLocale()]}
-                            company={entry.company}
+                            company={entry.company[getLocale()]}
                             url={entry.url}
                             description={entry.description[getLocale()]}
                         />
@@ -144,4 +87,53 @@ const postViews = await Promise.all(
             }
         </div>
     </section>
+
+    <section>
+        <div
+            class="flex justify-between items-start gap-4 mb-6"
+        >
+            <h2
+                class="text-2xl font-medium tracking-[-0.022em] md:text-3xl"
+            >
+                {m.blog()}
+            </h2>
+            <a
+                href={urls.articles}
+                class="flex shrink-0 items-center gap-2 text-sm text-secondary-foreground font-medium"
+            >
+                {m.more()}
+                <Icon name="arrow-right" aria-hidden="true" size="0.8rem" />
+            </a>
+        </div>
+        <div class="space-y-6">
+            {
+                posts
+                    .sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0))
+                    .map((post, index, filteredPosts) => {
+                        const postView = postViews.find(
+                            (view) => view.projectId === post.id,
+                        );
+                        return (
+                            <div>
+                                <Blog
+                                    title={post.title}
+                                    pinned={post.pinned}
+                                    url={`/${ARTICLE_LOCALE}${post.url}`}
+                                    description={post.description}
+                                    views={postView?.visits || 0}
+                                    tags={post.tags}
+                                    date={post.date}
+                                />
+                                {index < filteredPosts.length - 1 && (
+                                    <Divider
+                                    />
+                                )}
+                            </div>
+                        );
+                    })
+            }
+        </div>
+    </section>
+
+    <DailyTools />
 </div>

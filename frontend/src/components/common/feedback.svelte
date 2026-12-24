@@ -77,7 +77,7 @@
     });
 
     const validate = () => {
-        if (message.length < 1) {
+        if (message.trim().length < 1) {
             error = m.feedbackEnterError();
             return false;
         }
@@ -96,20 +96,24 @@
         }
 
         loading = true;
-        const success = await postFeedback(
+        const result = await postFeedback(
             id,
             selectedReaction,
-            message,
+            message.trim(),
             title,
             language,
         );
 
-        if (success) {
+        if (result === "sent") {
             toast.success(m.feedbackSubmitted());
             showFeedback = false;
             message = "";
         } else {
-            toast.error(m.feedbackError());
+            toast.error(
+                result === "limited"
+                    ? m.feedbackLimitError()
+                    : m.feedbackError(),
+            );
         }
         loading = false;
     };

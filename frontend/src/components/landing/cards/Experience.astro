@@ -9,8 +9,9 @@ interface Props {
     current: boolean;
     position: string;
     company: string;
-    url: string;
-    description: string;
+    url: string | null;
+    description?: string;
+    highlights?: string[];
 }
 
 let {
@@ -21,6 +22,7 @@ let {
     current,
     url,
     company,
+    highlights = [],
 }: Props = Astro.props;
 ---
 
@@ -35,11 +37,22 @@ let {
     </div>
     <h3 class="text-xl font-medium tracking-[-0.012em] text-foreground">{position}</h3>
     <div class="mb-1 text-md text-muted-foreground">
-        <LinkExternal title={company} url={url} />
+        {url ? <LinkExternal title={company} url={url} /> : company}
     </div>
-    <div class="text-secondary-foreground text-md">
-        {description}
-    </div>
+    {
+        description && (
+            <div class="text-secondary-foreground text-md">{description}</div>
+        )
+    }
+    {
+        highlights.length > 0 && (
+            <ul class="list-disc space-y-1 pl-5 text-md text-pretty text-secondary-foreground marker:text-muted-foreground">
+                {highlights.map((item) => (
+                    <li>{item}</li>
+                ))}
+            </ul>
+        )
+    }
 </div>
 
 <style>

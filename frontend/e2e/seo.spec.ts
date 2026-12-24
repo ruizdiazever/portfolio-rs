@@ -26,15 +26,20 @@ test.describe("seo", () => {
         "/sections/cv",
         "/sections/privacy",
         "/blog/articles",
-        "/blog/hardware/minisforum-ms-01",
-        "/blog/organizations-using-rust",
-        "/blog/portfolio-wasm",
         "/projects/berli-system",
         "/projects/picu-iot",
         "/projects/raau-design",
       ]) {
         expect(body).toContain(`https://www.everdev.it/${locale}${path}`);
       }
+    }
+    for (const path of [
+      "/blog/hardware/minisforum-ms-01",
+      "/blog/organizations-using-rust",
+      "/blog/portfolio-wasm",
+    ]) {
+      expect(body).toContain(`<loc>https://www.everdev.it/en${path}</loc>`);
+      expect(body).not.toContain(`https://www.everdev.it/zh${path}`);
     }
     expect(body).toContain('hreflang="en"');
     expect(body).toContain('hreflang="zh"');
@@ -148,7 +153,7 @@ test.describe("seo", () => {
     ).toHaveAttribute("href", "https://www.everdev.it/zh/sections/about");
     await expect(page.locator('meta[name="description"]')).toHaveAttribute(
       "content",
-      /tech lead|software engineer/i,
+      /senior backend engineer/i,
     );
     await expect(
       page.locator('meta[property="og:image"]').first(),

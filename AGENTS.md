@@ -88,6 +88,12 @@ test when behavior has a user-visible contract. Use a free port for local runs; 
   Keep client JavaScript small and justified.
 - All network calls go through `frontend/src/common/api.ts` and the server or
   browser wrapper. Include a timeout and surface a typed failure.
+- Articles are written in English only; the rest of the site is EN/ZH. Link to
+  them through `ARTICLE_LOCALE` and ask `pageLocales()` in
+  `src/common/siteRoutes.ts` which languages a page has. `/zh/blog/<article>`
+  and `/zh/feed.*` redirect to the English address.
+- `CONTACT_EMAIL` never goes into HTML, Markdown or JSON as plain text. The
+  contact page assembles it on click and the PDF CV prints it.
 - URL builders are request-scoped. Never capture the locale at module load.
 - Static JSON is validated once and cached. Do not re-parse it for every call.
 - Requests for content come from S3. `public/` is only for root-level files. Game
@@ -108,8 +114,12 @@ test when behavior has a user-visible contract. Use a free port for local runs; 
   Keep the public error body generic.
 - Email is best-effort and runs on a blocking worker. Redis is the source of
   truth for a saved feedback item.
-- Rate limit feedback and visit writes by client IP. Trust forwarding headers
-  only from a local or private proxy.
+- Rate limit feedback and visit writes by client IP. Trust `X-Forwarded-For`
+  only from a local or private proxy, take its last public entry, and never read
+  `Forwarded`.
+- Never store a client address or raw user agent. Visits are recorded by the
+  browser, not by SSR, and keep only a salted hash for 24 hours. The privacy page
+  must match what the API stores.
 - Bind API and frontend ports to `127.0.0.1` in production; Caddy is the only
   public entry point.
 
@@ -166,6 +176,10 @@ The full system lives in [DESIGN.md](DESIGN.md). The short version:
 - `/agent.md` and `/agent.json` remain the English canonical files. The view
   exposes no model, chat endpoint, A2A server or MCP server, and no generated
   claims. No private data enters the brief.
+- The CV page, `/cv/{en,it,es}.pdf` and `/cv.json` (JSON Resume) read
+  `src/common/cv.ts`; work history lives in `src/assets/experiences.json`, which
+  the home page shares. The PDF is rendered on the first request. Never add a
+  phone number, street address, identity number or photo to any of them.
 - Keep `/llms.txt`, `/agent.md` and `/agent.json` generated from the same data
   as the pages. Every HTML page carries the `describedby`, Markdown alternate,
   RSS, JSON Feed and JSON-LD discovery tags.
@@ -205,7 +219,7 @@ The full system lives in [DESIGN.md](DESIGN.md). The short version:
 
 | File | Purpose |
 | --- | --- |
-| Root `.env` | API, Redis, SMTP, IPinfo and email settings |
+| Root `.env` | API, Redis, SMTP and email settings |
 | `frontend/.env` | Public `API_URL` and server-only `INTERNAL_API_URL`, `GITHUB_TOKEN` |
 
 Production secrets live in `/etc/portfolio/env` on the VM, mode `0600`. Never

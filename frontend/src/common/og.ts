@@ -14,9 +14,9 @@ export interface OgContent {
 }
 
 const home: OgContent = {
-    kicker: "Software engineer in Rome",
+    kicker: "Senior backend engineer in Rome",
     title: "Ever Ruiz Diaz",
-    description: "Selected work, writing, and a small library, in one quiet place.",
+    description: "APIs, data pipelines and databases that have to work, in Python and Rust.",
     footer: "Rome, Italy",
 };
 
@@ -26,7 +26,7 @@ const staticPages: Record<string, OgContent> = {
         kicker: "About",
         title: "Ever Ruiz Diaz",
         description:
-            "Software engineer, tinkerer, and Rust evangelist in Rome.",
+            "Senior backend engineer, tinkerer, and Rust evangelist in Rome.",
         footer: "Rome, Italy",
     },
     "sections/contact": {
@@ -53,8 +53,8 @@ const staticPages: Record<string, OgContent> = {
         kicker: "CV",
         title: "Ever Ruiz Diaz",
         description:
-            "Software engineer in Rome. The current CV lives on LinkedIn.",
-        footer: "linkedin.com/in/everdev",
+            "Senior backend engineer in Rome. Experience, skills and languages, with a PDF.",
+        footer: "Python, Rust, PostgreSQL",
     },
     "blog/articles": {
         kicker: "Writing",
@@ -76,8 +76,8 @@ export async function getOgContent(key: string): Promise<OgContent> {
         const tagCount = post.tags.length;
         return {
             kicker: "Writing",
-            title: post.title.en,
-            description: post.description.en,
+            title: post.title,
+            description: post.description,
             footer: `${dateFormatter.format(post.date)} · ${tagCount} ${tagCount === 1 ? "tag" : "tags"}`,
         };
     }

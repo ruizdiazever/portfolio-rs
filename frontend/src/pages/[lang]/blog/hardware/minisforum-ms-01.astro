@@ -2,18 +2,16 @@
 import Layout from "$lib/layouts/Layout.astro";
 import { getPost } from "$lib/common/getPostById";
 import { articleMeta } from "$lib/common/schema";
-import { getLocale } from "@paraglide/runtime";
 import Post from "$lib/components/blog/Minisforum.astro";
 
 const post = getPost("aa614ca5-0940-41a1-bf80-710096df26ac");
 if (!post) throw new Error("Post not found");
-const locale = getLocale();
 ---
 
 <Layout
-    title={`${post.title[locale]} · Ever Ruiz Diaz`}
-    description={post.description[locale]}
-    article={articleMeta(post, locale)}
+    title={`${post.title} · Ever Ruiz Diaz`}
+    description={post.description}
+    article={articleMeta(post)}
 >
     <Post />
 </Layout>

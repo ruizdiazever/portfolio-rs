@@ -7,14 +7,8 @@ export const postSchema = z.object({
   pinned: z.boolean(),
   active: z.boolean(),
   url: z.string().startsWith("/"),
-  title: z.object({
-    en: z.string(),
-    zh: z.string(),
-  }),
-  description: z.object({
-    en: z.string(),
-    zh: z.string(),
-  }),
+  title: z.string(),
+  description: z.string(),
   readTime: z.number().int().min(1),
   tags: z.array(z.string()),
   date: z.coerce.date(),

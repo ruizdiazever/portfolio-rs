@@ -7,4 +7,13 @@ const { weeks, totalContributions, activity } =
     await getGithubContributions(GITHUB_TOKEN);
 ---
 
-<GithubContributions {weeks} {totalContributions} {activity} client:visible />
+{
+    weeks.length > 0 && (
+        <GithubContributions
+            {weeks}
+            {totalContributions}
+            {activity}
+            client:visible
+        />
+    )
+}

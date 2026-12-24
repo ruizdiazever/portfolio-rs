@@ -13,6 +13,8 @@ export const Ms01Link = {
   url: "https://minisforumpc.eu/en/products/ms-01",
 };
 
+export const CONTACT_EMAIL = "ruizdiaz.oe@gmail.com";
+
 export const LOCALE = {
   en: "en-US",
   zh: "zh-CN",

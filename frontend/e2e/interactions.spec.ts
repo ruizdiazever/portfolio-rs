@@ -619,17 +619,6 @@ test.describe("interactions", () => {
       .not.toBe(before);
   });
 
-  test("sort menu copy follows the current locale", async ({ page }) => {
-    await page.goto("/zh/blog/organizations-using-rust");
-    await expect(page.getByRole("cell", { name: "AWS", exact: true })).toBeVisible({
-      timeout: 15_000,
-    });
-
-    await page.getByRole("button", { name: /名称/ }).first().click();
-    await expect(page.getByRole("menuitem", { name: "升序" })).toBeVisible();
-    await expect(page.getByRole("menuitem", { name: "隐藏列" })).toBeVisible();
-  });
-
   test("language switcher navigates to the translated page", async ({ page }) => {
     await page.goto("/en/sections/about");
 

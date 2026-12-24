@@ -156,7 +156,6 @@ const filters: Array<{ key: FilterKey; label: string }> = [
                         "book-card group relative w-full",
                         { hidden: !card.visible },
                     ]}
-                    transition:name={`library-card-${card.title}`}
                     data-kind={card.kind}
                     data-game={card.kind === "game"}
                     data-book={card.kind === "book"}

@@ -4,6 +4,13 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@media print {
+    body > header,
+    footer {
+        display: none;
+    }
+}
+
 @theme {
     --text-xs: 0.8125rem;
     --text-xs--line-height: 1.5;

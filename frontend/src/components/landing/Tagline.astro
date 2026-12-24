@@ -1,7 +1,5 @@
 ---
-import { getLocale } from "@paraglide/runtime";
-
-const tagline = getLocale() === "zh" ? "Rust 开发者" : "Rust Developer";
+import * as m from "@paraglide/messages.js";
 ---
 
-<span class="inline-block" data-tagline>{tagline}</span>
+<span class="inline-block" data-tagline>{m.tagline()}</span>

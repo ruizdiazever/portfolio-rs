@@ -9,10 +9,10 @@
       "home": true,
       "url": "/projects/berli-system",
       "title": "BERLi",
-      "repository": "https://github.com/berli-app",
+      "repository": "",
       "description": {
-        "en": "A modular work OS for teams: projects, timesheets, HR, and notes.",
-        "zh": "面向团队的模块化工作操作系统：项目、工时、HR 与笔记。"
+        "en": "A modular work OS for teams, and a reading app with AI help for kids. Co-founder.",
+        "zh": "面向团队的模块化工作操作系统，以及为孩子提供 AI 帮助的阅读应用。联合创始人。"
       },
       "readtime": 0,
       "tech": [

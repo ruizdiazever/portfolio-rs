@@ -56,12 +56,9 @@ impl Payload {
 
 #[derive(Debug, Serialize, Deserialize, Clone)]
 pub struct ExtraData {
-    pub ip: String,
-    pub user_agent: String,
     pub os: String,
     pub device: String,
     pub browser: String,
-    pub location: String,
 }
 
 #[cfg(test)]

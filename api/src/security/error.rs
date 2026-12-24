@@ -29,8 +29,6 @@ pub enum Error {
     UrlParsingError(#[from] InvalidHeaderValue),
     #[error(transparent)]
     Anyhow(#[from] anyhow::Error),
-    #[error("HTTP request error: {0}")]
-    Request(#[from] reqwest::Error),
     #[error("RedisDB error")]
     RedisDbError(#[from] redis::RedisError),
     #[error("Address error")]
@@ -71,7 +69,7 @@ impl Error {
             Self::TooManyRequests => StatusCode::TOO_MANY_REQUESTS,
             Self::UnprocessableEntity { .. } => StatusCode::UNPROCESSABLE_ENTITY,
             Self::UserAgentParserError(_) => StatusCode::BAD_REQUEST,
-            Self::Request(_) | Self::LettreTransError(_) => StatusCode::BAD_GATEWAY,
+            Self::LettreTransError(_) => StatusCode::BAD_GATEWAY,
             _ => StatusCode::INTERNAL_SERVER_ERROR,
         }
     }

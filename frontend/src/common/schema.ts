@@ -54,9 +54,9 @@ export function coreGraph({
       name: "Ever Ruiz Diaz",
       url: home,
       image: media("site/avatar-192.webp"),
-      jobTitle: "Software Engineer",
+      jobTitle: "Senior Backend Engineer",
       description:
-        "Software engineer in Rome. Rust, TypeScript and systems that have to work.",
+        "Senior backend engineer in Rome. Python, Rust and systems that have to work.",
       address: {
         "@type": "PostalAddress",
         addressLocality: "Rome",
@@ -68,11 +68,12 @@ export function coreGraph({
         "https://x.com/everruizdiazo",
       ],
       knowsAbout: [
+        "Python",
         "Rust",
         "TypeScript",
-        "platform engineering",
-        "distributed systems",
-        "design systems",
+        "API design",
+        "data pipelines",
+        "IoT",
         "Postgres",
       ],
     },
@@ -133,12 +134,11 @@ export function blogPostingNode(
 
 /** The dates and tags a post carries, in the shape the graph wants. */
 export function articleMeta(
-  post: { title: Record<string, string>; date: Date; tags: string[] },
-  locale: "en" | "zh",
+  post: { title: string; date: Date; tags: string[] },
 ): ArticleMeta {
   const published = post.date.toISOString();
   return {
-    headline: post.title[locale],
+    headline: post.title,
     published,
     modified: published,
     section: post.tags[0],

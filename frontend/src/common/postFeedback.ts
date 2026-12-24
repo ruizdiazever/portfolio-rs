@@ -1,5 +1,7 @@
 import { API_URL } from "astro:env/client";
-import { fetchJson } from "./api";
+import { ApiError, fetchJson } from "./api";
+
+export type FeedbackResult = "sent" | "limited" | "failed";
 
 export async function postFeedback(
   id: string,
@@ -7,7 +9,7 @@ export async function postFeedback(
   msg: string,
   title: string,
   language: string,
-): Promise<boolean> {
+): Promise<FeedbackResult> {
   try {
     await fetchJson(
       `${API_URL}/feedback`,
@@ -18,8 +20,10 @@ export async function postFeedback(
       },
       10_000,
     );
-    return true;
-  } catch {
-    return false;
+    return "sent";
+  } catch (error) {
+    return error instanceof ApiError && error.status === 429
+      ? "limited"
+      : "failed";
   }
 }
