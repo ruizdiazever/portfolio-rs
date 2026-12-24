@@ -15,6 +15,7 @@ use crate::cfg::ConfigPortfolio;
 use crate::common::rate_limit::RateLimiter;
 use crate::common::ui::homepage;
 use crate::cors::cors_config;
+use crate::redis::scrub;
 use crate::security::error::Error;
 use crate::services::{feedback, visualizations};
 
@@ -41,6 +42,8 @@ pub async fn serve(config: ConfigPortfolio, redis_client: redis::Client) -> Resu
         visitor_salt: Uuid::new_v4(),
     };
 
+    scrub::spawn(api_context.redis_client.clone());
+
     let app = api_router(api_context).layer(cors_layer);
 
     tracing::info!("Launching server: {}", server);
@@ -64,6 +67,7 @@ fn api_router(api_context: ApiContext) -> Router {
         .route("/", get(homepage))
         .merge(visualizations::visit_routes())
         .merge(feedback::feedback_routes())
+        .merge(scrub::routes())
         .layer(
             ServiceBuilder::new()
                 .layer(TraceLayer::new_for_http())
