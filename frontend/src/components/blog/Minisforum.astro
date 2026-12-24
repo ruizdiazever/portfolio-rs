@@ -2,115 +2,65 @@
 import Post from "$lib/components/common/Post.astro";
 import { getPost } from "$lib/common/getPostById";
 import { Icon } from "astro-icon/components";
-import { getLocale } from "@paraglide/runtime";
 import Media from "$lib/components/common/Media.astro";
 import LinkPost from "$lib/components/common/LinkPost.astro";
 import { BerliLink, RaauLink, Ms01Link } from "$lib/common/consts";
 
-const translations = {
-    en: {
-        freedom: "Freedom",
-        freedomText:
-            "Renting a virtual server was getting expensive and limiting. I decided to build a dedicated one instead. To my surprise, it was less complicated than I expected. That machine now hosts",
-        prerequisites: "Prerequisites",
-        prerequisitesText: "A USB drive and an internet connection",
-        downloads: "Downloads",
-        downloadsList: "Files you need to download",
-        description: "Description",
-        link: "Link",
-        boot: "Bootable",
-        bootText:
-            "Use the UEFI Shell ISO to create a bootable USB drive with these settings:",
-        bootSelection: "Boot selection",
-        partitionScheme: "Partition scheme",
-        filesystem: "Filesystem",
-        bootInstructions:
-            "Extract the BIOS from the ZIP and copy it to the USB drive you booted with the UEFI Shell.",
-        update: "Update",
-        updateText: "Insert the USB drive into",
-        updateTextEnd: "and reboot. Press",
-        updateTextEnd2:
-            "to open the BIOS menu, select UEFI Shell, and boot from the USB drive. Type and press Enter",
-        updateTextEnd3: "and select",
-        autoUpdate: "The update starts automatically.",
-        computers: "Computers never sleep",
-        computersText:
-            "Full specifications and pricing are on the MS-01 page. If you have questions, write to me.",
-        andThisWebsite: "and this website",
-    },
-    zh: {
-        freedom: "自由",
-        freedomText:
-            "租用虚拟服务器的成本和限制越来越让人难受，于是我决定自己搭一台专用服务器。出乎意料的是，它没有我想的那么复杂。这台机器现在托管着",
-        prerequisites: "先决条件",
-        prerequisitesText: "一个 U 盘和网络连接",
-        downloads: "下载",
-        downloadsList: "需要下载的文件",
-        description: "描述",
-        link: "链接",
-        boot: "可启动",
-        bootText:
-            "用 UEFI Shell ISO 制作可启动 U 盘，设置如下：",
-        bootSelection: "引导选择",
-        partitionScheme: "分区方案",
-        filesystem: "文件系统",
-        bootInstructions:
-            "解压 BIOS 压缩包，把它复制到用 UEFI Shell 启动的 U 盘里。",
-        update: "更新",
-        updateText: "将 U 盘插入",
-        updateTextEnd: "并重启，按",
-        updateTextEnd2: "进入 BIOS 菜单，选择 UEFI Shell，从 U 盘启动。输入并回车",
-        updateTextEnd3: "并选择",
-        autoUpdate: "更新会自动开始。",
-        computers: "计算机永不休眠",
-        computersText:
-            "完整的规格和价格见 MS-01 页面。如果有问题，可以写信给我。",
-        andThisWebsite: "和这个网站",
-    },
+const t = {
+    freedom: "Freedom",
+    freedomText:
+        "Renting a virtual server was getting expensive and limiting. I decided to build a dedicated one instead. To my surprise, it was less complicated than I expected. That machine now hosts",
+    prerequisites: "Prerequisites",
+    prerequisitesText: "A USB drive and an internet connection",
+    downloads: "Downloads",
+    downloadsList: "Files you need to download",
+    description: "Description",
+    link: "Link",
+    boot: "Bootable",
+    bootText:
+        "Use the UEFI Shell ISO to create a bootable USB drive with these settings:",
+    bootSelection: "Boot selection",
+    partitionScheme: "Partition scheme",
+    filesystem: "Filesystem",
+    bootInstructions:
+        "Extract the BIOS from the ZIP and copy it to the USB drive you booted with the UEFI Shell.",
+    update: "Update",
+    updateText: "Insert the USB drive into",
+    updateTextEnd: "and reboot. Press",
+    updateTextEnd2:
+        "to open the BIOS menu, select UEFI Shell, and boot from the USB drive. Type and press Enter",
+    updateTextEnd3: "and select",
+    autoUpdate: "The update starts automatically.",
+    computers: "Computers never sleep",
+    computersText:
+        "Full specifications and pricing are on the MS-01 page. If you have questions, write to me.",
+    andThisWebsite: "and this website",
 };
 
 const downloadsTableData = [
     {
         name: "BIOS",
-        description: {
-            en: "Official BIOS",
-            zh: "官方 BIOS",
-        },
+        description: "Official BIOS",
         link: "https://www.minisforum.com/new/support?lang=en#/support/page/download/108",
-        linkText: {
-            en: "Web",
-            zh: "网页",
-        },
+        linkText: "Web",
     },
     {
         name: "UEFI Shell",
-        description: {
-            en: "ISO of UEFI Shell",
-            zh: "UEFI Shell 的 ISO",
-        },
+        description: "ISO of UEFI Shell",
         link: "https://github.com/pbatard/UEFI-Shell/releases",
         linkText: "GitHub",
     },
     {
         name: "Rufus",
-        description: {
-            en: "Bootable USB tool",
-            zh: "可启动 U 盘工具",
-        },
+        description: "Bootable USB tool",
         link: "https://rufus.ie/en/",
-        linkText: {
-            en: "Web",
-            zh: "网页",
-        },
+        linkText: "Web",
     },
 ];
 
 const bootTableData = [
     {
-        bootSelection: {
-            en: "UEFI-Shell latest ISO",
-            zh: "UEFI-Shell 最新 ISO",
-        },
+        bootSelection: "UEFI-Shell latest ISO",
         partitionScheme: "GPT",
         filesystem: "FAT32",
     },
@@ -119,16 +69,13 @@ const bootTableData = [
 const ID = "aa614ca5-0940-41a1-bf80-710096df26ac";
 const post = getPost(ID);
 if (!post) throw new Error("Post not found");
-
-const lang = getLocale();
-const t = translations[lang];
 ---
 
 <Post
     id={ID}
-    title={post.title[lang]}
+    title={post.title}
     url={post.url}
-    description={post.description[lang]}
+    description={post.description}
     readTime={post.readTime}
     author={post.author}
     tags={post.tags}
@@ -202,15 +149,11 @@ const t = translations[lang];
                                 {item.name}
                             </td>
                             <td class="whitespace-nowrap md:px-4 px-2 py-2 text-secondary-foreground">
-                                {item.description[lang]}
+                                {item.description}
                             </td>
                             <td class="whitespace-nowrap md:px-4 px-2 py-2 text-secondary-foreground">
                                 <LinkPost
-                                    title={
-                                        typeof item.linkText === "string"
-                                            ? item.linkText
-                                            : item.linkText[lang]
-                                    }
+                                    title={item.linkText}
                                     url={item.link}
                                 />
                             </td>
@@ -256,7 +199,7 @@ const t = translations[lang];
                     bootTableData.map((item) => (
                         <tr>
                             <td class="whitespace-nowrap md:px-4 px-2 py-2 text-secondary-foreground">
-                                {item.bootSelection[lang]}
+                                {item.bootSelection}
                             </td>
                             <td class="whitespace-nowrap md:px-4 px-2 py-2 text-secondary-foreground">
                                 {item.partitionScheme}

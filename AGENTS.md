@@ -88,6 +88,12 @@ test when behavior has a user-visible contract. Use a free port for local runs; 
   Keep client JavaScript small and justified.
 - All network calls go through `frontend/src/common/api.ts` and the server or
   browser wrapper. Include a timeout and surface a typed failure.
+- Articles are written in English only; the rest of the site is EN/ZH. Link to
+  them through `ARTICLE_LOCALE` and ask `pageLocales()` in
+  `src/common/siteRoutes.ts` which languages a page has. `/zh/blog/<article>`
+  and `/zh/feed.*` redirect to the English address.
+- `CONTACT_EMAIL` never goes into HTML, Markdown or JSON as plain text. The
+  contact page assembles it on click and the PDF CV prints it.
 - URL builders are request-scoped. Never capture the locale at module load.
 - Static JSON is validated once and cached. Do not re-parse it for every call.
 - Requests for content come from S3. `public/` is only for root-level files. Game

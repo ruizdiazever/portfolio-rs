@@ -76,8 +76,8 @@ export async function getOgContent(key: string): Promise<OgContent> {
         const tagCount = post.tags.length;
         return {
             kicker: "Writing",
-            title: post.title.en,
-            description: post.description.en,
+            title: post.title,
+            description: post.description,
             footer: `${dateFormatter.format(post.date)} · ${tagCount} ${tagCount === 1 ? "tag" : "tags"}`,
         };
     }

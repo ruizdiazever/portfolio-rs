@@ -15,11 +15,13 @@ interface Props {
 
 const { canonical } = Astro.props;
 
+// The address never travels in the HTML, where harvesters look for it. The
+// button below puts it together when a person asks for it.
+const encodedEmail = btoa([...CONTACT_EMAIL].reverse().join(""));
+const channelClass =
+    "group inline-flex items-center gap-1 text-md font-medium text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground";
+
 const channels = [
-    {
-        label: m.email(),
-        href: `mailto:${CONTACT_EMAIL}`,
-    },
     {
         label: "LinkedIn",
         href: "https://www.linkedin.com/in/everdev/",
@@ -48,14 +50,27 @@ const channels = [
                     {m.contactNote()}
                 </p>
                 <div class="flex flex-wrap gap-x-6 gap-y-3 pt-1">
+                    <button
+                        type="button"
+                        data-email={encodedEmail}
+                        class={`${channelClass} cursor-pointer`}
+                    >
+                        {m.showEmail()}
+                    </button>
+                    <noscript>
+                        <style is:inline>
+                            [data-email] {
+                                display: none;
+                            }
+                        </style>
+                    </noscript>
                     {
                         channels.map((channel) => (
                             <a
                                 href={channel.href}
-                                {...(channel.href.startsWith("https:")
-                                    ? { target: "_blank", rel: "noopener noreferrer" }
-                                    : {})}
-                                class="group inline-flex items-center gap-1 text-md font-medium text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class={channelClass}
                             >
                                 {channel.label}
                                 <Icon
@@ -72,3 +87,16 @@ const channels = [
         <Faq entries={faq} />
     </div>
 </Layout>
+
+<script>
+    const button = document.querySelector<HTMLButtonElement>("[data-email]");
+    button?.addEventListener("click", () => {
+        const email = [...atob(button.dataset.email ?? "")].reverse().join("");
+        const link = document.createElement("a");
+        link.href = `mailto:${email}`;
+        link.textContent = email;
+        link.className = button.className;
+        button.replaceWith(link);
+        link.focus();
+    });
+</script>

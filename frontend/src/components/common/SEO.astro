@@ -14,7 +14,7 @@ import {
     type FaqEntry,
     type ProjectMeta,
 } from "$lib/common/schema";
-import type { Locale } from "$lib/common/siteRoutes";
+import { ARTICLE_LOCALE, pageLocales, type Locale } from "$lib/common/siteRoutes";
 
 interface Props {
     title: string;
@@ -63,7 +63,7 @@ const localizedHref = (lang: string) => {
     return new URL(path, Astro.site).href;
 };
 
-const LOCALES = ["en", "zh"] as const;
+const locales = pageLocales(canonicalPath.replace(/^\/(en|zh)(?=\/|$)/, ""));
 
 const ogType = article ? "article" : "website";
 const locale = getLocale() as Locale;
@@ -156,17 +156,17 @@ const jsonLd = JSON.stringify({
 <link
     rel="alternate"
     type="application/rss+xml"
-    href={`/${getLocale()}/feed.xml`}
+    href={`/${ARTICLE_LOCALE}/feed.xml`}
     title="RSS feed"
 />
 <link
     rel="alternate"
     type="application/feed+json"
-    href={`/${getLocale()}/feed.json`}
+    href={`/${ARTICLE_LOCALE}/feed.json`}
     title="JSON Feed"
 />
 {
-    LOCALES.map((lang) => (
+    locales.map((lang) => (
         <link rel="alternate" hreflang={lang} href={localizedHref(lang)} />
     ))
 }

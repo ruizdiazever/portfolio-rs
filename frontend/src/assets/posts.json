@@ -2,20 +2,14 @@
   "posts": [
     {
       "id": "aa614ca5-0940-41a1-bf80-710096df26ac",
-      "title": {
-        "en": "Updating the MS-01 BIOS",
-        "zh": "更新 MS-01 BIOS"
-      },
+      "title": "Updating the MS-01 BIOS",
       "author": [
         "Ever Ruiz Diaz"
       ],
       "pinned": false,
       "active": true,
       "url": "/blog/hardware/minisforum-ms-01",
-      "description": {
-        "en": "What it took to bring a compact Minisforum server up to date, and why the details matter.",
-        "zh": "给一台紧凑的 Minisforum 服务器升级 BIOS，以及那些值得在意的细节。"
-      },
+      "description": "What it took to bring a compact Minisforum server up to date, and why the details matter.",
       "readTime": 3,
       "tags": [
         "Hardware",
@@ -28,10 +22,7 @@
     },
     {
       "id": "511bc558-3f6e-4375-8e57-37e19519f1db",
-      "title": {
-        "en": "Organizations using Rust",
-        "zh": "使用 Rust 的组织"
-      },
+      "title": "Organizations using Rust",
       "author": [
         "Ever Ruiz Diaz",
         "Community"
@@ -39,10 +30,7 @@
       "pinned": false,
       "active": true,
       "url": "/blog/organizations-using-rust",
-      "description": {
-        "en": "A field guide to the companies and foundations investing in Rust, and a short poem to close.",
-        "zh": "一份使用 Rust 的公司与基金会清单，最后附上一首短诗。"
-      },
+      "description": "A field guide to the companies and foundations investing in Rust, and a short poem to close.",
       "readTime": 3,
       "tags": [
         "Rust",
@@ -54,19 +42,13 @@
     },
     {
       "id": "9a5f3584-5a8a-4c22-8460-2d775d54d89b",
-      "title": {
-        "en": "Building a Rust/WASM portfolio",
-        "zh": "用 Rust 与 WASM 重做作品集"
-      },
+      "title": "Building a Rust/WASM portfolio",
       "author": [
         "Ever Ruiz Diaz"
       ],
       "pinned": false,
       "url": "/blog/portfolio-wasm",
-      "description": {
-        "en": "The story of rebuilding my portfolio with Leptos, Axum, and WebAssembly.",
-        "zh": "用 Leptos、Axum 和 WebAssembly 重做作品集的经过。"
-      },
+      "description": "The story of rebuilding my portfolio with Leptos, Axum, and WebAssembly.",
       "readTime": 2,
       "tags": [
         "Rust",
@@ -84,20 +66,14 @@
     },
     {
       "id": "f7583be4-ebf7-48a9-928d-5a058f0aabd9",
-      "title": {
-        "en": "Secure Auth with Rust",
-        "zh": "使用 Rust 的安全认证"
-      },
+      "title": "Secure Auth with Rust",
       "author": [
         "Ever Ruiz Diaz"
       ],
       "pinned": true,
       "active": false,
       "url": "/blog/auth-refresh-acess-token",
-      "description": {
-        "en": "Refresh/access token with Axum and async-graphql.",
-        "zh": "使用 Axum 和 async-graphql 的刷新/访问令牌"
-      },
+      "description": "Refresh/access token with Axum and async-graphql.",
       "readTime": 1,
       "tags": [
         "GraphQL",

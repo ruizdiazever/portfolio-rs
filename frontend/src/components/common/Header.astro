@@ -7,6 +7,7 @@ import * as m from "@paraglide/messages.js";
 import MorphIcon from "morphicons/astro";
 import { Sun, Terminal } from "lucide";
 import { getUrls } from "$lib/common/urls";
+import { localizedPath } from "$lib/common/siteRoutes";
 import { languageIcons } from "$lib/common/languageIcons";
 
 interface Props {
@@ -30,9 +31,10 @@ const navLinks = [
 ].map((link) => ({ ...link, current: link.href === currentPath }));
 
 const otherLocale = getLocale() === "en" ? "zh" : "en";
-const languageHref = Astro.url.pathname
-    .replace(/\/+$/, "")
-    .replace(/^\/(en|zh)/, `/${otherLocale}`);
+const languageHref = localizedPath(
+    currentPath.replace(/^\/(en|zh)(?=\/|$)/, ""),
+    otherLocale,
+);
 const languageName = otherLocale === "zh" ? "中文" : "EN";
 const languageLabel =
     otherLocale === "zh"

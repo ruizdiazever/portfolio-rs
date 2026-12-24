@@ -7,6 +7,26 @@
 export const LOCALES = ["en", "zh"] as const;
 export type Locale = (typeof LOCALES)[number];
 
+/** Articles are written in English only. The rest of the site is bilingual. */
+export const ARTICLE_LOCALE: Locale = "en";
+
+const ARTICLE_INDEX = "/blog/articles";
+
+/** Whether an unprefixed path is one article. The index page stays bilingual. */
+export function isArticlePath(path: string): boolean {
+  return path.startsWith("/blog/") && path !== ARTICLE_INDEX;
+}
+
+/** The languages a page exists in. */
+export function pageLocales(path: string): readonly Locale[] {
+  return isArticlePath(path) ? [ARTICLE_LOCALE] : LOCALES;
+}
+
+/** The same page in another language, or the closest one that exists. */
+export function localizedPath(path: string, locale: Locale): string {
+  return `/${locale}${pageLocales(path).includes(locale) ? path : ARTICLE_INDEX}`;
+}
+
 /** Root-relative paths without the locale prefix. */
 export const INDEXABLE_PAGES = [
   "",
@@ -37,8 +57,8 @@ export function escapeXml(value: string): string {
 export function sitemapUrlSet(origin: string): string {
   const base = origin.replace(/\/$/, "");
   const urls = LOCALES.flatMap((locale) =>
-    INDEXABLE_PAGES.map((page) => {
-      const alternates = LOCALES.map(
+    INDEXABLE_PAGES.filter((page) => pageLocales(page).includes(locale)).map((page) => {
+      const alternates = pageLocales(page).map(
         (alt) =>
           `<xhtml:link rel="alternate" hreflang="${alt}" href="${escapeXml(`${base}/${alt}${page}`)}"/>`,
       ).join("");

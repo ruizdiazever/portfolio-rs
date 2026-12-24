@@ -27,7 +27,7 @@ test.describe("agent surfaces", () => {
     expect(rss.headers()["content-type"]).toContain("application/rss+xml");
     expect(await rss.text()).toContain("<rss");
 
-    const jsonFeed = await request.get("/zh/feed.json");
+    const jsonFeed = await request.get("/en/feed.json");
     expect(jsonFeed.status()).toBe(200);
     expect((await jsonFeed.json()).version).toContain("jsonfeed.org");
 

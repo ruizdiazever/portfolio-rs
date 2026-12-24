@@ -2,6 +2,7 @@ import { paraglideMiddleware } from "./paraglide/server.js";
 import { defineMiddleware } from "astro:middleware";
 import { agentMarkdown, getAgentManifest } from "$lib/common/agent";
 import { htmlToMarkdown } from "$lib/common/markdown";
+import { ARTICLE_LOCALE, isArticlePath } from "$lib/common/siteRoutes";
 
 /**
  * Root files that are formats of their own. They skip the locale redirect and
@@ -115,6 +116,21 @@ export const onRequest = defineMiddleware(async (context, next) => {
     return new Response(null, {
       status: 301,
       headers: { Location: `${target.pathname}${target.search}` },
+    });
+  }
+
+  // Articles, and the feeds that carry them, exist in English only. The Chinese
+  // addresses were public, so they keep working.
+  const chinesePath = pathname.match(/^\/zh(\/.+?)\/?$/)?.[1];
+  if (
+    chinesePath &&
+    (isArticlePath(chinesePath) || /^\/feed\.(xml|json)$/.test(chinesePath))
+  ) {
+    return new Response(null, {
+      status: 301,
+      headers: {
+        Location: `/${ARTICLE_LOCALE}${chinesePath}${context.url.search}`,
+      },
     });
   }
 

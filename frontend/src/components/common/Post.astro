@@ -59,7 +59,7 @@ const views = await getVisitRequest(id);
                 >
                     <p class="flex md:gap-1 text-sm text-muted-foreground tabular-nums">
                         {readTime}
-                        {getLocale() === "zh" ? "分钟阅读" : "min read"}
+                        min read
                     </p>
                     <Icon name="timer" aria-hidden="true" size="0.8rem" />
                 </div>
@@ -108,7 +108,7 @@ const views = await getVisitRequest(id);
                 </div>
             </div>
             <p class="flex flex-wrap items-center justify-center gap-x-1 text-secondary-foreground pt-3">
-                <span class="sr-only">{getLocale() === "zh" ? "作者：" : `${m.author()}: `}</span>
+                <span class="sr-only">{`${m.author()}: `}</span>
                 {
                     author.map((name) => (
                         <>

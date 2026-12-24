@@ -48,7 +48,7 @@ const copy = {
     },
     skills: ["Languages", "Backend", "Data", "Infrastructure", "Frontend", "AI tooling"],
     project:
-      "A modular work OS built on Rust, Axum and Postgres that brings projects, timesheets and HR into one place. In progress.",
+      "Co-founder. A modular work OS built on Rust, Axum and Postgres that brings projects, timesheets and HR into one place, and a reading app with AI help for kids. In progress.",
     degree: "Computer Technician in Software",
     school: "Higher technical education, Buenos Aires, Argentina",
     spoken: [
@@ -73,7 +73,7 @@ const copy = {
     },
     skills: ["编程语言", "后端", "数据", "基础设施", "前端", "AI 工具"],
     project:
-      "用 Rust、Axum 与 Postgres 构建的模块化工作操作系统，把项目、工时与 HR 放在同一个地方。进行中。",
+      "联合创始人。用 Rust、Axum 与 Postgres 构建的模块化工作操作系统，把项目、工时与 HR 放在同一个地方；以及为孩子提供 AI 帮助的阅读应用。进行中。",
     degree: "计算机软件技术员",
     school: "高等技术教育，阿根廷布宜诺斯艾利斯",
     spoken: [
@@ -98,7 +98,7 @@ const copy = {
     },
     skills: ["Linguaggi", "Backend", "Dati", "Infrastruttura", "Frontend", "Strumenti AI"],
     project:
-      "Work OS modulare in Rust, Axum e Postgres che riunisce progetti, timesheet e HR in un unico posto. In corso.",
+      "Cofondatore. Work OS modulare in Rust, Axum e Postgres che riunisce progetti, timesheet e HR in un unico posto, e un'app di lettura con AI per bambini. In corso.",
     degree: "Tecnico informatico in software",
     school: "Formazione tecnica superiore, Buenos Aires, Argentina",
     spoken: [
@@ -123,7 +123,7 @@ const copy = {
     },
     skills: ["Lenguajes", "Backend", "Datos", "Infraestructura", "Frontend", "Herramientas de IA"],
     project:
-      "Work OS modular en Rust, Axum y Postgres que reúne proyectos, horas y RR. HH. en un solo lugar. En curso.",
+      "Cofundador. Work OS modular en Rust, Axum y Postgres que reúne proyectos, horas y RR. HH. en un solo lugar, y una app de lectura con IA para niños. En curso.",
     degree: "Técnico en Informática, Software",
     school: "Formación técnica superior, Buenos Aires, Argentina",
     spoken: [

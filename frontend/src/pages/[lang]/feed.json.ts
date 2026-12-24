@@ -1,9 +1,10 @@
 import type { APIRoute } from "astro";
 import { getPosts } from "$lib/common/getPosts";
 import { seoConfig } from "$lib/common/seoConfig";
+import { ARTICLE_LOCALE } from "$lib/common/siteRoutes";
 
-export const GET: APIRoute = ({ params }) => {
-  const lang = params.lang === "zh" ? "zh" : "en";
+export const GET: APIRoute = () => {
+  const lang = ARTICLE_LOCALE;
   const base = seoConfig.baseURL.replace(/\/$/, "");
   const posts = getPosts().sort((a, b) => b.date.getTime() - a.date.getTime());
   const feed = {
@@ -16,8 +17,8 @@ export const GET: APIRoute = ({ params }) => {
     items: posts.map((post) => ({
       id: `${base}/${lang}${post.url}`,
       url: `${base}/${lang}${post.url}`,
-      title: post.title[lang],
-      summary: post.description[lang],
+      title: post.title,
+      summary: post.description,
       date_published: post.date.toISOString(),
       tags: post.tags,
     })),

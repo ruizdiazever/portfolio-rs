@@ -3,6 +3,7 @@ import { Icon } from "astro-icon/components";
 import * as m from "@paraglide/messages.js";
 import LinkTitle from "$lib/components/common/LinkTitle.astro";
 import { formatMonth } from "$lib/common/formatDate";
+import { ARTICLE_LOCALE } from "$lib/common/siteRoutes";
 
 interface Props {
     title: string;
@@ -43,10 +44,15 @@ let {
                         </div>
                     )
                 }
-                <LinkTitle title={title} url={url} {headingLevel} />
+                <div lang={ARTICLE_LOCALE}>
+                    <LinkTitle title={title} url={url} {headingLevel} />
+                </div>
             </div>
         </div>
-        <p class="text-md text-secondary-foreground break-words">
+        <p
+            lang={ARTICLE_LOCALE}
+            class="text-md text-secondary-foreground break-words"
+        >
             {description}
         </p>
         <div

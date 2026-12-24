@@ -2,7 +2,7 @@
 import Layout from "$lib/layouts/Layout.astro";
 import Blog from "$lib/components/landing/cards/Blog.astro";
 import { getPosts } from "$lib/common/getPosts.ts";
-import { getLocale } from "@paraglide/runtime";
+import { ARTICLE_LOCALE } from "$lib/common/siteRoutes";
 import Divider from "$lib/components/common/Divider.astro";
 import PageHeader from "$lib/components/common/PageHeader.astro";
 import { getVisitRequest } from "$lib/common/getViews.ts";
@@ -25,7 +25,7 @@ const postViews = await Promise.all(
             description={m.writingIntro()}
         >
             <a
-                href={`/${getLocale()}/feed.xml`}
+                href={`/${ARTICLE_LOCALE}/feed.xml`}
                 rel="alternate"
                 type="application/rss+xml"
                 class="inline-flex text-md font-medium text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground"
@@ -44,10 +44,10 @@ const postViews = await Promise.all(
                     return (
                         <>
                             <Blog
-                                title={post.title[getLocale()]}
+                                title={post.title}
                                 pinned={post.pinned}
-                                url={`/${getLocale()}${post.url}`}
-                                description={post.description[getLocale()]}
+                                url={`/${ARTICLE_LOCALE}${post.url}`}
+                                description={post.description}
                                 views={postView?.visits || 0}
                                 tags={post.tags}
                                 date={post.date}

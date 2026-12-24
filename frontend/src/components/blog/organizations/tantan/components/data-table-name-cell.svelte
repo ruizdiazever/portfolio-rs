@@ -1,7 +1,6 @@
 <script lang="ts">
     import { iconData } from "../data/data";
     import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
-    import { getLocale } from "@paraglide/runtime";
 
     let {
         value,
@@ -45,7 +44,7 @@
         </span>
     {/if}
     {#if icon}
-        <div class="tooltip" title={icon.title[getLocale()]}>
+        <div class="tooltip" title={icon.title}>
             <icon.icon class={icon.color} size={16} />
         </div>
     {/if}

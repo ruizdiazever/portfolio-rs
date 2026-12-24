@@ -5,6 +5,7 @@ import { getProjectsFromJson } from "./getProjectCards";
 import { books } from "$lib/components/sections/library/books";
 import { games, steamPoster, steamStore } from "$lib/components/sections/library/games";
 import { seoConfig } from "./seoConfig";
+import { ARTICLE_LOCALE } from "./siteRoutes";
 
 export type AgentLocale = "en" | "zh";
 
@@ -31,7 +32,7 @@ const profileCopy = {
     summary:
       "Senior backend engineer in Rome. Python, Rust and systems that have to work.",
     about:
-      "Ever Ruiz Diaz is a senior backend engineer in Rome. He builds APIs, data pipelines and infrastructure in Python and Rust, currently for an IoT product at Renua. He is also building BERLi, a work OS for projects, timesheets and HR. He writes about Rust, infrastructure and design, and keeps a public library of books and games.",
+      "Ever Ruiz Diaz is a senior backend engineer in Rome. He builds APIs, data pipelines and infrastructure in Python and Rust, currently for an IoT product at Renua. He is also co-founder of BERLi, which makes a work OS for teams and a reading app for tutors, families and students. He writes about Rust, infrastructure and design, and keeps a public library of books and games.",
     role: "Senior Backend Engineer",
     location: "Rome, Italy",
     languages: "Spanish (native), Italian (C2), English (B2)",
@@ -40,7 +41,7 @@ const profileCopy = {
     summary:
       "常驻罗马的高级后端工程师，做 Python、Rust 和必须可靠运行的系统。",
     about:
-      "Ever Ruiz Diaz 是常驻罗马的高级后端工程师，用 Python 和 Rust 构建 API、数据管道与基础设施，目前在 Renua 负责 IoT 产品。他也在做 BERLi，一个面向项目、工时和人事的工作操作系统。他写 Rust、基础设施和设计，并维护一个公开的书与游戏收藏。",
+      "Ever Ruiz Diaz 是常驻罗马的高级后端工程师，用 Python 和 Rust 构建 API、数据管道与基础设施，目前在 Renua 负责 IoT 产品。他也是 BERLi 的联合创始人，BERLi 做面向团队的工作操作系统，以及面向导师、家庭与学生的阅读应用。他写 Rust、基础设施和设计，并维护一个公开的书与游戏收藏。",
     role: "高级后端工程师",
     location: "罗马，意大利",
     languages: "西班牙语（母语）、意大利语（C2）、英语（B2）",
@@ -103,9 +104,9 @@ export function getAgentManifest(locale: AgentLocale = "en") {
   }));
 
   const writing = posts.map((post) => ({
-    name: post.title[locale],
-    description: post.description[locale],
-    url: absolute(`/${locale}${post.url}`),
+    name: post.title,
+    description: post.description,
+    url: absolute(`/${ARTICLE_LOCALE}${post.url}`),
     published: post.date.toISOString().slice(0, 10),
     readMinutes: post.readTime,
     tags: post.tags,
@@ -177,7 +178,6 @@ export function getAgentManifest(locale: AgentLocale = "en") {
       robots: `${base}/robots.txt`,
       feeds: {
         en: { rss: `${base}/en/feed.xml`, json: `${base}/en/feed.json` },
-        zh: { rss: `${base}/zh/feed.xml`, json: `${base}/zh/feed.json` },
       },
       contact: absolute(`/${locale}/sections/contact`),
     },
@@ -217,7 +217,6 @@ export type AgentManifest = ReturnType<typeof getAgentManifest>;
 
 export function agentMarkdown(manifest: AgentManifest): string {
   const zh = manifest.site.language === "zh";
-  const language = zh ? "zh" : "en";
   const labels = zh
     ? {
         canonical: "规范地址",
@@ -230,7 +229,7 @@ export function agentMarkdown(manifest: AgentManifest): string {
         experience: "经历",
         cv: "简历（PDF，英文）",
         work: "精选工作",
-        writing: "写作",
+        writing: "写作（英文）",
         games: "游戏",
         reading: "阅读",
         contact: "联系",
@@ -252,8 +251,8 @@ export function agentMarkdown(manifest: AgentManifest): string {
         contactPage: "联系页面",
         agentBrief: "代理简报（英文）",
         manifest: "结构化清单（英文）",
-        rss: "RSS（中文）",
-        jsonFeed: "JSON Feed（中文）",
+        rss: "RSS（英文）",
+        jsonFeed: "JSON Feed（英文）",
         sitemap: "站点地图",
         robots: "爬虫与内容政策",
         useText:
@@ -336,7 +335,7 @@ export function agentMarkdown(manifest: AgentManifest): string {
     )
     .join("\n");
 
-  const feeds = manifest.endpoints.feeds[language];
+  const feeds = manifest.endpoints.feeds.en;
 
   return `# ${manifest.person.name}
 
@@ -438,7 +437,6 @@ selected work and the writing without scraping the visual site.
 - [JSON Resume](${manifest.endpoints.jsonResume}): The CV in the open JSON Resume format.
 - [RSS feed](${manifest.endpoints.feeds.en.rss}): English writing feed.
 - [JSON Feed](${manifest.endpoints.feeds.en.json}): English writing feed as JSON.
-- [Chinese RSS](${manifest.endpoints.feeds.zh.rss}): Chinese writing feed.
 - [Sitemap](${manifest.endpoints.sitemap}): Every indexable page.
 - [Robots and content policy](${manifest.endpoints.robots}): Crawling and content signals.
 
@@ -509,7 +507,6 @@ a Person, a WebSite and the entity for that page.
 - [Sitemap](${manifest.endpoints.sitemap}): every indexable page.
 - [Robots and content policy](${manifest.endpoints.robots}): crawling rules and content signals.
 - [English RSS](${manifest.endpoints.feeds.en.rss}) and [English JSON Feed](${manifest.endpoints.feeds.en.json}).
-- [Chinese RSS](${manifest.endpoints.feeds.zh.rss}) and [Chinese JSON Feed](${manifest.endpoints.feeds.zh.json}).
 
 ## Reading the pages
 
