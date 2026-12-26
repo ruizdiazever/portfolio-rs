@@ -2,14 +2,15 @@
     type TData = unknown;
 </script>
 
-<script lang="ts" generics="TData">
+<script lang="ts" generics="TData extends RowData">
     import Settings2 from "@lucide/svelte/icons/settings-2";
-    import type { Table } from "@tanstack/table-core";
+    import type { RowData, Table } from "@tanstack/svelte-table";
+    import type { Features } from "./features";
     import { buttonVariants } from "$lib/components/ui/button/index.js";
     import * as DropdownMenu from "$lib/components/ui/dropdown-menu/index.js";
     import * as m from "@paraglide/messages.js";
 
-    let { table }: { table: Table<TData> } = $props();
+    let { table }: { table: Table<Features, TData> } = $props();
 </script>
 
 <DropdownMenu.Root>

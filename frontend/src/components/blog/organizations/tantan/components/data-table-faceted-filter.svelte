@@ -3,11 +3,12 @@
     type TValue = unknown;
 </script>
 
-<script lang="ts" generics="TData, TValue">
+<script lang="ts" generics="TData extends RowData, TValue">
     import * as m from "@paraglide/messages.js";
     import CirclePlus from "@lucide/svelte/icons/circle-plus";
     import Check from "@lucide/svelte/icons/check";
-    import type { Column } from "@tanstack/table-core";
+    import type { Column, RowData } from "@tanstack/svelte-table";
+    import type { Features } from "./features";
     import { SvelteSet } from "svelte/reactivity";
     import * as Command from "$lib/components/ui/command/index.js";
     import * as Popover from "$lib/components/ui/popover/index.js";
@@ -16,8 +17,8 @@
     import { Separator } from "$lib/components/ui/separator/index.js";
     import { Badge } from "$lib/components/ui/badge/index.js";
 
-    type Props<TData, TValue> = {
-        column: Column<TData, TValue>;
+    type Props<TData extends RowData, TValue> = {
+        column: Column<Features, TData, TValue>;
         title: string;
         options: {
             label: string;

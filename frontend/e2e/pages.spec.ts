@@ -112,6 +112,41 @@ test.describe("organizations table", () => {
     await expect(page.getByText("Page 1 of 1")).toBeVisible();
     await expect(page.getByRole("cell", { name: "Google", exact: true })).toBeVisible();
   });
+
+  test("sorts and hides columns", async ({ page }) => {
+    await page.goto("/en/blog/organizations-using-rust");
+    await expect(page.getByText("Page 1 of 3")).toBeVisible({ timeout: 15_000 });
+
+    const table = page.getByRole("table").filter({
+      has: page.getByRole("columnheader", { name: "Founded" }),
+    });
+    const founded = async () =>
+      (await table.locator("tbody tr td:nth-child(2)").allInnerTexts()).map(Number);
+    const sortFounded = async (order: "Asc" | "Desc") => {
+      await table.getByRole("button", { name: "Founded" }).click();
+      await page.getByRole("menuitem", { name: order }).click();
+    };
+
+    await sortFounded("Asc");
+    await expect
+      .poll(async () => {
+        const years = await founded();
+        return years.length === 20 && years.every((year, i) => i === 0 || years[i - 1] <= year);
+      })
+      .toBe(true);
+
+    await sortFounded("Desc");
+    await expect
+      .poll(async () => {
+        const years = await founded();
+        return years.length === 20 && years.every((year, i) => i === 0 || years[i - 1] >= year);
+      })
+      .toBe(true);
+
+    await table.getByRole("button", { name: "Founded" }).click();
+    await page.getByRole("menuitem", { name: "Hide" }).click();
+    await expect(page.getByRole("columnheader", { name: "Founded" })).toHaveCount(0);
+  });
 });
 
 async function openFeedbackDialog(page: Page) {
