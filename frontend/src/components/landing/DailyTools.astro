@@ -86,6 +86,7 @@ const rows = Array.from({ length: Math.ceil(tools.length / 2) }, (_, index) =>
                         >
                             <svg
                                 data-ui-icon
+                                data-motion={tool.icon.replace("tool-", "")}
                                 class="h-[18px] w-[18px] shrink-0 text-foreground opacity-80 transition-opacity group-hover:opacity-100 sm:h-[22px] sm:w-[22px]"
                                 viewBox="0 0 24 24"
                                 aria-hidden="true"
@@ -122,3 +123,58 @@ const rows = Array.from({ length: Math.ceil(tools.length / 2) }, (_, index) =>
 </section>
 
 <ToolIcons />
+
+<style>
+    /* One short move per hover, each in the character of its icon. */
+    @media (prefers-reduced-motion: no-preference) {
+        a:focus-visible [data-motion] {
+            animation: var(--motion) 600ms var(--ease-out);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            a:hover [data-motion] {
+                animation: var(--motion) 600ms var(--ease-out);
+            }
+        }
+    }
+
+    [data-motion="deepseek"] { --motion: tool-swim; }
+    [data-motion="claude"] { --motion: tool-turn; }
+    [data-motion="firefox"] { --motion: tool-spin; }
+    [data-motion="bitwarden"] { --motion: tool-pulse; }
+    [data-motion="docker"] { --motion: tool-float; }
+    [data-motion="warp"] { --motion: tool-dash; }
+    [data-motion="zedindustries"] { --motion: tool-tilt; }
+    [data-motion="apple"] { --motion: tool-sway; }
+
+    @keyframes tool-swim {
+        30% { transform: translate(-2px, 1px) rotate(-10deg); }
+        65% { transform: translate(2px, -2px) rotate(8deg); }
+    }
+    @keyframes tool-turn {
+        to { transform: rotate(90deg); }
+    }
+    @keyframes tool-spin {
+        to { transform: rotate(360deg); }
+    }
+    @keyframes tool-pulse {
+        35% { transform: scale(1.2); }
+        65% { transform: scale(0.95); }
+    }
+    @keyframes tool-float {
+        30% { transform: translateY(-3px) rotate(-4deg); }
+        65% { transform: translateY(1px) rotate(3deg); }
+    }
+    @keyframes tool-dash {
+        30% { transform: translateX(4px) skewX(-10deg); }
+        65% { transform: translateX(-1px); }
+    }
+    @keyframes tool-tilt {
+        40% { transform: scale(1.12) rotate(-12deg); }
+    }
+    @keyframes tool-sway {
+        25% { transform: rotate(-12deg); }
+        55% { transform: rotate(8deg); }
+        80% { transform: rotate(-3deg); }
+    }
+</style>
