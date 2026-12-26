@@ -725,34 +725,36 @@ test.describe("interactions", () => {
   });
 });
 
-test.describe("daily tools icons", () => {
-  const running = (page: Page) =>
-    page
-      .locator("[data-motion]")
-      .evaluateAll((icons) =>
-        icons.flatMap((icon) =>
-          icon
-            .getAnimations()
-            .filter((animation) => animation instanceof CSSAnimation)
-            .map(() => (icon as SVGElement).dataset.motion),
-        ),
-      );
+test.describe("daily tools arrows", () => {
+  /** The names of the tools with a running CSS animation anywhere in their row. */
+  const moving = (page: Page) =>
+    page.locator("a:has([data-arrow])").evaluateAll((tools) =>
+      tools.flatMap((tool) =>
+        tool
+          .getAnimations({ subtree: true })
+          .filter((animation) => animation instanceof CSSAnimation)
+          .map((animation) => {
+            const target = (animation.effect as KeyframeEffect).target;
+            return target?.matches("[data-arrow]") ? tool.getAttribute("href") : "not an arrow";
+          }),
+      ),
+    );
 
-  test("only the hovered icon moves", async ({ page }) => {
+  test("only the arrow of the hovered tool moves", async ({ page }) => {
     await page.goto("/en");
-    const tools = page.locator("a:has([data-motion])");
-    await expect(tools).toHaveCount(8);
+    const tools = page.locator("a:has([data-arrow])");
+    await expect(tools).toHaveCount(12);
     for (const tool of await tools.all()) {
-      const name = await tool.locator("[data-motion]").getAttribute("data-motion");
+      const href = await tool.getAttribute("href");
       await tool.hover();
-      await expect.poll(() => running(page), { intervals: [50] }).toEqual([name]);
+      await expect.poll(() => moving(page), { intervals: [50] }).toEqual([href]);
     }
   });
 
-  test("reduced motion keeps the icons still", async ({ page }) => {
+  test("reduced motion keeps the arrows still", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/en");
-    await page.locator("a:has([data-motion])").first().hover();
-    expect(await running(page)).toEqual([]);
+    await page.locator("a:has([data-arrow])").first().hover();
+    expect(await moving(page)).toEqual([]);
   });
 });
