@@ -16,10 +16,6 @@
         "en": "Rome, Italy",
         "zh": "意大利罗马"
       },
-      "description": {
-        "en": "I own the backend, infrastructure and architecture of an IoT product: API design, data pipelines and database modelling, on Linux servers I run and automate.",
-        "zh": "负责一款 IoT 产品的后端、基础设施与架构：API 设计、数据管道与数据库建模，并管理和自动化其 Linux 服务器。"
-      },
       "highlights": {
         "en": [
           "Oversee backend development, infrastructure and architecture for an IoT product, from API design to data pipelines and database modelling.",
@@ -32,7 +28,29 @@
           "在自己管理的 Linux 服务器上运行 Docker Swarm 与 GitHub Actions，并用 Bash 自动化。"
         ]
       },
-      "current": true
+      "current": true,
+      "summary": {
+        "title": {
+          "en": "I own the backend of an IoT product",
+          "zh": "负责一款 IoT 产品的整个后端"
+        },
+        "detail": {
+          "en": "API design, data pipelines and database modelling, on Linux servers I run and automate.",
+          "zh": "API 设计、数据管道与数据库建模，运行在我自己管理并自动化的 Linux 服务器上。"
+        },
+        "figures": [
+          {
+            "value": {
+              "en": "Live",
+              "zh": "已上线"
+            },
+            "label": {
+              "en": "taken to production",
+              "zh": "投入生产环境"
+            }
+          }
+        ]
+      }
     },
     {
       "startDate": "2023-01-01",
@@ -50,10 +68,6 @@
         "en": "Rome, Italy",
         "zh": "意大利罗马"
       },
-      "description": {
-        "en": "I designed the REST and GraphQL interfaces behind M4, reviewed code, and kept the platform workable across VMs and cloud. Those interfaces serve three product lines.",
-        "zh": "负责 M4 背后的 REST 与 GraphQL 接口设计、代码评审，并让平台在虚拟机和云上都能稳定运行；这些接口服务三条产品线。"
-      },
       "highlights": {
         "en": [
           "Designed, built and maintained the Python architecture and the REST and GraphQL interfaces behind M4, serving three product lines.",
@@ -66,7 +80,29 @@
           "编写单元测试，使用 GitLab CI/CD，并用 Python 与 Bash 自动化 Linux 任务。"
         ]
       },
-      "current": false
+      "current": false,
+      "summary": {
+        "title": {
+          "en": "I designed the interfaces behind M4",
+          "zh": "设计 M4 背后的接口"
+        },
+        "detail": {
+          "en": "REST and GraphQL APIs, code review, and a platform kept workable across VMs and cloud.",
+          "zh": "REST 与 GraphQL API、代码评审，并让平台在虚拟机和云上都能稳定运行。"
+        },
+        "figures": [
+          {
+            "value": {
+              "en": "3",
+              "zh": "3"
+            },
+            "label": {
+              "en": "product lines",
+              "zh": "条产品线"
+            }
+          }
+        ]
+      }
     },
     {
       "startDate": "2022-07-01",
@@ -84,10 +120,6 @@
         "en": "Rome, Italy",
         "zh": "意大利罗马"
       },
-      "description": {
-        "en": "Modernized a weather system: moved a Flask API to FastAPI services, tripled throughput, halved latency, and made deploys simpler.",
-        "zh": "改造气象系统：将 Flask API 迁移到 FastAPI 服务，吞吐量提升至约 3 倍、延迟降低约一半，同时让部署更简单。"
-      },
       "highlights": {
         "en": [
           "Migrated a weather system from Flask to FastAPI services, tripling throughput and halving latency.",
@@ -98,7 +130,39 @@
           "开发微服务，并自动化测试、迁移与部署。"
         ]
       },
-      "current": false
+      "current": false,
+      "summary": {
+        "title": {
+          "en": "I modernized a weather system",
+          "zh": "改造一套气象系统"
+        },
+        "detail": {
+          "en": "Moved a Flask API to FastAPI services, and made deploys simpler.",
+          "zh": "将 Flask API 迁移到 FastAPI 服务，并让部署更简单。"
+        },
+        "figures": [
+          {
+            "value": {
+              "en": "3×",
+              "zh": "3×"
+            },
+            "label": {
+              "en": "throughput",
+              "zh": "吞吐量"
+            }
+          },
+          {
+            "value": {
+              "en": "½",
+              "zh": "½"
+            },
+            "label": {
+              "en": "latency",
+              "zh": "延迟"
+            }
+          }
+        ]
+      }
     },
     {
       "startDate": "2021-10-01",
@@ -116,10 +180,6 @@
         "en": "Rome, Italy",
         "zh": "意大利罗马"
       },
-      "description": {
-        "en": "Integrated ML components into Python workflows and built a Vue and Flask service for a client-facing product.",
-        "zh": "把机器学习组件接入 Python 业务流程，并用 Vue 与 Flask 交付一套面向客户的服务。"
-      },
       "highlights": {
         "en": [
           "Developed API services in Python with Flask and integrated them with data science workflows.",
@@ -130,7 +190,8 @@
           "改进面向客户的 Vue 前端体验。"
         ]
       },
-      "current": false
+      "current": false,
+      "summary": null
     },
     {
       "startDate": "2020-07-01",
@@ -148,10 +209,6 @@
         "en": "Buenos Aires, Argentina",
         "zh": "阿根廷布宜诺斯艾利斯"
       },
-      "description": {
-        "en": "Curated, organized and migrated data with Python.",
-        "zh": "使用 Python 进行数据整理、组织与迁移。"
-      },
       "highlights": {
         "en": [
           "Curated, organized and migrated data with Python."
@@ -160,7 +217,8 @@
           "使用 Python 进行数据整理、组织与迁移。"
         ]
       },
-      "current": false
+      "current": false,
+      "summary": null
     }
   ]
 }

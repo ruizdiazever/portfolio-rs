@@ -12,56 +12,67 @@ test.describe("interactions", () => {
   });
 
 
-  test("experience dots align with their dates", async ({ page }) => {
+  test("experience rows share their columns and show the results", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto("/en");
 
-    const pairs = await page.evaluate(() =>
-      Array.from(document.querySelectorAll("[data-timeline-dot]")).map((dot) => {
-        const date = dot.parentElement?.querySelector("[data-timeline-date]");
+    const rows = page.locator("[data-experience] article");
+    await expect(rows).toHaveCount(5);
+    const airForce = rows.filter({ hasText: "Italian Air Force" });
+    const figures = airForce.locator("[data-experience-figures]");
+    await expect(figures.locator("dt")).toHaveText(["throughput", "latency"]);
+    await expect(figures.locator("dd")).toHaveText(["3×", "½"]);
+    await expect(
+      rows.filter({ hasText: "Renua" }).locator("[data-experience-figures] dt"),
+    ).toHaveText("taken to production");
+
+    // The third column holds the figures, or the dates of the short rows.
+    const lefts = await page
+      .locator("[data-experience-figures], [data-experience] article > p > span:last-child")
+      .evaluateAll((cells) => cells.map((cell) => Math.round(cell.getBoundingClientRect().left)));
+    expect(lefts).toHaveLength(5);
+    expect(new Set(lefts).size).toBe(1);
+
+    await page.setViewportSize({ width: 320, height: 900 });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(320);
+  });
+
+  test("experience dots sit on the rule that joins the jobs", async ({ page }) => {
+    await page.goto("/en");
+
+    const rows = await page.locator("[data-experience] article").evaluateAll((articles) =>
+      articles.map((article) => {
+        const dot = article.querySelector("[data-timeline-dot]")!;
         const dotRect = dot.getBoundingClientRect();
-        const dateRect = date?.getBoundingClientRect();
-        const line = dot.closest(".grid.gap-10");
-        const lineRect = line?.getBoundingClientRect();
-        const lineStyle = line ? getComputedStyle(line, "::after") : null;
+        const company = article.querySelector("h3")!.getBoundingClientRect();
+        const row = article.getBoundingClientRect();
+        const rule = getComputedStyle(article, "::before");
+        const top = row.top + article.clientTop + Number.parseFloat(rule.top);
         return {
           dotX: dotRect.left + dotRect.width / 2,
-          lineX:
-            lineRect && lineStyle
-              ? lineRect.left +
-                Number.parseFloat(lineStyle.left) +
-                Number.parseFloat(lineStyle.width) / 2
-              : 0,
-          dot: dotRect.top + dotRect.height / 2,
-          date: dateRect ? dateRect.top + dateRect.height / 2 : 0,
+          dotY: dotRect.top + dotRect.height / 2,
+          companyY: company.top + company.height / 2,
+          ruleX: row.left + Number.parseFloat(rule.left) + Number.parseFloat(rule.width) / 2,
+          ruleTop: top,
+          ruleBottom: top + Number.parseFloat(rule.height),
+          background: getComputedStyle(dot).backgroundColor,
         };
       }),
     );
 
-    expect(pairs.length).toBeGreaterThan(0);
-    for (const pair of pairs) {
-      expect(Math.abs(pair.dot - pair.date)).toBeLessThanOrEqual(1);
-      expect(Math.abs(pair.dotX - pair.lineX)).toBeLessThanOrEqual(0.25);
-    }
-  });
-
-  test("experience dots are opaque over the timeline rule", async ({ page }) => {
-    await page.goto("/en");
-
-    const dots = await page.evaluate(() =>
-      Array.from(document.querySelectorAll("[data-timeline-dot]")).map(
-        (dot) => ({
-          background: getComputedStyle(dot).backgroundColor,
-          opacity: getComputedStyle(dot).opacity,
-        }),
-      ),
-    );
-
-    expect(dots.length).toBeGreaterThan(0);
-    for (const dot of dots) {
-      expect(dot.opacity).toBe("1");
-      expect(dot.background).not.toMatch(/rgba\(/);
-      expect(dot.background).not.toMatch(/\/\s*[\d.]+\s*\)/);
-    }
+    expect(rows).toHaveLength(5);
+    rows.forEach((row, index) => {
+      expect(Math.abs(row.dotX - row.ruleX)).toBeLessThanOrEqual(0.25);
+      expect(Math.abs(row.dotY - row.companyY)).toBeLessThanOrEqual(1);
+      expect(row.ruleTop).toBeLessThanOrEqual(row.dotY + 6);
+      expect(row.ruleBottom).toBeGreaterThanOrEqual(row.dotY - 6);
+      // The dot is opaque, so the rule never shows through it.
+      expect(row.background).not.toMatch(/rgba\(|\/\s*[\d.]+\s*\)/);
+      const next = rows[index + 1];
+      if (next) expect(Math.abs(next.ruleTop - row.ruleBottom)).toBeLessThanOrEqual(1);
+    });
   });
 
   test("book cards flip in place", async ({ page }) => {

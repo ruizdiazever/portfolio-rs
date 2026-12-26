@@ -71,24 +71,8 @@ const postViews = await Promise.all(
         >
             {m.experience()}
         </h2>
-        <div
-            class="after:absolute after:bottom-0 after:top-4 after:w-px after:bg-border relative isolate pl-6 after:left-0 after:-z-10 grid gap-10"
-        >
-            {
-                entries.map((entry) => (
-                    <div>
-                        <Experience
-                            startDate={entry.startDate}
-                            endDate={entry.endDate}
-                            current={entry.current}
-                            position={entry.position[getLocale()]}
-                            company={entry.company[getLocale()]}
-                            url={entry.url}
-                            description={entry.description[getLocale()]}
-                        />
-                    </div>
-                ))
-            }
+        <div class="pl-6" data-experience>
+            {entries.map((entry) => <Experience entry={entry} />)}
         </div>
     </section>
 
