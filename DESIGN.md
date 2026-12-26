@@ -214,6 +214,15 @@ border and surface; focus uses the global ring; active presses to a subtle scale
   drawing of a page.
 - Below 640px the miniature moves under the text.
 
+### Questions
+
+A native `<details>` accordion between hairlines, on the home and Contact pages.
+The first question starts open and `name` keeps one open at a time. Questions
+are 18px `h3` headings, muted until open, hovered or focused; answers are in
+first person at the reading measure and end in one link, left out when it points
+to the current page. The plus turns into a minus and the answer slides in 180ms;
+reduced motion makes both instant.
+
 ### CV page
 
 Only the basics: a primary PDF download, then hairline-separated rows
