@@ -53,16 +53,20 @@ test.describe("cv", () => {
     expect(resume.basics.location.address).toBeUndefined();
   });
 
-  test("the header reaches work, writing and the CV", async ({ page }) => {
+  test("the footer reaches work, writing and the CV", async ({ page }) => {
     await page.goto("/en/sections/cv");
-    const nav = page.getByRole("navigation", { name: "Primary" });
-    await expect(nav.getByRole("link", { name: "Work" })).toHaveAttribute(
-      "href",
-      "/en#work",
-    );
-    await expect(nav.getByRole("link", { name: "Writing" })).toBeVisible();
-    await expect(
-      nav.getByRole("link", { name: "CV", exact: true }),
-    ).toHaveAttribute("aria-current", "page");
+    const footer = page.locator("footer");
+    for (const [name, href] of [
+      ["Work", "/en#work"],
+      ["Writing", "/en/blog/articles"],
+      ["CV", "/en/sections/cv"],
+    ]) {
+      await expect(
+        footer.getByRole("link", { name, exact: true }),
+      ).toHaveAttribute("href", href);
+      await expect(
+        page.locator("header nav").getByRole("link", { name, exact: true }),
+      ).toHaveCount(0);
+    }
   });
 });

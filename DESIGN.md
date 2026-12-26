@@ -148,9 +148,13 @@ click or system change. The SVG is server-rendered, so there is no layout shift
 while the custom element upgrades. Do not keep a second hand-drawn copy of these
 states.
 
-From `md` up, three text links (Work, Writing, CV) sit before the icon controls:
-14px, 510 weight, muted until hovered or current. Below `md` they live in the
-footer, so the mobile header stays one row.
+The header has no text links: the wordmark on the left, icons on the right. Work,
+Writing and CV are linked from the footer.
+
+### Daily tools
+
+Hovering or focusing a tool plays one 600ms move on its icon, different for each
+tool (`data-motion` in `DailyTools.astro`). Reduced motion turns it off.
 
 ### Page header
 

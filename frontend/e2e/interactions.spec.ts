@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 test.describe("interactions", () => {
   test("skip link is the first focus target", async ({ page }) => {
@@ -722,5 +722,37 @@ test.describe("interactions", () => {
     await expect(page.locator("#book-filter-status")).toHaveText(
       /Showing \d+ items?/,
     );
+  });
+});
+
+test.describe("daily tools icons", () => {
+  const running = (page: Page) =>
+    page
+      .locator("[data-motion]")
+      .evaluateAll((icons) =>
+        icons.flatMap((icon) =>
+          icon
+            .getAnimations()
+            .filter((animation) => animation instanceof CSSAnimation)
+            .map(() => (icon as SVGElement).dataset.motion),
+        ),
+      );
+
+  test("only the hovered icon moves", async ({ page }) => {
+    await page.goto("/en");
+    const tools = page.locator("a:has([data-motion])");
+    await expect(tools).toHaveCount(8);
+    for (const tool of await tools.all()) {
+      const name = await tool.locator("[data-motion]").getAttribute("data-motion");
+      await tool.hover();
+      await expect.poll(() => running(page), { intervals: [50] }).toEqual([name]);
+    }
+  });
+
+  test("reduced motion keeps the icons still", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/en");
+    await page.locator("a:has([data-motion])").first().hover();
+    expect(await running(page)).toEqual([]);
   });
 });
