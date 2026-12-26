@@ -119,6 +119,15 @@ export const onRequest = defineMiddleware(async (context, next) => {
     });
   }
 
+  // Picu left the selected work. Its page was public and indexed.
+  const picuLocale = pathname.match(/^\/(en|zh)\/projects\/picu-iot\/?$/)?.[1];
+  if (picuLocale) {
+    return new Response(null, {
+      status: 301,
+      headers: { Location: `/${picuLocale}#work` },
+    });
+  }
+
   // Articles, and the feeds that carry them, exist in English only. The Chinese
   // addresses were public, so they keep working.
   const chinesePath = pathname.match(/^\/zh(\/.+?)\/?$/)?.[1];

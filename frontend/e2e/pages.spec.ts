@@ -18,7 +18,6 @@ const pages: Array<{
   { path: "/en/blog/organizations-using-rust", heading: "Organizations using Rust" },
   { path: "/en/blog/portfolio-wasm", heading: "Building a Rust/WASM portfolio" },
   { path: "/en/projects/berli-system", heading: "BERLi" },
-  { path: "/en/projects/picu-iot", heading: "Picu IoT" },
   { path: "/en/projects/raau-design", heading: "RAAU Design" },
   { path: "/zh/projects/berli-system", heading: "BERLi" },
 ];
@@ -38,6 +37,36 @@ test("the old books URL redirects to the library", async ({
   await page.goto("/en/sections/books?filter=comic");
   await expect(page).toHaveURL(/\/en\/sections\/library\?filter=comic$/);
   await expect(page.locator("h1")).toHaveText("Library");
+});
+
+test("the retired Picu page redirects to the selected work", async ({
+  page,
+  request,
+}) => {
+  for (const locale of ["en", "zh"]) {
+    const response = await request.get(`/${locale}/projects/picu-iot`, {
+      maxRedirects: 0,
+    });
+    expect(response.status()).toBe(301);
+    expect(response.headers()["location"]).toBe(`/${locale}#work`);
+  }
+
+  await page.goto("/en");
+  await expect(page.locator("#work article h3")).toHaveText([
+    /BERLi/,
+    /RAAU Design/,
+  ]);
+});
+
+test("the RAAU page shows its captures", async ({ page }) => {
+  await page.goto("/en/projects/raau-design");
+  for (const name of [/RAAU home page/, /RAAU product page/]) {
+    const image = page.getByAltText(name);
+    await image.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => image.evaluate((element) => (element as HTMLImageElement).naturalWidth))
+      .toBeGreaterThan(0);
+  }
 });
 
 test("top-level section pages share one page header", async ({ page }) => {

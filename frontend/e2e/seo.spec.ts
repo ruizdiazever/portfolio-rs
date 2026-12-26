@@ -27,7 +27,6 @@ test.describe("seo", () => {
         "/sections/privacy",
         "/blog/articles",
         "/projects/berli-system",
-        "/projects/picu-iot",
         "/projects/raau-design",
       ]) {
         expect(body).toContain(`https://www.everdev.it/${locale}${path}`);
