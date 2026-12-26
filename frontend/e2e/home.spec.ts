@@ -88,6 +88,53 @@ test.describe("home", () => {
     expect(errors).toEqual([]);
   });
 
+  test("sections keep one vertical rhythm", async ({ page }) => {
+    for (const width of [320, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/en");
+
+      const { sections, titles, intro, footer } = await page.evaluate(() => {
+        const box = (element: Element) => element.getBoundingClientRect();
+        const gaps = (elements: Element[]) =>
+          elements
+            .slice(1)
+            .map((element, index) =>
+              Math.round(box(element).top - box(elements[index]).bottom),
+            );
+        const visible = (selector: string) =>
+          Array.from(document.querySelectorAll(selector)).filter(
+            (element) => box(element).height > 0,
+          );
+        const blocks = visible(
+          "[data-home-intro], [data-home-stack] > section",
+        );
+        return {
+          sections: gaps(blocks),
+          titles: blocks.slice(1).map((section) => {
+            const title = section.querySelector("h2")!;
+            return Math.round(
+              box(section.children[1]).top - box(title).bottom,
+            );
+          }),
+          intro: gaps(
+            visible(
+              "[data-home-intro] > div, [data-home-intro] [data-contributions]",
+            ),
+          ),
+          footer: gaps([
+            blocks[blocks.length - 1],
+            document.querySelector("footer > div > div")!,
+          ]),
+        };
+      });
+
+      expect(sections).toEqual([64, 64, 64, 64, 64]);
+      expect(titles).toEqual([24, 24, 24, 24, 24]);
+      expect(new Set(intro)).toEqual(new Set([24]));
+      expect(footer).toEqual([64]);
+    }
+  });
+
   test("ZH landing is translated", async ({ page }) => {
     await page.goto("/zh");
 
