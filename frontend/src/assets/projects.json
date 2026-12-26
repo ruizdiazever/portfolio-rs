@@ -3,7 +3,10 @@
     {
       "id": "468ebc44-4ef0-4e41-8b05-525010becb11",
       "slug": "berli-system",
-      "captures": ["berli-people", "berli-edu"],
+      "captures": [
+        "berli-people",
+        "berli-edu"
+      ],
       "author": [
         "Ever Ruiz Diaz"
       ],
@@ -43,6 +46,10 @@
     {
       "id": "e3399a11-7ce6-4cdc-aba6-7d88d2a412b6",
       "slug": "raau-design",
+      "captures": [
+        "raau-home",
+        "raau-mobile"
+      ],
       "author": [
         "Ever Ruiz Diaz"
       ],
@@ -51,15 +58,14 @@
       "title": "RAAU Design",
       "repository": "",
       "description": {
-        "en": "The digital home for an engineering design studio.",
-        "zh": "RAAU 工程设计工作室的数字主页。"
+        "en": "An online store for a design studio. I build its Rust API, database and infrastructure.",
+        "zh": "一家设计工作室的在线商店。我负责它的 Rust API、数据库与基础设施。"
       },
       "readtime": 0,
       "tech": [
         "rust",
         "postgres",
         "redis",
-        "meilisearch",
         "astro",
         "svelte",
         "docker",
@@ -81,46 +87,6 @@
         "design"
       ],
       "date": "2024-06-20"
-    },
-    {
-      "id": "b3678579-1593-4c8e-891c-7a933f7a3760",
-      "slug": "picu-iot",
-      "author": [
-        "Ever Ruiz Diaz"
-      ],
-      "home": true,
-      "url": "/projects/picu-iot",
-      "title": "Picu IoT",
-      "repository": "",
-      "description": {
-        "en": "An IoT stack built in Rust, from API to dashboard.",
-        "zh": "用 Rust 构建的 IoT 技术栈，从 API 到仪表盘。"
-      },
-      "readtime": 2,
-      "tech": [
-        "rust",
-        "docker",
-        "postgres",
-        "redis",
-        "graphql",
-        "astro",
-        "svelte",
-        "fedora"
-      ],
-      "tags": [
-        "GraphQL",
-        "Rust",
-        "Axum",
-        "IoT",
-        "security",
-        "auth",
-        "credentials",
-        "async-graphql",
-        "backend",
-        "api",
-        "project"
-      ],
-      "date": "2024-01-18"
     }
   ]
 }

@@ -106,20 +106,59 @@ export const projectDetails: Record<string, ProjectDetail> = {
   "raau-design": {
     title: "RAAU Design",
     tagline: {
-      en: "The digital home for an engineering design studio.",
-      zh: "RAAU 工程设计工作室的数字主页。",
+      en: "An online store for a design studio, with its own API in Rust.",
+      zh: "一家设计工作室的在线商店，配有自己的 Rust API。",
     },
     body: {
-      en: "RAAU is an engineering design studio. This is its digital home: a quiet, fast site built to let the work speak. The site is still in progress.",
-      zh: "RAAU 是一家工程设计工作室。这是它的数字主页：安静、快速，让作品自己说话。网站仍在进行中。",
+      en: "RAAU designs objects such as the Utopia lamp. I build what runs behind the store: the API, the database and the infrastructure. A colleague leads the storefront. It is still in progress.",
+      zh: "RAAU 设计 Utopia 灯具这样的物件。我负责商店背后的部分：API、数据库与基础设施；店面由一位同事主导。项目仍在进行中。",
     },
+    sections: [
+      {
+        title: { en: "The storefront", zh: "店面" },
+        text: {
+          en: "Large images and little else, so the object does the talking. Pages are rendered on the server with Astro, and Svelte handles the parts that move: cart, wishlist and account. It speaks English, Italian and Danish.",
+          zh: "大图为主，其余从简，让物件自己说话。页面由 Astro 在服务器端渲染，Svelte 负责需要交互的部分：购物车、心愿单与账户。支持英语、意大利语与丹麦语。",
+        },
+        image: {
+          name: "raau-home",
+          alt: {
+            en: "RAAU home page: the Utopia pendant lamp lit against a black background",
+            zh: "RAAU 首页：黑色背景中点亮的 Utopia 吊灯",
+          },
+        },
+      },
+      {
+        title: { en: "From product to payment", zh: "从商品到付款" },
+        text: {
+          en: "A guest can fill a cart before having an account. The cart lives in Redis for 24 hours and joins the account at sign-in. At checkout the browser sends only products and quantities; the API reads the prices from Postgres and opens the Stripe session.",
+          zh: "访客无需账户即可使用购物车。购物车在 Redis 中保留 24 小时，登录后并入账户。结账时浏览器只发送商品与数量，由 API 从 Postgres 读取价格并创建 Stripe 会话。",
+        },
+        image: {
+          name: "raau-product",
+          alt: {
+            en: "RAAU product page: a large product image with the order panel over it",
+            zh: "RAAU 商品页：大幅商品图，上方叠放订购面板",
+          },
+        },
+      },
+      {
+        title: { en: "Signing in without a password", zh: "无密码登录" },
+        text: {
+          en: "People sign in with an emailed link or with Google. Each account lists its open sessions, with device and location, and can close any of them.",
+          zh: "用户通过邮件链接或 Google 登录。每个账户都能看到自己的活动会话及其设备与位置，并可随时关闭。",
+        },
+      },
+    ],
     stack: [
       "Astro",
       "Svelte",
       "Rust",
+      "Axum",
+      "SQLx",
       "Postgres",
       "Redis",
-      "Meilisearch",
+      "Stripe",
       "Docker",
       "Proxmox",
       "Caddy",
