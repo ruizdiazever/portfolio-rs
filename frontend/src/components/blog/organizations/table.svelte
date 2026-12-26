@@ -9,7 +9,7 @@
 </script>
 
 <!-- List -->
-<h2 id="organizations" class="blog-content-title my-3">
+<h2 id="organizations">
     <a href="#organizations">{m.organizations()}</a>
 </h2>
 

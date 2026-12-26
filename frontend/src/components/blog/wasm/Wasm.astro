@@ -1,6 +1,7 @@
 ---
 import { Content } from "$lib/components/blog/wasm/article-en.mdx";
 import Post from "$lib/components/common/Post.astro";
+import ArticleTable from "$lib/components/blog/ArticleTable.astro";
 import { getPost } from "$lib/common/getPostById";
 
 const ID = "9a5f3584-5a8a-4c22-8460-2d775d54d89b";
@@ -18,5 +19,5 @@ if (!post) throw new Error("Post not found");
     tags={post.tags}
     date={post.date}
 >
-    <Content />
+    <Content components={{ table: ArticleTable }} />
 </Post>

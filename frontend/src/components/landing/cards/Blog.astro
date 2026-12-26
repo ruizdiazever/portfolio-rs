@@ -34,7 +34,7 @@ let {
             <div class="flex flex-col items-left gap-2">
                 {
                     pinned && (
-                        <div class="flex items-center gap-2 text-sm text-muted-foreground">
+                        <div class="flex items-center gap-2 text-xs text-muted-foreground">
                             <Icon
                                 name="pinned"
                                 aria-hidden="true"
@@ -56,22 +56,22 @@ let {
             {description}
         </p>
         <div
-            class="flex flex-wrap justify-left items-center mt-2 text-sm text-muted-foreground gap-4"
+            class="flex flex-wrap justify-left items-center mt-1 text-xs text-muted-foreground gap-4"
         >
             <div class="inline-flex items-center justify-center gap-1 font-medium">
-                <Icon name="eye" aria-hidden="true" class="w-4 h-4 shrink-0" />
+                <Icon name="eye" aria-hidden="true" class="size-3.5 shrink-0" />
                 <span class="whitespace-nowrap tabular-nums"
                     >{views ?? 0} {views === 1 ? m.viewSingular() : m.views()}</span
                 >
             </div>
             <div class="inline-flex items-center justify-center gap-1 font-medium">
-                <Icon name="tag" aria-hidden="true" class="w-4 h-4 shrink-0" />
+                <Icon name="tag" aria-hidden="true" class="size-3.5 shrink-0" />
                 <span class="whitespace-nowrap tabular-nums"
                     >{tags?.length ? tags.length : 0} {m.tags()}</span
                 >
             </div>
             <div class="inline-flex items-center justify-center gap-1 font-medium">
-                <Icon name="date" aria-hidden="true" class="w-4 h-4 shrink-0" />
+                <Icon name="date" aria-hidden="true" class="size-3.5 shrink-0" />
                 <span class="whitespace-nowrap tabular-nums">
                     {formatMonth(date)}
                 </span>

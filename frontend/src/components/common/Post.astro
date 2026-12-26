@@ -25,7 +25,7 @@ let { id, title, description, readTime, tags, date, author }: Props =
 const views = await getVisitRequest(id);
 ---
 
-<div class="relative mx-auto blog mt-10 w-full min-w-0 max-w-full">
+<div class="relative w-full min-w-0">
     <div
         id="back-button"
         inert
@@ -52,87 +52,68 @@ const views = await getVisitRequest(id);
         </a>
     </div>
     <article class="text-card-foreground">
-        <div class="flex items-center justify-center mb-2 md:mb-3">
-            <div class="w-full text-center">
-                <div
-                    class="flex items-center justify-center gap-2 text-card-foreground"
-                >
-                    <p class="flex md:gap-1 text-sm text-muted-foreground tabular-nums">
-                        {readTime}
-                        min read
-                    </p>
-                    <Icon name="timer" aria-hidden="true" size="0.8rem" />
-                </div>
-                <h1 class="text-3xl font-medium tracking-[-0.022em] text-foreground md:text-4xl">
-                    {title}
-                </h1>
-            </div>
-        </div>
-        <div class="space-y-2 not-prose text-center">
-            <p class="text-base text-pretty md:text-lg">{description}</p>
-            <div
-                class="flex flex-wrap justify-center items-center gap-x-4 gap-y-1 text-sm text-muted-foreground"
+        <header class="space-y-4 border-b pt-10 pb-8 sm:pt-12 md:pt-16">
+            <h1
+                class="text-3xl font-medium tracking-[-0.022em] text-foreground md:text-4xl"
             >
-                <div class="flex items-center justify-center gap-1 flex-wrap font-medium">
-                    <Icon name="timer" aria-hidden="true" size="0.8rem" />
-                    <span class="tabular-nums">
-                        {formatMonth(date)}
-                    </span>
-                </div>
-                <div
-                    class="flex items-center justify-center gap-1 flex-wrap font-medium"
-                    title={tags.join(", ")}
-                >
-                    <Icon name="tag" aria-hidden="true" size="0.8rem" />
-                    <span class="tabular-nums">{tags.length} {m.tags()}</span>
-                </div>
-                <div class="flex items-center justify-center">
-                    <span
-                        class="flex items-center justify-center gap-1 flex-wrap font-medium"
-                    >
-                        <Icon name="eye" aria-hidden="true" size="0.8rem" />
-
-                        <span
-                            class="tabular-nums"
-                            data-post-views={id}
-                        >
-                            {views.visits}
-                        </span>
-                        <span
-                            data-post-views-label
-                            data-one={m.viewSingular()}
-                            data-many={m.views()}
-                            >{views.visits === 1 ? m.viewSingular() : m.views()}</span
-                        >
-                    </span>
-                </div>
-            </div>
-            <p class="flex flex-wrap items-center justify-center gap-x-1 text-secondary-foreground pt-3">
+                {title}
+            </h1>
+            <p class="max-w-lead text-lg text-secondary-foreground">
+                {description}
+            </p>
+            <div
+                class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-muted-foreground"
+            >
                 <span class="sr-only">{`${m.author()}: `}</span>
                 {
                     author.map((name) => (
-                        <>
-                            <Media
-                                path={
-                                    name === "Ever Ruiz Diaz"
-                                        ? "site/authors/ever"
-                                        : "site/authors/maxi"
-                                }
-                                widths={[44, 88]}
-                                width={22}
-                                height={22}
-                                sizes="22px"
-                                alt={name}
-                                class="rounded-full"
-                            />
-                            <span class="ml-1 mr-2">{name}</span>
-                        </>
+                        <span class="flex items-center gap-1.5 text-foreground">
+                            <span class="shrink-0">
+                                <Media
+                                    path={
+                                        name === "Ever Ruiz Diaz"
+                                            ? "site/authors/ever"
+                                            : "site/authors/maxi"
+                                    }
+                                    widths={[44, 88]}
+                                    width={22}
+                                    height={22}
+                                    sizes="22px"
+                                    alt=""
+                                    class="rounded-full"
+                                />
+                            </span>
+                            {name}
+                        </span>
                     ))
                 }
-            </p>
-        </div>
-        <hr class="my-8 h-px border-0 bg-border" />
-        <div class="mt-6 space-y-4"><slot /></div>
+                <div class="flex items-center gap-1">
+                    <Icon name="date" aria-hidden="true" class="size-3.5 shrink-0" />
+                    <span class="tabular-nums">{formatMonth(date)}</span>
+                </div>
+                <div class="flex items-center gap-1">
+                    <Icon name="timer" aria-hidden="true" class="size-3.5 shrink-0" />
+                    <span class="tabular-nums">{readTime} min read</span>
+                </div>
+                <div class="flex items-center gap-1" title={tags.join(", ")}>
+                    <Icon name="tag" aria-hidden="true" class="size-3.5 shrink-0" />
+                    <span class="tabular-nums">{tags.length} {m.tags()}</span>
+                </div>
+                <div class="flex items-center gap-1">
+                    <Icon name="eye" aria-hidden="true" class="size-3.5 shrink-0" />
+                    <span class="tabular-nums" data-post-views={id}>
+                        {views.visits}
+                    </span>
+                    <span
+                        data-post-views-label
+                        data-one={m.viewSingular()}
+                        data-many={m.views()}
+                        >{views.visits === 1 ? m.viewSingular() : m.views()}</span
+                    >
+                </div>
+            </div>
+        </header>
+        <div class="article-body pt-8"><slot /></div>
         <Feedback client:idle title={title} {id} language={getLocale()} />
         <Toast client:idle />
     </article>
@@ -159,16 +140,6 @@ const views = await getVisitRequest(id);
     }
 
     const backButton = document.getElementById("back-button");
-
-    document
-        .querySelectorAll<HTMLTableElement>(".blog-content-table")
-        .forEach((table) => {
-            if (table.parentElement?.classList.contains("table-scroll")) return;
-            const wrapper = document.createElement("div");
-            wrapper.className = "table-scroll";
-            table.parentElement?.insertBefore(wrapper, table);
-            wrapper.appendChild(table);
-        });
 
     if (backButton) {
         const updateBackButton = () => {

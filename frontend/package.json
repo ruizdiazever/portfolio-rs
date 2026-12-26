@@ -32,7 +32,6 @@
     "morphicons": "^2.0.2",
     "pdfkit": "^0.21.0",
     "reading-time": "^1.5.0",
-    "rehype-class-names": "^2.0.0",
     "satori-astro": "^0.4.1",
     "satori-html": "^0.3.2",
     "sharp": "^0.35.6",

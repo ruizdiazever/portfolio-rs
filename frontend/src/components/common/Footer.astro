@@ -14,6 +14,7 @@ const urls = getUrls();
 const links = [
     { href: `${urls.home}#work`, label: m.work() },
     { href: urls.articles, label: m.blog() },
+    { href: urls.libraryDefault, label: m.library() },
     { href: urls.cv, label: m.cv() },
     { href: urls.about, label: m.about() },
     { href: urls.contact, label: m.contact() },
@@ -51,16 +52,14 @@ const links = [
             <p
                 class="flex mt-4 text-center text-sm text-muted-foreground md:mt-0 lg:text-right"
             >
-                Ever Ruiz Diaz<span class="mx-1">-</span>{
-                    new Date().getFullYear()
-                }
+                © {new Date().getFullYear()} Ever Ruiz Diaz
             </p>
         </div>
         <nav
             aria-label={m.footerNav()}
             class="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-muted-foreground md:justify-between"
         >
-            <ul class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            <ul class="contents md:flex md:flex-wrap md:items-center md:gap-x-5 md:gap-y-2">
                 {
                     links.map((link) => (
                         <li>

@@ -96,7 +96,9 @@ Rules:
   size for every viewport; it makes line breaks unpredictable.
 - Enable `cv01` and `ss03`; use `font-variant-numeric: slashed-zero` and
   `tabular-nums` for counters, dates and table figures.
-- Long-form copy is 60 to 75 characters per line. Use `text-wrap: balance` on
+- Long-form copy is 60 to 75 characters per line: `max-w-measure` (35rem) for
+  16px text and `max-w-lead` (42rem) for an 18px lead. Do not use `ch` for this;
+  Inter's zero is wider than its average letter. Use `text-wrap: balance` on
   headings and `text-wrap: pretty` on paragraphs, never balance on body copy.
 - Chinese uses the same scale with the system CJK fallback stack. Mixed
   direction values use `<bdi>` when needed.
@@ -166,7 +168,7 @@ still. Reduced motion turns it off.
 
 Top-level section pages use one shared header, left aligned to the page's
 content column. It carries the page's only `h1` at the editorial page size
-(28/32/36px), an optional 18px lead capped at 60 characters, and an optional
+(28/32/36px), an optional 18px lead at `max-w-lead`, and an optional
 row for the page's actions or filters. The top offset is the same on every
 section so the title lands in the same place when moving between pages. Titles
 use `text-wrap: balance`; leads use `text-wrap: pretty`.
@@ -177,8 +179,21 @@ action row and share that edge. The Writing index carries its RSS link in the
 same row.
 
 Project pages keep the compact page title because they are subpages with a back
-link and status above the title. Articles keep the centered reading header.
-Those are deliberate context variants, not a second page-title system.
+link and status above the title. Articles use the post title size on the same
+axis and top offset, with one metadata row under the lead.
+
+### Articles
+
+`.article-body` in `app.css` owns the rhythm: 48px above a section, 12px under
+its title, 16px between paragraphs, 24px after media and tables. Text keeps
+the reading measure; media and tables take the full column. Every table sits in
+`.table-scroll` (`ArticleTable.astro` for Astro and MDX). Do not style article
+elements one by one.
+
+### External links
+
+An underline and a 14px `arrow-up-right` icon. Never the `↗` character, which
+iOS can draw as an emoji. `arrow-right` is for links inside the site.
 
 ### Section links
 
