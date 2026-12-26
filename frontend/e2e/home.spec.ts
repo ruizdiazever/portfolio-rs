@@ -218,8 +218,7 @@ test.describe("questions", () => {
     const items = page.locator("details.question");
     const open = page.locator("details.question[open]");
     await expect(items).toHaveCount(4);
-    await expect(open).toHaveCount(1);
-    await expect(items.first()).toHaveAttribute("open");
+    await expect(open).toHaveCount(0);
 
     await items.nth(1).locator("summary").click();
     await expect(items.nth(1)).toHaveAttribute("open");

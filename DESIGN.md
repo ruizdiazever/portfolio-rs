@@ -217,7 +217,7 @@ border and surface; focus uses the global ring; active presses to a subtle scale
 ### Questions
 
 A native `<details>` accordion between hairlines, on the home and Contact pages.
-The first question starts open and `name` keeps one open at a time. Questions
+Every question starts closed and `name` keeps at most one open at a time. Questions
 are 18px `h3` headings, muted until open, hovered or focused; answers are in
 first person at the reading measure and end in one link, left out when it points
 to the current page. The plus turns into a minus and the answer slides in 180ms;
