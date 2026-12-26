@@ -19,14 +19,15 @@ const BODY = "#333333";
 const MUTED = "#666666";
 const RULE = "#dedede";
 const MARGIN = 44;
-/** Section titles hang in the left column, as on the CV page. */
-const LABEL_WIDTH = 84;
-const LEADING = 1.6;
+/** Dates and labels hang in the left column; the text they name sits beside them. */
+const LABEL_WIDTH = 94;
+const LEADING = 1.3;
 
 /**
- * The same quiet grid as the CV page: hairlines, titles on the left, content on
- * the right. It stays real text in reading order with standard headings and
- * embedded fonts, which is what applicant tracking systems parse reliably.
+ * The quiet grid of the CV page: hairlines, labels on the left, text on the
+ * right. Section titles keep a line of their own, because applicant tracking
+ * systems find sections by that line; a title beside its content is read as
+ * part of the first sentence. Real text, reading order and embedded fonts.
  * Tagged, so screen readers get headings, lists and links.
  */
 async function render(): Promise<Buffer> {
@@ -38,7 +39,7 @@ async function render(): Promise<Buffer> {
   ]);
   const doc = new PDFDocument({
     size: "A4",
-    margins: { top: 42, bottom: 34, left: MARGIN, right: MARGIN },
+    margins: { top: 36, bottom: 30, left: MARGIN, right: MARGIN },
     pdfVersion: "1.7",
     tagged: true,
     lang: "en",
@@ -77,61 +78,72 @@ async function render(): Promise<Buffer> {
   };
 
   const section = (title: string, firstBlock: number, draw: () => void) => {
-    keepTogether(24 + firstBlock);
-    const rule = doc.y + 10;
+    keepTogether(34 + firstBlock);
+    const rule = doc.y + 8;
     doc.markContent("Artifact", { type: "Layout" });
     doc.moveTo(MARGIN, rule).lineTo(right, rule).lineWidth(0.5).strokeColor(RULE).stroke();
     doc.endMarkedContent();
-    const y = rule + 11.5;
     tag("H2", () => {
-      style("semibold", 9.5, INK).text(title, MARGIN, y, { width: LABEL_WIDTH - 10 });
+      style("semibold", 11, INK).text(title, MARGIN, rule + 8, { width: right - MARGIN });
     });
-    doc.y = y;
+    doc.y += 4;
     draw();
   };
 
-  /** Narrows the lines a little when that keeps a lone word off the last one. */
+  const lastLineWidth = (text: string, max: number) => {
+    let line = "";
+    for (const word of text.split(" ")) {
+      const next = line ? `${line} ${word}` : word;
+      line = line && doc.widthOfString(next) > max ? word : next;
+    }
+    return doc.widthOfString(line);
+  };
+
+  /** Narrows a paragraph only when its last line would hold a lone word. */
   const prettyWidth = (text: string, max: number) => {
     const height = (value: number) =>
       doc.heightOfString(text, { width: value, lineGap: LEADING });
     const limit = height(max);
     let best = max;
-    while (best - 6 > max * 0.88 && height(best - 6) <= limit) best -= 6;
+    while (
+      lastLineWidth(text, best) < max * 0.15 &&
+      best > max * 0.8 &&
+      height(best - 6) <= limit
+    ) {
+      best -= 6;
+    }
     return best;
   };
 
-  const paragraph = (text: string) =>
+  const paragraph = (text: string, x: number) =>
     tag("P", () => {
-      style("regular", 9, BODY).text(text, left, doc.y, {
-        width: prettyWidth(text, width),
+      style("regular", 9, BODY).text(text, x, doc.y, {
+        width: prettyWidth(text, right - x),
         lineGap: LEADING,
       });
     });
 
-  /** Bold name, quiet detail on the same line, dates on the right edge. */
-  const titleRow = (title: string, detail: string | null, aside: string) => {
+  /** The label is drawn after its text, so it follows the heading it dates. */
+  const label = (text: string, y: number) =>
+    style("regular", 8.2, MUTED).text(text, MARGIN, y, { lineBreak: false });
+
+  const titleRow = (title: string, detail: string, period: string) => {
     const y = doc.y;
-    const asideWidth = style("regular", 8.5, MUTED).widthOfString(aside) + 1;
     tag("H3", () => {
-      style("semibold", 9.5, INK).text(title, left, y, {
-        width: width - asideWidth - 12,
-        continued: detail !== null,
-      });
-      if (detail) style("regular", 9.5, BODY).text(`, ${detail}`);
+      style("semibold", 9.5, INK).text(title, left, y, { width, continued: true });
+      style("regular", 9.5, BODY).text(`, ${detail}`);
     });
     const after = doc.y;
     tag("P", () => {
-      style("regular", 8.5, MUTED).text(aside, right - asideWidth + 1, y + 0.8, {
-        lineBreak: false,
-      });
+      label(period, y + 0.8);
     });
-    doc.y = after + 3;
+    doc.y = after + 2.5;
   };
 
   const bulletHeight = (items: string[]) => {
     style("regular", 9, BODY);
     return items.reduce(
-      (sum, item) => sum + doc.heightOfString(item, { width: width - 11, lineGap: LEADING }) + 1.5,
+      (sum, item) => sum + doc.heightOfString(item, { width: width - 9, lineGap: LEADING }) + 1.5,
       0,
     );
   };
@@ -150,8 +162,8 @@ async function render(): Promise<Buffer> {
       );
       row.add(
         doc.struct("LBody", {}, () => {
-          style("regular", 9, BODY).text(item, left + 11, y, {
-            width: prettyWidth(item, width - 11),
+          style("regular", 9, BODY).text(item, left + 9, y, {
+            width: prettyWidth(item, width - 9),
             lineGap: LEADING,
           });
         }),
@@ -184,51 +196,54 @@ async function render(): Promise<Buffer> {
   }
   doc.y = contactY + 13;
 
-  section(cv.headings.summary, 50, () => paragraph(cv.summary));
+  section(cv.headings.summary, 50, () => paragraph(cv.summary, MARGIN));
 
   section(cv.headings.experience, 60, () => {
     cv.experience.forEach((entry, index) => {
-      if (index > 0) doc.y += 7;
+      if (index > 0) doc.y += 6;
       keepTogether(16 + bulletHeight(entry.highlights));
       titleRow(entry.position, `${entry.company}, ${entry.location}`, entry.period);
       bullets(entry.highlights);
     });
   });
 
-  section(cv.headings.projects, 40, () => {
-    tag("P", () => {
-      style("semibold", 9.5, INK).text(cv.project.name, left, doc.y, {
-        width,
-        link: cv.project.url,
-      });
-    });
-    doc.y += 3;
-    paragraph(cv.project.description);
+  section(cv.headings.projects, 30, () => {
+    const y = doc.y;
+    root.add(
+      doc.struct("H3", {}, [
+        doc.struct("Link", {}, () => {
+          style("semibold", 9.5, INK).text(cv.project.name, MARGIN, y - 0.4, {
+            lineBreak: false,
+            link: cv.project.url,
+          });
+        }),
+      ]),
+    );
+    doc.y = y;
+    paragraph(cv.project.description, left);
   });
 
   section(cv.headings.skills, 80, () => {
-    const nameWidth = 80;
     for (const group of cv.skills) {
       const y = doc.y;
+      const items = group.items.join(", ");
       tag("P", () => {
-        style("regular", 9, MUTED).text(group.name, left, y, { lineBreak: false });
-        const items = group.items.join(", ");
-        style("regular", 9, INK).text(items, left + nameWidth, y, {
-          width: prettyWidth(items, width - nameWidth),
+        label(group.name, y + 0.4);
+        style("regular", 9, BODY).text(items, left, y, {
+          width: prettyWidth(items, width),
           lineGap: LEADING,
         });
       });
-      doc.y += 2;
+      doc.y += 1.5;
     }
   });
 
-  section(cv.headings.education, 30, () => {
-    titleRow(cv.education.degree, null, cv.education.period);
-    paragraph(cv.education.school);
-  });
+  section(cv.headings.education, 14, () =>
+    titleRow(cv.education.degree, cv.education.school, cv.education.period),
+  );
 
   section(cv.headings.languages, 14, () =>
-    paragraph(cv.languages.map(({ name, level }) => `${name} (${level})`).join(", ")),
+    paragraph(cv.languages.map(({ name, level }) => `${name} (${level})`).join(", "), MARGIN),
   );
 
   root.end();

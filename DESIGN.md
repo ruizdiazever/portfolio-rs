@@ -206,9 +206,10 @@ with a 16px heading on the left and its content on the right. Below 768px the
 heading sits on top. Responsibilities stay on the home page and in the PDF; do
 not repeat them here.
 
-The PDF uses the same grid in ink on white: titles hang on the left, content and
-dates share the right. It must stay on one A4 page, with real text in reading
-order.
+The PDF is ink on white with the same hairlines: dates and labels hang on the
+left, their text sits on the right. Section titles take a line of their own,
+because applicant tracking systems find sections by it. It must stay on one A4
+page, with real text in reading order.
 
 ### Back links
 
