@@ -55,17 +55,13 @@ const covers = [
                         </span>
                     )}
                     {art === "cv" && (
-                        <>
-                            <span class="sheet" data-text="ES" />
-                            <span class="sheet" data-text="IT" />
-                            <span class="sheet">
-                                <span class="name" data-text={cv.name} />
-                                <span class="role" data-text={cv.headline} />
-                                {cv.experience.slice(0, 2).map((entry) => (
-                                    <span class="job" data-text={entry.company} />
-                                ))}
-                            </span>
-                        </>
+                        <span class="sheet">
+                            <span class="name" data-text={cv.name} />
+                            <span class="role" data-text={cv.headline} />
+                            {cv.experience.slice(0, 2).map((entry) => (
+                                <span class="job" data-text={entry.company} />
+                            ))}
+                        </span>
                     )}
                     {art === "contact" &&
                         ["Hola", "Ciao", "Hello"].map((greeting) => (

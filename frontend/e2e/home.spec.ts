@@ -187,7 +187,7 @@ test.describe("home", () => {
     await expect(cards).toHaveCount(4);
     for (const [name, path] of [
       ["About Based in Rome, Italy", "about"],
-      ["CV PDF in EN, IT and ES", "cv"],
+      ["CV Experience and skills", "cv"],
       ["Contact I read every message", "contact"],
       ["Library Games, books, comics", "library"],
     ]) {
