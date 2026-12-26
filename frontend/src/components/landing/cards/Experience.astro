@@ -2,73 +2,77 @@
 import { getLocale } from "@paraglide/runtime";
 import LinkExternal from "$lib/components/common/LinkExternal.astro";
 import { formatMonth } from "$lib/common/formatDate";
+import type { Entry } from "$lib/common/getExperience";
 
 interface Props {
-    startDate: Date;
-    endDate: Date | null;
-    current: boolean;
-    position: string;
-    company: string;
-    url: string | null;
-    description?: string;
-    highlights?: string[];
+    entry: Entry;
 }
 
-let {
-    position,
-    description,
-    startDate,
-    endDate,
-    current,
-    url,
-    company,
-    highlights = [],
-}: Props = Astro.props;
+const { entry } = Astro.props;
+const { url, summary } = entry;
+const locale = getLocale();
+const company = entry.company[locale];
+const present = locale === "zh" ? "至今" : "Present";
+const dates = `${formatMonth(entry.startDate)} - ${entry.endDate ? formatMonth(entry.endDate) : present}`;
 ---
 
-<div class="relative z-10 grid gap-1">
-    <div
-        class={`absolute left-0 top-1 z-20 aspect-square w-3 -translate-x-[29.5px] rounded-full ring-[3px] ring-background ${current ? "is-current" : ""}`}
-        data-timeline-dot
-    >
-    </div>
-    <div class="text-xs text-muted-foreground tabular-nums" data-timeline-date>
-        {formatMonth(startDate)} - {endDate ? formatMonth(endDate) : getLocale() === "zh" ? "至今" : "Present"}
-    </div>
-    <h3 class="text-xl font-medium tracking-[-0.012em] text-foreground">{position}</h3>
-    <div class="mb-1 text-md text-muted-foreground">
-        {url ? <LinkExternal title={company} url={url} /> : company}
+<article
+    class:list={[
+        "grid border-t md:gap-x-6",
+        // Chinese dates are wider, and the short rows keep them on one line.
+        locale === "zh"
+            ? "md:grid-cols-[11rem_minmax(0,1fr)_11rem]"
+            : "md:grid-cols-[11rem_minmax(0,1fr)_9rem]",
+        summary ? "gap-y-3 py-6" : "gap-y-1 py-4",
+    ]}
+>
+    <div>
+        <h3 class="text-md font-medium text-foreground">
+            {url ? <LinkExternal title={company} url={url} /> : company}
+        </h3>
+        {
+            summary && (
+                <p class="mt-1 text-sm text-muted-foreground">
+                    {entry.position[locale]}
+                    <span class="block tabular-nums">{dates}</span>
+                </p>
+            )
+        }
     </div>
     {
-        description && (
-            <p class="max-w-measure text-md text-secondary-foreground">{description}</p>
+        summary ? (
+            <>
+                <div class:list={["max-w-measure", summary.figures.length === 0 && "md:col-span-2"]}>
+                    <p class="text-lg font-medium tracking-[-0.012em] text-balance text-foreground">
+                        {summary.title[locale]}
+                    </p>
+                    <p class="mt-1 text-md text-pretty text-secondary-foreground">
+                        {summary.detail[locale]}
+                    </p>
+                </div>
+                {summary.figures.length > 0 && (
+                    <dl
+                        class="mt-1 flex gap-8 md:mt-0 md:gap-6"
+                        data-experience-figures
+                    >
+                        {summary.figures.map(({ value, label }) => (
+                            <div class="flex flex-col-reverse justify-end">
+                                <dt class="text-xs text-muted-foreground">
+                                    {label[locale]}
+                                </dt>
+                                <dd class="text-4xl font-medium tracking-[-0.022em] text-foreground tabular-nums">
+                                    {value}
+                                </dd>
+                            </div>
+                        ))}
+                    </dl>
+                )}
+            </>
+        ) : (
+            <p class="flex flex-col text-sm text-muted-foreground sm:flex-row sm:justify-between md:contents">
+                <span class="md:self-center">{entry.position[locale]}</span>
+                <span class="tabular-nums md:self-center">{dates}</span>
+            </p>
         )
     }
-    {
-        highlights.length > 0 && (
-            <ul class="list-disc space-y-1 pl-5 text-md text-pretty text-secondary-foreground marker:text-muted-foreground">
-                {highlights.map((item) => (
-                    <li>{item}</li>
-                ))}
-            </ul>
-        )
-    }
-</div>
-
-<style>
-    [data-timeline-dot] {
-        background-color: color-mix(
-            in srgb,
-            var(--foreground) 20%,
-            var(--background)
-        );
-    }
-
-    [data-timeline-dot].is-current {
-        background-color: color-mix(
-            in srgb,
-            var(--foreground) 70%,
-            var(--background)
-        );
-    }
-</style>
+</article>

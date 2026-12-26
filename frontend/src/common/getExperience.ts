@@ -18,10 +18,14 @@ const entrySchema = z.object({
   url: z.url().nullable(),
   location: cvText,
   highlights: cvList,
-  description: z.object({
-    en: z.string(),
-    zh: z.string(),
-  }),
+  /** What the home shows. Older jobs have none and take a single line. */
+  summary: z
+    .object({
+      title: cvText,
+      detail: cvText,
+      figures: z.array(z.object({ value: z.string(), label: cvText })),
+    })
+    .nullable(),
   current: z.boolean(),
 });
 
@@ -29,7 +33,7 @@ const entriesDataSchema = z.object({
   entries: z.array(entrySchema),
 });
 
-type Entry = z.infer<typeof entrySchema>;
+export type Entry = z.infer<typeof entrySchema>;
 
 let cache: Entry[] | undefined;
 

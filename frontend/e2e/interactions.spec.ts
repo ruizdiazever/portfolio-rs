@@ -12,56 +12,28 @@ test.describe("interactions", () => {
   });
 
 
-  test("experience dots align with their dates", async ({ page }) => {
+  test("experience rows share their columns and show the results", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto("/en");
 
-    const pairs = await page.evaluate(() =>
-      Array.from(document.querySelectorAll("[data-timeline-dot]")).map((dot) => {
-        const date = dot.parentElement?.querySelector("[data-timeline-date]");
-        const dotRect = dot.getBoundingClientRect();
-        const dateRect = date?.getBoundingClientRect();
-        const line = dot.closest(".grid.gap-10");
-        const lineRect = line?.getBoundingClientRect();
-        const lineStyle = line ? getComputedStyle(line, "::after") : null;
-        return {
-          dotX: dotRect.left + dotRect.width / 2,
-          lineX:
-            lineRect && lineStyle
-              ? lineRect.left +
-                Number.parseFloat(lineStyle.left) +
-                Number.parseFloat(lineStyle.width) / 2
-              : 0,
-          dot: dotRect.top + dotRect.height / 2,
-          date: dateRect ? dateRect.top + dateRect.height / 2 : 0,
-        };
-      }),
-    );
+    const rows = page.locator("[data-experience] article");
+    await expect(rows).toHaveCount(5);
+    const airForce = rows.filter({ hasText: "Italian Air Force" });
+    const figures = airForce.locator("[data-experience-figures]");
+    await expect(figures.locator("dt")).toHaveText(["throughput", "latency"]);
+    await expect(figures.locator("dd")).toHaveText(["3×", "½"]);
 
-    expect(pairs.length).toBeGreaterThan(0);
-    for (const pair of pairs) {
-      expect(Math.abs(pair.dot - pair.date)).toBeLessThanOrEqual(1);
-      expect(Math.abs(pair.dotX - pair.lineX)).toBeLessThanOrEqual(0.25);
-    }
-  });
+    // The third column holds the figures, or the dates of the short rows.
+    const lefts = await page
+      .locator("[data-experience-figures], [data-experience] article > p > span:last-child")
+      .evaluateAll((cells) => cells.map((cell) => Math.round(cell.getBoundingClientRect().left)));
+    expect(lefts).toHaveLength(4);
+    expect(new Set(lefts).size).toBe(1);
 
-  test("experience dots are opaque over the timeline rule", async ({ page }) => {
-    await page.goto("/en");
-
-    const dots = await page.evaluate(() =>
-      Array.from(document.querySelectorAll("[data-timeline-dot]")).map(
-        (dot) => ({
-          background: getComputedStyle(dot).backgroundColor,
-          opacity: getComputedStyle(dot).opacity,
-        }),
-      ),
-    );
-
-    expect(dots.length).toBeGreaterThan(0);
-    for (const dot of dots) {
-      expect(dot.opacity).toBe("1");
-      expect(dot.background).not.toMatch(/rgba\(/);
-      expect(dot.background).not.toMatch(/\/\s*[\d.]+\s*\)/);
-    }
+    await page.setViewportSize({ width: 320, height: 900 });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(320);
   });
 
   test("book cards flip in place", async ({ page }) => {

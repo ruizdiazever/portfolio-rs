@@ -250,11 +250,14 @@ title is an `h3` on the home page and an `h2` on the Writing page. Metadata is
 
 ### Experience
 
-A timeline with a dot aligned to the date line. Dates are `tabular-nums`. The
-role is an `h3`; the company link is external and clearly underlined. The dot is
-opaque so the rule never shows through it, and its fill marks the current role.
-The dot is decorative and never the only status cue, since the dates carry the
-same information.
+Rows between hairlines, in three columns from 768px: the company with the role
+and dates, what the job was about, and its results as figures. The company is an
+`h3`, and its link is external and clearly underlined. Figures are 32px over a
+13px label, at most two per job, and only numbers that can be backed up. A job
+without figures lets its text take the third column. Older jobs, with no
+`summary` in `experiences.json`, take one line: company, role and dates. Below
+768px the columns stack and the figures follow the text. Dates and figures are
+`tabular-nums`.
 
 ### Project cards
 
