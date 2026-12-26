@@ -153,8 +153,9 @@ Writing and CV are linked from the footer.
 
 ### Daily tools
 
-Hovering or focusing a tool plays one 600ms move on its icon, different for each
-tool (`data-motion` in `DailyTools.astro`). Reduced motion turns it off.
+Hovering or focusing a tool moves only the arrow at the right: it leaves through
+its corner and comes back from the other one, once, in 400ms. The logos stay
+still. Reduced motion turns it off.
 
 ### Page header
 

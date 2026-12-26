@@ -50,7 +50,7 @@ test.describe("home", () => {
     );
     const dailyTools = page.locator("section").filter({ hasText: "Daily tools" });
     const icons = dailyTools.locator("svg[data-ui-icon]");
-    await expect(icons).toHaveCount(8);
+    await expect(icons).toHaveCount(12);
     const iconHrefs = await icons
       .locator("use")
       .evaluateAll((uses) =>
@@ -64,6 +64,10 @@ test.describe("home", () => {
       "#tool-docker",
       "#tool-warp",
       "#tool-zedindustries",
+      "#tool-dbdelve",
+      "#tool-blender",
+      "#tool-autodesk",
+      "#tool-amphetamine",
       "#tool-apple",
     ]);
     const headings = (await page.locator("main h2").allTextContents()).map(
