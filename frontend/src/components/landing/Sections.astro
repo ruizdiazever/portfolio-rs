@@ -1,29 +1,90 @@
 ---
 import { Icon } from "astro-icon/components";
+import Media from "$lib/components/common/Media.astro";
+import { getCv } from "$lib/common/cv";
 import { getUrls } from "$lib/common/urls";
 import * as m from "@paraglide/messages.js";
+import { getLocale } from "@paraglide/runtime";
 
 const urls = getUrls();
+const cv = getCv(getLocale());
+
+const sections = [
+    { art: "about", href: urls.about, text: m.about(), hint: m.sectionAboutHint() },
+    { art: "cv", href: urls.cv, text: m.cv(), hint: m.sectionCvHint() },
+    { art: "contact", href: urls.contact, text: m.contact(), hint: m.sectionContactHint() },
+    { art: "library", href: urls.libraryDefault, text: m.library(), hint: m.sectionLibraryHint() },
+] as const;
+
+const covers = [
+    "books/fantasy/the-last-wish/cover",
+    "books/technical/rust-atomics-and-locks/cover",
+    "books/comics/watchmen/cover",
+];
+
+// The miniatures are decorative. Their words live in data attributes and are
+// painted by CSS, so they stay out of the link names and the Markdown version.
 ---
 
 <div class="grid grid-cols-2 gap-4" data-sections>
     {
-        [
-            { href: urls.about, text: m.about() },
-            { href: urls.cv, text: m.cv() },
-            { href: urls.contact, text: m.contact() },
-            { href: urls.libraryDefault, text: m.library() },
-        ].map((link) => (
-            <a
-                class="group flex items-center justify-between px-4 py-3 text-md font-medium text-foreground bg-card border rounded-lg hover:border-foreground/30 hover:bg-muted/40 transition-[border-color,background-color,transform] duration-150 ease-out active:scale-[0.99]"
-                href={link.href}
-            >
-                {link.text}
-                <Icon
-                    name="arrow-right"
-                    aria-hidden="true"
-                    class="duration-150 ease-out group-hover:translate-x-[1.5px] w-4 h-4"
-                />
+        sections.map(({ art, href, text, hint }) => (
+            <a class="section-card" data-art={art} href={href}>
+                <span class="relative z-10 block">
+                    <span class="flex items-center gap-1.5 text-md font-medium text-foreground">
+                        {text}
+                        <Icon
+                            name="arrow-right"
+                            aria-hidden="true"
+                            class="arrow h-4 w-4 shrink-0"
+                        />
+                    </span>{" "}
+                    <span class="block text-xs text-muted-foreground">{hint}</span>
+                </span>
+                <span class="art" aria-hidden="true">
+                    {art === "about" && (
+                        <span class="print">
+                            <Media
+                                path="site/about"
+                                widths={[800]}
+                                width={800}
+                                height={600}
+                                sizes="348px"
+                                alt=""
+                            />
+                        </span>
+                    )}
+                    {art === "cv" && (
+                        <>
+                            <span class="sheet" data-text="ES" />
+                            <span class="sheet" data-text="IT" />
+                            <span class="sheet">
+                                <span class="name" data-text={cv.name} />
+                                <span class="role" data-text={cv.headline} />
+                                {cv.experience.slice(0, 2).map((entry) => (
+                                    <span class="job" data-text={entry.company} />
+                                ))}
+                            </span>
+                        </>
+                    )}
+                    {art === "contact" &&
+                        ["Hola", "Ciao", "Hello"].map((greeting) => (
+                            <span class="bubble" data-text={greeting} />
+                        ))}
+                    {art === "library" &&
+                        covers.map((path) => (
+                            <span class="cover">
+                                <Media
+                                    path={path}
+                                    widths={[480]}
+                                    width={480}
+                                    height={720}
+                                    sizes="72px"
+                                    alt=""
+                                />
+                            </span>
+                        ))}
+                </span>
             </a>
         ))
     }

@@ -175,4 +175,37 @@ test.describe("home", () => {
       await expect(links.nth(index)).toHaveAttribute("href", /^\/en\//);
     }
   });
+
+  test("section cards name their page and keep the miniatures decorative", async ({
+    page,
+    request,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto("/en");
+
+    const cards = page.locator("[data-sections] a");
+    await expect(cards).toHaveCount(4);
+    for (const [name, path] of [
+      ["About Based in Rome, Italy", "about"],
+      ["CV PDF in EN, IT and ES", "cv"],
+      ["Contact I read every message", "contact"],
+      ["Library Games, books, comics", "library"],
+    ]) {
+      const card = cards.and(page.getByRole("link", { name, exact: true }));
+      await expect(card).toHaveAttribute(
+        "href",
+        new RegExp(`^/en/sections/${path}`),
+      );
+      const [text, art] = await card.evaluate((element) => [
+        element.children[0].getBoundingClientRect().bottom,
+        element.children[1].getBoundingClientRect().top,
+      ]);
+      expect(text).toBeLessThanOrEqual(art);
+    }
+
+    const markdown = await request.get("/en", {
+      headers: { Accept: "text/markdown" },
+    });
+    expect(await markdown.text()).toContain("[About Based in Rome, Italy]");
+  });
 });

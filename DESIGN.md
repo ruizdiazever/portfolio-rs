@@ -182,9 +182,22 @@ Those are deliberate context variants, not a second page-title system.
 
 ### Section links
 
-A bordered card row with a label and a trailing arrow. The whole row is the
-link. Hover changes the border and surface; focus uses the global ring; active
-presses to a subtle scale.
+A bordered card with a label, an arrow, one line of 13px metadata and a
+miniature of the page it opens. The whole card is the link. Hover changes the
+border and surface; focus uses the global ring; active presses to a subtle scale.
+
+- About shows a print of the portrait, CV shows its three language sheets,
+  Contact shows a greeting in the three working languages and Library shows
+  three covers. All of them share one top and right edge and are cut by the
+  bottom of the card.
+- Miniatures are grayscale and turn to color on hover or focus. The print
+  straightens, sheets and covers fan out and greetings rise, in 200ms. Reduced
+  motion keeps the color and drops the movement.
+- Miniatures are decorative: `aria-hidden`, empty `alt`, and their words are
+  painted by CSS from `data-text`, so they never reach the link name or the
+  Markdown version. Their microcopy goes below the 12px minimum, like a
+  drawing of a page.
+- Below 640px the miniature moves under the text.
 
 ### Back links
 
