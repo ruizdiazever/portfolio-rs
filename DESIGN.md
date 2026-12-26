@@ -250,10 +250,13 @@ title is an `h3` on the home page and an `h2` on the Writing page. Metadata is
 
 ### Experience
 
-Rows between hairlines, in three columns from 768px: the company with the role
+A vertical rule with a dot per job joins the rows, from the first dot to the last.
+The dot is decorative, opaque and centered on the company, and its fill marks the
+current job. Rows sit between hairlines, in three columns from 768px: the company with the role
 and dates, what the job was about, and its results as figures. The company is an
 `h3`, and its link is external and clearly underlined. Figures are 32px over a
-13px label, at most two per job, and only numbers that can be backed up. A job
+13px label, at most two per job, and only facts that can be backed up: a
+number, or a word such as "Live". A job
 without figures lets its text take the third column. Older jobs, with no
 `summary` in `experiences.json`, take one line: company, role and dates. Below
 768px the columns stack and the figures follow the text. Dates and figures are

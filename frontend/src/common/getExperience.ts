@@ -23,7 +23,7 @@ const entrySchema = z.object({
     .object({
       title: cvText,
       detail: cvText,
-      figures: z.array(z.object({ value: z.string(), label: cvText })),
+      figures: z.array(z.object({ value: cvText, label: cvText })),
     })
     .nullable(),
   current: z.boolean(),

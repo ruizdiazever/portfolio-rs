@@ -22,18 +22,57 @@ test.describe("interactions", () => {
     const figures = airForce.locator("[data-experience-figures]");
     await expect(figures.locator("dt")).toHaveText(["throughput", "latency"]);
     await expect(figures.locator("dd")).toHaveText(["3×", "½"]);
+    await expect(
+      rows.filter({ hasText: "Renua" }).locator("[data-experience-figures] dt"),
+    ).toHaveText("taken to production");
 
     // The third column holds the figures, or the dates of the short rows.
     const lefts = await page
       .locator("[data-experience-figures], [data-experience] article > p > span:last-child")
       .evaluateAll((cells) => cells.map((cell) => Math.round(cell.getBoundingClientRect().left)));
-    expect(lefts).toHaveLength(4);
+    expect(lefts).toHaveLength(5);
     expect(new Set(lefts).size).toBe(1);
 
     await page.setViewportSize({ width: 320, height: 900 });
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(320);
+  });
+
+  test("experience dots sit on the rule that joins the jobs", async ({ page }) => {
+    await page.goto("/en");
+
+    const rows = await page.locator("[data-experience] article").evaluateAll((articles) =>
+      articles.map((article) => {
+        const dot = article.querySelector("[data-timeline-dot]")!;
+        const dotRect = dot.getBoundingClientRect();
+        const company = article.querySelector("h3")!.getBoundingClientRect();
+        const row = article.getBoundingClientRect();
+        const rule = getComputedStyle(article, "::before");
+        const top = row.top + article.clientTop + Number.parseFloat(rule.top);
+        return {
+          dotX: dotRect.left + dotRect.width / 2,
+          dotY: dotRect.top + dotRect.height / 2,
+          companyY: company.top + company.height / 2,
+          ruleX: row.left + Number.parseFloat(rule.left) + Number.parseFloat(rule.width) / 2,
+          ruleTop: top,
+          ruleBottom: top + Number.parseFloat(rule.height),
+          background: getComputedStyle(dot).backgroundColor,
+        };
+      }),
+    );
+
+    expect(rows).toHaveLength(5);
+    rows.forEach((row, index) => {
+      expect(Math.abs(row.dotX - row.ruleX)).toBeLessThanOrEqual(0.25);
+      expect(Math.abs(row.dotY - row.companyY)).toBeLessThanOrEqual(1);
+      expect(row.ruleTop).toBeLessThanOrEqual(row.dotY + 6);
+      expect(row.ruleBottom).toBeGreaterThanOrEqual(row.dotY - 6);
+      // The dot is opaque, so the rule never shows through it.
+      expect(row.background).not.toMatch(/rgba\(|\/\s*[\d.]+\s*\)/);
+      const next = rows[index + 1];
+      if (next) expect(Math.abs(next.ruleTop - row.ruleBottom)).toBeLessThanOrEqual(1);
+    });
   });
 
   test("book cards flip in place", async ({ page }) => {

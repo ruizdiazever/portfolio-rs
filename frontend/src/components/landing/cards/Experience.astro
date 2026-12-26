@@ -18,16 +18,27 @@ const dates = `${formatMonth(entry.startDate)} - ${entry.endDate ? formatMonth(e
 
 <article
     class:list={[
-        "grid border-t md:gap-x-6",
+        "relative grid border-t last:border-b md:gap-x-6",
+        // The rule that joins the jobs, from the first dot to the last one.
+        "before:absolute before:-left-6 before:-top-px before:bottom-0 before:w-px before:bg-border",
+        "first:before:top-9 last:before:bottom-auto last:before:h-7",
         // Chinese dates are wider, and the short rows keep them on one line.
         locale === "zh"
             ? "md:grid-cols-[11rem_minmax(0,1fr)_11rem]"
-            : "md:grid-cols-[11rem_minmax(0,1fr)_9rem]",
+            : "md:grid-cols-[10rem_minmax(0,1fr)_9rem]",
         summary ? "gap-y-3 py-6" : "gap-y-1 py-4",
     ]}
 >
     <div>
-        <h3 class="text-md font-medium text-foreground">
+        <h3 class="relative text-md font-medium text-foreground">
+            <span
+                class:list={[
+                    "absolute top-1/2 -left-[29.5px] size-3 -translate-y-1/2 rounded-full ring-[3px] ring-background",
+                    entry.current && "is-current",
+                ]}
+                data-timeline-dot
+                aria-hidden="true"
+            ></span>
             {url ? <LinkExternal title={company} url={url} /> : company}
         </h3>
         {
@@ -61,7 +72,7 @@ const dates = `${formatMonth(entry.startDate)} - ${entry.endDate ? formatMonth(e
                                     {label[locale]}
                                 </dt>
                                 <dd class="text-4xl font-medium tracking-[-0.022em] text-foreground tabular-nums">
-                                    {value}
+                                    {value[locale]}
                                 </dd>
                             </div>
                         ))}
@@ -76,3 +87,21 @@ const dates = `${formatMonth(entry.startDate)} - ${entry.endDate ? formatMonth(e
         )
     }
 </article>
+
+<style>
+    [data-timeline-dot] {
+        background-color: color-mix(
+            in srgb,
+            var(--foreground) 20%,
+            var(--background)
+        );
+    }
+
+    [data-timeline-dot].is-current {
+        background-color: color-mix(
+            in srgb,
+            var(--foreground) 70%,
+            var(--background)
+        );
+    }
+</style>

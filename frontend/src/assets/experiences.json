@@ -38,7 +38,18 @@
           "en": "API design, data pipelines and database modelling, on Linux servers I run and automate.",
           "zh": "API 设计、数据管道与数据库建模，运行在我自己管理并自动化的 Linux 服务器上。"
         },
-        "figures": []
+        "figures": [
+          {
+            "value": {
+              "en": "Live",
+              "zh": "已上线"
+            },
+            "label": {
+              "en": "taken to production",
+              "zh": "投入生产环境"
+            }
+          }
+        ]
       }
     },
     {
@@ -81,7 +92,10 @@
         },
         "figures": [
           {
-            "value": "3",
+            "value": {
+              "en": "3",
+              "zh": "3"
+            },
             "label": {
               "en": "product lines",
               "zh": "条产品线"
@@ -128,14 +142,20 @@
         },
         "figures": [
           {
-            "value": "3×",
+            "value": {
+              "en": "3×",
+              "zh": "3×"
+            },
             "label": {
               "en": "throughput",
               "zh": "吞吐量"
             }
           },
           {
-            "value": "½",
+            "value": {
+              "en": "½",
+              "zh": "½"
+            },
             "label": {
               "en": "latency",
               "zh": "延迟"
