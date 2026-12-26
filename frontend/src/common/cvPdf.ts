@@ -123,10 +123,10 @@ async function render(): Promise<Buffer> {
       });
     });
 
-  /** The label is drawn after its text, so it follows the heading it dates. */
   const label = (text: string, y: number) =>
     style("regular", 8.2, MUTED).text(text, MARGIN, y, { lineBreak: false });
 
+  /** The period is drawn last, so it is read after the heading it dates. */
   const titleRow = (title: string, detail: string, period: string) => {
     const y = doc.y;
     tag("H3", () => {
