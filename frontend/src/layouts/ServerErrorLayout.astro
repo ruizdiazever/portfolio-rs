@@ -13,14 +13,13 @@ const defaultTitle = m.serverErrorTitle();
     showFooter={false}
     showHeader={false}
 >
-    <section class="grid place-content-center h-screen space-y-4">
-        <h1 class="mt-4 text-4xl font-medium tracking-[-0.022em] text-center">{defaultTitle}</h1>
-        <p
-            class="max-w-[40ch] text-lg text-center text-balance text-muted-foreground"
-        >
+    <section class="grid place-content-center h-screen gap-3 text-center">
+        <span class="text-6xl font-medium tracking-[-0.022em] text-foreground">500</span>
+        <h1 class="text-2xl font-medium tracking-[-0.012em]">{defaultTitle}</h1>
+        <p class="max-w-[40ch] text-md text-muted-foreground">
             {m.serverErrorBody()}
         </p>
-        <a href={`/${getLocale()}`} class="mt-6 font-medium text-foreground">
+        <a href={`/${getLocale()}`} class="mt-4 font-medium text-foreground">
             {m.goHome()}
             <span aria-hidden="true"> &rarr;</span>
         </a>

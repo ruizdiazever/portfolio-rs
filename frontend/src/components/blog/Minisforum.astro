@@ -1,5 +1,6 @@
 ---
 import Post from "$lib/components/common/Post.astro";
+import ArticleTable from "$lib/components/blog/ArticleTable.astro";
 import { getPost } from "$lib/common/getPostById";
 import { Icon } from "astro-icon/components";
 import Media from "$lib/components/common/Media.astro";
@@ -81,19 +82,21 @@ if (!post) throw new Error("Post not found");
     tags={post.tags}
     date={post.date}
 >
-    <h2 id="freedom" class="blog-content-title">
+    <h2 id="freedom">
         <a href="#freedom">{t.freedom}</a>
     </h2>
-    <Media
-        path="blog/hardware/minisforum-ms-01/cover"
-        widths={[400, 800, 1600]}
-        width={800}
-        height={533}
-        sizes="(min-width: 768px) 800px, 100vw"
-        alt="Minisforum MS-01"
-        class="w-full rounded-lg grayscale"
-    />
-    <p class="blog-content-paragraph">
+    <div>
+        <Media
+            path="blog/hardware/minisforum-ms-01/cover"
+            widths={[400, 800, 1600]}
+            width={800}
+            height={533}
+            sizes="(min-width: 768px) 800px, 100vw"
+            alt="Minisforum MS-01"
+            class="w-full rounded-lg grayscale"
+        />
+    </div>
+    <p>
         {t.freedomText}
         <LinkPost title={RaauLink.title} url={RaauLink.url} />, <LinkPost
             title={BerliLink.title}
@@ -101,10 +104,10 @@ if (!post) throw new Error("Post not found");
         />, {t.andThisWebsite}.
     </p>
 
-    <h2 id="prerequisites" class="blog-content-title">
+    <h2 id="prerequisites">
         <a href="#prerequisites">{t.prerequisites}</a>
     </h2>
-    <p class="blog-content-paragraph flex gap-2">
+    <p class="flex items-center gap-2">
         {t.prerequisitesText}
         <Icon
             width="1em"
@@ -114,44 +117,30 @@ if (!post) throw new Error("Post not found");
         />
     </p>
 
-    <h2 id="downloads" class="blog-content-title">
+    <h2 id="downloads">
         <a href="#downloads">{t.downloads}</a>
     </h2>
-    <p class="blog-content-paragraph">{t.downloadsList}</p>
-    <div
-        class="blog-content-paragraph overflow-x-auto rounded-lg border border-border"
-    >
-        <table
-            class="min-w-full divide-y-2 divide-border bg-background text-sm"
-        >
-            <thead class="text-left">
+    <p>{t.downloadsList}</p>
+    <ArticleTable>
+            <thead>
                 <tr>
-                    <th
-                        class="whitespace-nowrap md:px-4 px-2 py-2 font-medium text-secondary-foreground"
-                        >#</th
-                    >
-                    <th
-                        class="whitespace-nowrap md:px-4 px-2 py-2 font-medium text-secondary-foreground"
-                        >{t.description}</th
-                    >
-                    <th
-                        class="whitespace-nowrap md:px-4 px-2 py-2 font-medium text-secondary-foreground"
-                        >{t.link}</th
-                    >
+                    <th>File</th>
+                    <th>{t.description}</th>
+                    <th>{t.link}</th>
                 </tr>
             </thead>
 
-            <tbody class="divide-y divide-border">
+            <tbody>
                 {
                     downloadsTableData.map((item) => (
                         <tr>
-                            <td class="whitespace-nowrap md:px-4 px-2 py-2 text-secondary-foreground">
+                            <td>
                                 {item.name}
                             </td>
-                            <td class="whitespace-nowrap md:px-4 px-2 py-2 text-secondary-foreground">
+                            <td>
                                 {item.description}
                             </td>
-                            <td class="whitespace-nowrap md:px-4 px-2 py-2 text-secondary-foreground">
+                            <td>
                                 <LinkPost
                                     title={item.linkText}
                                     url={item.link}
@@ -161,67 +150,50 @@ if (!post) throw new Error("Post not found");
                     ))
                 }
             </tbody>
-        </table>
-    </div>
+    </ArticleTable>
 
-    <h2 id="boot" class="blog-content-title">
+    <h2 id="boot">
         <a href="#boot">{t.boot}</a>
     </h2>
-    <p class="blog-content-paragraph">
+    <p>
         {t.bootText}
     </p>
-    <div class="overflow-x-auto rounded-lg border border-border">
-        <table
-            class="min-w-full divide-y-2 divide-border bg-background text-sm"
-        >
-            <thead class="text-left">
+    <ArticleTable>
+            <thead>
                 <tr>
-                    <th
-                        class="whitespace-nowrap md:px-4 px-2 py-2 font-medium text-secondary-foreground"
-                    >
-                        {t.bootSelection}
-                    </th>
-                    <th
-                        class="whitespace-nowrap md:px-4 px-2 py-2 font-medium text-secondary-foreground"
-                    >
-                        {t.partitionScheme}
-                    </th>
-                    <th
-                        class="whitespace-nowrap md:px-4 px-2 py-2 font-medium text-secondary-foreground"
-                    >
-                        {t.filesystem}
-                    </th>
+                    <th>{t.bootSelection}</th>
+                    <th>{t.partitionScheme}</th>
+                    <th>{t.filesystem}</th>
                 </tr>
             </thead>
 
-            <tbody class="divide-y divide-border">
+            <tbody>
                 {
                     bootTableData.map((item) => (
                         <tr>
-                            <td class="whitespace-nowrap md:px-4 px-2 py-2 text-secondary-foreground">
+                            <td>
                                 {item.bootSelection}
                             </td>
-                            <td class="whitespace-nowrap md:px-4 px-2 py-2 text-secondary-foreground">
+                            <td>
                                 {item.partitionScheme}
                             </td>
-                            <td class="whitespace-nowrap md:px-4 px-2 py-2 text-secondary-foreground">
+                            <td>
                                 {item.filesystem}
                             </td>
                         </tr>
                     ))
                 }
             </tbody>
-        </table>
-    </div>
-    <p class="blog-content-paragraph">
+    </ArticleTable>
+    <p>
         {t.bootInstructions}
     </p>
 
-    <h2 id="update" class="blog-content-title">
+    <h2 id="update">
         <a href="#update">{t.update}</a>
     </h2>
 
-    <p class="blog-content-paragraph">
+    <p>
         {t.updateText}
         <LinkPost title={Ms01Link.title} url={Ms01Link.url} />
         {t.updateTextEnd}
@@ -231,7 +203,7 @@ if (!post) throw new Error("Post not found");
         {t.updateTextEnd3}
         <code>AfuEfiFlash.nsh</code>
     </p>
-    <p class="blog-content-paragraph flex gap-2">
+    <p class="flex items-center gap-2">
         {t.autoUpdate}
         <Icon
             width="1em"
@@ -241,10 +213,10 @@ if (!post) throw new Error("Post not found");
         />
     </p>
 
-    <h2 id="computers" class="blog-content-title">
+    <h2 id="computers">
         <a href="#computers">{t.computers}</a>
     </h2>
-    <p class="blog-content-paragraph">
+    <p>
         {t.computersText}
     </p>
 </Post>

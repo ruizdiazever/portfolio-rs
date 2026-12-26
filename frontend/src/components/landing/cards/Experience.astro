@@ -28,11 +28,11 @@ let {
 
 <div class="relative z-10 grid gap-1">
     <div
-        class={`absolute left-0 top-[5px] z-20 aspect-square w-3 -translate-x-[29.5px] rounded-full ring-[3px] ring-background ${current ? "is-current" : ""}`}
+        class={`absolute left-0 top-1 z-20 aspect-square w-3 -translate-x-[29.5px] rounded-full ring-[3px] ring-background ${current ? "is-current" : ""}`}
         data-timeline-dot
     >
     </div>
-    <div class="text-sm text-muted-foreground tabular-nums" data-timeline-date>
+    <div class="text-xs text-muted-foreground tabular-nums" data-timeline-date>
         {formatMonth(startDate)} - {endDate ? formatMonth(endDate) : getLocale() === "zh" ? "至今" : "Present"}
     </div>
     <h3 class="text-xl font-medium tracking-[-0.012em] text-foreground">{position}</h3>
@@ -41,7 +41,7 @@ let {
     </div>
     {
         description && (
-            <div class="text-secondary-foreground text-md">{description}</div>
+            <p class="max-w-measure text-md text-secondary-foreground">{description}</p>
         )
     }
     {

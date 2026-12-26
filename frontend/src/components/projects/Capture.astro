@@ -11,7 +11,7 @@ const {
     name,
     alt,
     sizes = "(min-width: 768px) 680px, 100vw",
-    class: className = "mt-5 w-full rounded-lg border",
+    class: className = "mt-6 w-full rounded-lg border",
 } = Astro.props;
 
 const files = import.meta.glob<string>("/src/assets/projects/*.{avif,webp}", {

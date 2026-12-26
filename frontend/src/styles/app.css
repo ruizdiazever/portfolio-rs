@@ -38,6 +38,9 @@
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
     --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    /* 60 to 75 characters of 16px body copy and of an 18px lead. */
+    --container-measure: 36rem;
+    --container-lead: 42rem;
     --font-weight-medium: 510;
     --font-weight-semibold: 590;
 }
@@ -319,28 +322,88 @@ pre {
     color: grey;
 }
 
-.blog {
-    max-width: 68ch;
+/* Articles: text keeps the reading measure, media and tables take the whole
+   column. Islands are display: contents, so their children join the flow. */
+.article-body {
     overflow-wrap: break-word;
 }
 
-.blog-content-title,
-.blog-content-subtitle {
-    @apply text-2xl font-medium text-foreground;
+:is(.article-body, .article-body > astro-island) > :is(p, ul, blockquote) {
+    @apply max-w-measure text-md text-secondary-foreground;
 }
 
-.blog-content-subtitle {
-    @apply mt-8 mb-3;
+:is(.article-body, .article-body > astro-island) > * + * {
+    margin-top: 1rem;
 }
 
-.blog-content-paragraph {
-    @apply text-secondary-foreground text-md;
+.article-body h2 {
+    margin-top: 3rem;
+    @apply text-2xl font-medium;
+}
+
+.article-body h3 {
+    margin-top: 2rem;
+    @apply text-lg font-medium;
+}
+
+.article-body > h2:first-child {
+    margin-top: 0;
+}
+
+.article-body h2 + *,
+.article-body h2 + h3 {
+    margin-top: 0.75rem;
+}
+
+.article-body h3 + * {
+    margin-top: 0.5rem;
+}
+
+.article-body > p:has(> img) {
+    max-width: none;
+}
+
+.article-body > :is(p:has(> img), div) + p {
+    margin-top: 1.5rem;
+}
+
+.article-body ul {
+    padding-left: 1.25rem;
+    list-style: disc;
+}
+
+.article-body li::marker {
+    color: var(--muted-foreground);
+}
+
+.article-body li + li {
+    margin-top: 0.25rem;
+}
+
+.article-body > :is(p, blockquote) a {
+    @apply text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground;
+}
+
+.article-body code {
+    padding: 0.125rem 0.375rem;
+    border-radius: 4px;
+    background: var(--secondary);
+    color: var(--foreground);
+    font-size: 0.875em;
+}
+
+.article-body blockquote {
+    padding-left: 1rem;
+    border-left: 1px solid var(--border);
 }
 
 .table-scroll {
     max-width: 100%;
     overflow-x: auto;
     scrollbar-width: thin;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
 }
 
 .table-scroll::-webkit-scrollbar {
@@ -356,41 +419,26 @@ pre {
     background: transparent;
 }
 
-.blog-content-table {
-    @apply w-full my-8 border-collapse border rounded bg-white dark:bg-black;
+.table-scroll table {
+    @apply w-full border-collapse text-left text-sm text-secondary-foreground;
 }
 
-.blog-content-table-header {
-    @apply bg-muted/50 text-left py-3 px-4 font-semibold text-secondary-foreground;
+.table-scroll :is(th, td) {
+    height: auto;
+    padding: 0.625rem 1rem;
 }
 
-.blog-content-table-cell {
-    @apply border-b border-border py-3 px-4 text-secondary-foreground/90;
+.table-scroll th {
+    @apply font-medium text-foreground;
 }
 
-.blog-content-table-head {
-    @apply border-b border-border;
+.table-scroll tbody tr {
+    border-top: 1px solid var(--border);
+    border-bottom: 0;
 }
 
-.blog-content-features-list {
-    @apply mb-8;
-}
-
-.blog-content-features-list {
-    list-style: none;
-
-    li::before {
-        content: "-";
-        @apply text-primary mr-2;
-    }
-}
-
-.blog-content-features-item {
-    @apply text-md;
-}
-
-.blog-content-features-title {
-    @apply md:text-lg font-semibold;
+.table-scroll td strong {
+    font-weight: 510;
 }
 
 /* Machine view: the portfolio as the Markdown an agent reads, dark only.

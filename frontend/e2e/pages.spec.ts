@@ -283,3 +283,44 @@ test.describe("feedback", () => {
     await expect(page.getByRole("dialog")).toBeHidden();
   });
 });
+
+test("the contact questions keep the section rhythm", async ({ page }) => {
+  await page.goto("/en/sections/contact");
+  const gap = await page.evaluate(() => {
+    const header = document.querySelector("[data-page-header]")!;
+    const title = document.querySelector("#questions-title")!;
+    return Math.round(
+      title.getBoundingClientRect().top - header.getBoundingClientRect().bottom,
+    );
+  });
+  expect(gap).toBe(64);
+});
+
+test("pages share the leading edge of the header", async ({ page }) => {
+  for (const width of [375, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const path of [
+      "/en/sections/library",
+      "/en/sections/about",
+      "/en/blog/portfolio-wasm",
+      "/en/blog/hardware/minisforum-ms-01",
+    ]) {
+      await page.goto(path);
+      const [wordmark, title] = await page.evaluate(() =>
+        ["#navbar a", "main h1"].map((selector) =>
+          Math.round(
+            document.querySelector(selector)!.getBoundingClientRect().left,
+          ),
+        ),
+      );
+      expect(title, `${path} at ${width}`).toBe(wordmark);
+    }
+  }
+});
+
+test("links inside an article look like links", async ({ page }) => {
+  await page.goto("/en/blog/portfolio-wasm");
+  await expect(
+    page.getByRole("main").getByRole("link", { name: "Vercel" }),
+  ).toHaveCSS("text-decoration-line", "underline");
+});

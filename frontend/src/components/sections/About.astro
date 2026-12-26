@@ -1,4 +1,5 @@
 ---
+import { Icon } from "astro-icon/components";
 import Media from "$lib/components/common/Media.astro";
 import PageHeader from "$lib/components/common/PageHeader.astro";
 import * as m from "@paraglide/messages.js";
@@ -16,10 +17,12 @@ const links = [
 <div class="min-h-[60vh]">
     <PageHeader title={m.about()} description={m.aboutIntro()} />
 
-    <div class="max-w-[68ch] space-y-6 pt-8">
-        <p>{m.aboutP1()}</p>
-        <p>{m.aboutP2()}</p>
-        <p>{m.aboutP3()}</p>
+    <div class="space-y-6 pt-8">
+        <div class="max-w-measure space-y-4 text-md text-secondary-foreground">
+            <p>{m.aboutP1()}</p>
+            <p>{m.aboutP2()}</p>
+            <p>{m.aboutP3()}</p>
+        </div>
 
         <Media
             path="site/about"
@@ -63,25 +66,28 @@ const links = [
                     </a>
                 </dd>
             </div>
+            <div class="sm:col-span-2">
+                <dt class="text-muted-foreground">{m.aboutLinks()}</dt>
+                <dd class="mt-1 flex flex-wrap gap-x-5 gap-y-2 font-medium">
+                    {
+                        links.map((link) => (
+                            <a
+                                href={link.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center gap-0.5 text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground"
+                            >
+                                {link.label}
+                                <Icon
+                                    name="arrow-up-right"
+                                    aria-hidden="true"
+                                    class="size-3.5 shrink-0"
+                                />
+                            </a>
+                        ))
+                    }
+                </dd>
+            </div>
         </dl>
-
-        <p class="text-sm font-medium text-muted-foreground">
-            {m.aboutLinks()}
-        </p>
-        <div class="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
-            {
-                links.map((link) => (
-                    <a
-                        href={link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="inline-flex items-center gap-1 text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground"
-                    >
-                        {link.label}
-                        <span aria-hidden="true">↗</span>
-                    </a>
-                ))
-            }
-        </div>
     </div>
 </div>

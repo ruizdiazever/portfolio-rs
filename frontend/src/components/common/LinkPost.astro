@@ -14,7 +14,7 @@ let { title, url, showIcon = true }: Props = Astro.props;
     href={url}
     rel="noopener"
     target="_blank"
-    class="group inline-flex items-center text-foreground underline decoration-foreground/30 underline-offset-4 duration-150
+    class="group inline-flex items-center gap-0.5 text-foreground underline decoration-foreground/30 underline-offset-4 duration-150
     hover:decoration-foreground"
 >
     {title}
@@ -23,7 +23,7 @@ let { title, url, showIcon = true }: Props = Astro.props;
             <Icon
                 name="arrow-up-right"
                 aria-hidden="true"
-                class="duration-200 group-hover:translate-x-[1.5px] w-4 h-4 shrink-0"
+                class="duration-200 group-hover:translate-x-[1.5px] size-3.5 shrink-0"
             />
         )
     }

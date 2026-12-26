@@ -74,7 +74,7 @@
 
 <div class="space-y-4 text-xs">
   <DataTableToolbar {table} />
-  <div class="bg-card rounded-md border max-w-full overflow-x-auto">
+  <div class="bg-card rounded-lg border max-w-full overflow-x-auto">
     <Table.Root>
       <Table.Header>
         {#each table.getHeaderGroups() as headerGroup (headerGroup.id)}

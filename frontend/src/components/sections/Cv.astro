@@ -13,10 +13,10 @@ const cv = getCv(locale);
 const listSeparator = locale === "zh" ? "、" : ", ";
 const sectionClass =
     "grid gap-x-8 gap-y-5 border-t py-8 md:grid-cols-[9rem_minmax(0,1fr)]";
-const headingClass = "text-md font-medium text-foreground";
+const headingClass = "text-md font-medium tracking-[-0.012em] text-foreground";
 const rowClass =
     "grid gap-x-6 gap-y-0.5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline";
-const asideClass = "text-sm text-muted-foreground tabular-nums";
+const asideClass = "text-xs text-muted-foreground tabular-nums";
 ---
 
 <Layout title={m.titleCv()} description={m.seoCv()} pageType="ProfilePage">
