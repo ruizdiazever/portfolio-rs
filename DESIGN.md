@@ -206,6 +206,10 @@ with a 16px heading on the left and its content on the right. Below 768px the
 heading sits on top. Responsibilities stay on the home page and in the PDF; do
 not repeat them here.
 
+The PDF uses the same grid in ink on white: titles hang on the left, content and
+dates share the right. It must stay on one A4 page, with real text in reading
+order.
+
 ### Back links
 
 A text link with the `arrow-left` icon before the label, used to return to the
