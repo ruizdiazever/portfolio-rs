@@ -3,7 +3,7 @@
     type TValue = unknown;
 </script>
 
-<script lang="ts" generics="TData, TValue">
+<script lang="ts" generics="TData extends RowData, TValue">
     import EyeOff from "@lucide/svelte/icons/eye-off";
     import ArrowDown from "@lucide/svelte/icons/arrow-down";
     import ArrowUp from "@lucide/svelte/icons/arrow-up";
@@ -15,7 +15,8 @@
         ChevronsUpDown as ChevronsUpDownData,
     } from "lucide";
     import type { HTMLAttributes } from "svelte/elements";
-    import type { Column } from "@tanstack/table-core";
+    import type { Column, RowData } from "@tanstack/svelte-table";
+    import type { Features } from "./features";
     import type { WithoutChildren } from "bits-ui";
     import { cn } from "$lib/utils.js";
     import * as DropdownMenu from "$lib/components/ui/dropdown-menu/index.js";
@@ -23,7 +24,7 @@
     import * as m from "@paraglide/messages.js";
 
     type Props = HTMLAttributes<HTMLDivElement> & {
-        column: Column<TData, TValue>;
+        column: Column<Features, TData, TValue>;
         title: string;
     };
 

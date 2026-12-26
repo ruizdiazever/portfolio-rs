@@ -1,10 +1,18 @@
+import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import PDFDocument from "pdfkit";
+import decompress from "woff2-encoder/decompress";
 import { getCv, type CvLocale } from "./cv";
 
 const require = createRequire(import.meta.url);
-const font = (weight: 400 | 500 | 600) =>
-  require.resolve(`@fontsource/inter/files/inter-latin-${weight}-normal.woff`);
+
+/** pdfkit cannot subset WOFF2, the only format the package ships: unpack it. */
+async function font(weight: 400 | 500 | 600): Promise<Buffer> {
+  const file = require.resolve(
+    `@fontsource/inter/files/inter-latin-${weight}-normal.woff2`,
+  );
+  return Buffer.from(await decompress(await readFile(file)));
+}
 
 const INK = "#000000";
 const BODY = "#333333";
@@ -17,8 +25,13 @@ const MARGIN = 48;
  * applicant tracking systems parse reliably. Tagged, so screen readers get
  * headings, lists and a reading order.
  */
-function render(locale: CvLocale): Promise<Buffer> {
+async function render(locale: CvLocale): Promise<Buffer> {
   const cv = getCv(locale);
+  const [regular, medium, semibold] = await Promise.all([
+    font(400),
+    font(500),
+    font(600),
+  ]);
   const doc = new PDFDocument({
     size: "A4",
     margins: { top: 38, bottom: 34, left: MARGIN, right: MARGIN },
@@ -41,9 +54,9 @@ function render(locale: CvLocale): Promise<Buffer> {
     doc.on("error", reject);
   });
 
-  doc.registerFont("regular", font(400));
-  doc.registerFont("medium", font(500));
-  doc.registerFont("semibold", font(600));
+  doc.registerFont("regular", regular);
+  doc.registerFont("medium", medium);
+  doc.registerFont("semibold", semibold);
 
   const width = doc.page.width - MARGIN * 2;
   const bottom = () => doc.page.height - doc.page.margins.bottom;

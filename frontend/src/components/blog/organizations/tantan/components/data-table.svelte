@@ -1,105 +1,74 @@
 <script lang="ts" module>
   type TData = unknown;
-  type TValue = unknown;
 </script>
 
-<script lang="ts" generics="TData, TValue">
+<script lang="ts" generics="TData extends RowData">
   import {
     type ColumnDef,
     type ColumnFiltersState,
+    type ColumnVisibilityState,
     type PaginationState,
+    type RowData,
     type RowSelectionState,
     type SortingState,
-    type VisibilityState,
-    getCoreRowModel,
-    getFacetedRowModel,
-    getFacetedUniqueValues,
-    getFilteredRowModel,
-    getPaginationRowModel,
-    getSortedRowModel,
-  } from "@tanstack/table-core";
+    FlexRender,
+    createTable,
+    createTableState,
+  } from "@tanstack/svelte-table";
+  import { features, type Features } from "./features";
   import DataTableToolbar from "./data-table-toolbar.svelte";
   import DataTablePagination from "./data-table-pagination.svelte";
-  import { createSvelteTable } from "$lib/components/ui/data-table/index.js";
-  import FlexRender from "$lib/components/ui/data-table/flex-render.svelte";
   import * as Table from "$lib/components/ui/table/index.js";
   import * as m from "@paraglide/messages.js";
 
   let {
     columns,
     data,
-  }: { columns: ColumnDef<TData, TValue>[]; data: TData[] } = $props();
+  }: { columns: ColumnDef<Features, TData>[]; data: TData[] } = $props();
 
-  let rowSelection = $state<RowSelectionState>({});
-  let columnVisibility = $state<VisibilityState>({ country: true, founded: true });
-  let columnFilters = $state<ColumnFiltersState>([]);
-  let sorting = $state<SortingState>([]);
-  let pagination = $state<PaginationState>({ pageIndex: 0, pageSize: 20 });
+  const [rowSelection, setRowSelection] = createTableState<RowSelectionState>({});
+  const [columnVisibility, setColumnVisibility] = createTableState<ColumnVisibilityState>({
+    country: true,
+    founded: true,
+  });
+  const [columnFilters, setColumnFilters] = createTableState<ColumnFiltersState>([]);
+  const [sorting, setSorting] = createTableState<SortingState>([]);
+  const [pagination, setPagination] = createTableState<PaginationState>({
+    pageIndex: 0,
+    pageSize: 20,
+  });
 
-  const table = createSvelteTable({
+  const table = createTable({
+    features,
     get data() {
       return data;
     },
+    get columns() {
+      return columns;
+    },
     state: {
       get sorting() {
-        return sorting;
+        return sorting();
       },
       get columnVisibility() {
-        return columnVisibility;
+        return columnVisibility();
       },
       get rowSelection() {
-        return rowSelection;
+        return rowSelection();
       },
       get columnFilters() {
-        return columnFilters;
+        return columnFilters();
       },
       get pagination() {
-        return pagination;
+        return pagination();
       },
     },
-    columns,
     enableRowSelection: true,
-    onRowSelectionChange: (updater) => {
-      if (typeof updater === "function") {
-        rowSelection = updater(rowSelection);
-      } else {
-        rowSelection = updater;
-      }
-    },
-    onSortingChange: (updater) => {
-      if (typeof updater === "function") {
-        sorting = updater(sorting);
-      } else {
-        sorting = updater;
-      }
-    },
-    onColumnFiltersChange: (updater) => {
-      if (typeof updater === "function") {
-        columnFilters = updater(columnFilters);
-      } else {
-        columnFilters = updater;
-      }
-    },
-    onColumnVisibilityChange: (updater) => {
-      if (typeof updater === "function") {
-        columnVisibility = updater(columnVisibility);
-      } else {
-        columnVisibility = updater;
-      }
-    },
-    onPaginationChange: (updater) => {
-      if (typeof updater === "function") {
-        pagination = updater(pagination);
-      } else {
-        pagination = updater;
-      }
-    },
-    getCoreRowModel: getCoreRowModel(),
-    getFilteredRowModel: getFilteredRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    getFacetedRowModel: getFacetedRowModel(),
-    getFacetedUniqueValues: getFacetedUniqueValues(),
+    onRowSelectionChange: setRowSelection,
+    onSortingChange: setSorting,
+    onColumnFiltersChange: setColumnFilters,
+    onColumnVisibilityChange: setColumnVisibility,
+    onPaginationChange: setPagination,
   });
 </script>
 
@@ -113,10 +82,7 @@
             {#each headerGroup.headers as header (header.id)}
                 <Table.Head colspan={header.colSpan} class={header.column.id === 'country' || header.column.id === 'founded' ? 'hidden md:table-cell' : ''}>
                 {#if !header.isPlaceholder}
-                  <FlexRender
-                    content={header.column.columnDef.header}
-                    context={header.getContext()}
-                  />
+                  <FlexRender {header} />
                 {/if}
               </Table.Head>
             {/each}
@@ -128,10 +94,7 @@
           <Table.Row data-state={row.getIsSelected() && "selected"}>
             {#each row.getVisibleCells() as cell (cell.id)}
               <Table.Cell class={cell.column.id === 'country' || cell.column.id === 'founded' ? 'hidden md:table-cell' : ''}>
-                <FlexRender
-                  content={cell.column.columnDef.cell}
-                  context={cell.getContext()}
-                />
+                <FlexRender {cell} />
               </Table.Cell>
             {/each}
           </Table.Row>

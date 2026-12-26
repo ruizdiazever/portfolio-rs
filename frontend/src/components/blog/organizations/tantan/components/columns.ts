@@ -1,10 +1,10 @@
-import type { ColumnDef } from "@tanstack/table-core";
+import { renderComponent, type ColumnDef } from "@tanstack/svelte-table";
 import type { Organization } from "$lib/common/getOrgs";
 import { DataTableColumnHeader, DataTableNameCell } from "./index.js";
-import { renderComponent } from "$lib/components/ui/data-table/index.js";
+import type { Features } from "./features";
 import * as m from "@paraglide/messages.js";
 
-export const columns: ColumnDef<Organization>[] = [
+export const columns: ColumnDef<Features, Organization>[] = [
   {
     accessorKey: "name",
     header: ({ column }) =>

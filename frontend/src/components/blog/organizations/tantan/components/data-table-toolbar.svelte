@@ -2,17 +2,18 @@
     type TData = unknown;
 </script>
 
-<script lang="ts" generics="TData">
+<script lang="ts" generics="TData extends RowData">
     import X from "@lucide/svelte/icons/x";
-    import type { Table } from "@tanstack/table-core";
+    import type { RowData, Table } from "@tanstack/svelte-table";
+    import type { Features } from "./features";
     import { DataTableFacetedFilter, DataTableViewOptions } from "./index.js";
     import { Button } from "$lib/components/ui/button/index.js";
     import { Input } from "$lib/components/ui/input/index.js";
     import * as m from "@paraglide/messages.js";
 
-    let { table }: { table: Table<TData> } = $props();
+    let { table }: { table: Table<Features, TData> } = $props();
 
-    const isFiltered = $derived(table.getState().columnFilters.length > 0);
+    const isFiltered = $derived(table.atoms.columnFilters.get().length > 0);
 </script>
 
 <div class="flex items-center justify-between">

@@ -2,18 +2,19 @@
     type TData = unknown;
 </script>
 
-<script lang="ts" generics="TData">
+<script lang="ts" generics="TData extends RowData">
     import ChevronRight from "@lucide/svelte/icons/chevron-right";
     import ChevronLeft from "@lucide/svelte/icons/chevron-left";
     import ChevronsRight from "@lucide/svelte/icons/chevrons-right";
     import ChevronsLeft from "@lucide/svelte/icons/chevrons-left";
-    import type { Table } from "@tanstack/table-core";
+    import type { RowData, Table } from "@tanstack/svelte-table";
+    import type { Features } from "./features";
     import * as Select from "$lib/components/ui/select/index.js";
     import { Button } from "$lib/components/ui/button/index.js";
     import * as m from "@paraglide/messages.js";
 
-    let { table }: { table: Table<TData> } = $props();
-    let currentPage = $derived(table.getState().pagination.pageIndex + 1);
+    let { table }: { table: Table<Features, TData> } = $props();
+    let currentPage = $derived(table.atoms.pagination.get().pageIndex + 1);
     let totalPages = $derived(table.getPageCount());
 </script>
 
@@ -25,13 +26,13 @@
         <Select.Root
             allowDeselect={false}
             type="single"
-            value={`${table.getState().pagination.pageSize}`}
+            value={`${table.atoms.pagination.get().pageSize}`}
             onValueChange={(value) => {
                 table.setPageSize(Number(value));
             }}
         >
             <Select.Trigger class="h-8 w-[70px]" aria-label={m.rowsPerPage()}>
-                {String(table.getState().pagination.pageSize)}
+                {String(table.atoms.pagination.get().pageSize)}
             </Select.Trigger>
             <Select.Content side="top">
                 {#each [10, 20, 30, 40, 50] as pageSize (pageSize)}
