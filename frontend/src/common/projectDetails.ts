@@ -91,18 +91,6 @@ export const projectDetails: Record<string, ProjectDetail> = {
       "Caddy",
     ],
   },
-  "picu-iot": {
-    title: "Picu IoT",
-    tagline: {
-      en: "An IoT stack built in Rust.",
-      zh: "用 Rust 构建的 IoT 技术栈。",
-    },
-    body: {
-      en: "Picu is an IoT stack built around Rust: an Axum and GraphQL API, Postgres and Redis for state, and a Svelte dashboard. The stack is small: an API, a state layer, and a dashboard.",
-      zh: "Picu 是一套以 Rust 为核心的 IoT 技术栈：Axum 与 GraphQL API、Postgres 与 Redis 状态层，以及 Svelte 仪表盘。整套系统保持精简：一个 API、一层状态、一个仪表盘。",
-    },
-    stack: ["Rust", "Axum", "GraphQL", "Postgres", "Redis", "Svelte", "Docker"],
-  },
   "raau-design": {
     title: "RAAU Design",
     tagline: {

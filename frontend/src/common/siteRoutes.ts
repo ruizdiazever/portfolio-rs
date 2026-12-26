@@ -40,7 +40,6 @@ export const INDEXABLE_PAGES = [
   "/blog/organizations-using-rust",
   "/blog/portfolio-wasm",
   "/projects/berli-system",
-  "/projects/picu-iot",
   "/projects/raau-design",
 ] as const;
 

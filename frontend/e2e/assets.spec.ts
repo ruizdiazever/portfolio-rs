@@ -76,7 +76,7 @@ test.describe("assets", () => {
         // Project captures ship with the build. No other image may.
         const capture =
           path === "/en" &&
-          /\/_astro\/berli-(people|edu)-(800|1600)\.[\w-]+\.(avif|webp)$/.test(src);
+          /\/_astro\/(berli-(people|edu)|raau-(home|mobile))-(800|1600)\.[\w-]+\.(avif|webp)$/.test(src);
         expect(
           steam || capture || /^https:\/\/s3\.berli\.app\/portfolio\/v1\//.test(src),
           `${path} image ${src}`,

@@ -232,7 +232,7 @@ test.describe("interactions", () => {
   test("a click on the project captures opens the project", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 1000 });
     await page.goto("/en");
-    const captures = page.locator("[data-captures]");
+    const captures = page.locator("[data-captures]").first();
     await captures.scrollIntoViewIfNeeded();
     const box = await captures.boundingBox();
     await page.mouse.click(box!.x + 100, box!.y + 100);
@@ -248,7 +248,8 @@ test.describe("interactions", () => {
     const heights = await cards.evaluateAll((elements) =>
       elements.map((element) => element.getBoundingClientRect().height),
     );
-    expect(new Set(heights.slice(1)).size).toBe(1);
+    expect(heights).toHaveLength(2);
+    expect(new Set(heights).size).toBe(1);
 
     const captures = cards.first().locator("[data-captures] img");
     await expect(captures).toHaveCount(2);
@@ -264,9 +265,9 @@ test.describe("interactions", () => {
     ).toHaveCSS("filter", "grayscale(1)");
 
     await page.mouse.move(0, 0);
-    await cards.nth(2).locator("h3 a").focus();
+    await cards.nth(1).locator("h3 a").focus();
     await expect(
-      cards.nth(2).locator("[data-tech]").first(),
+      cards.nth(1).locator("[data-tech]").first(),
     ).toHaveCSS("filter", "grayscale(0)");
     await expect(firstTech).toHaveCSS("filter", "grayscale(1)");
   });
