@@ -114,6 +114,11 @@ that width.
 - Cards use 12px radii; buttons and inputs 6px; badges 4px; filters are pills.
 - Content cards have no shadows. Use `border-border`, changing to
   `border-foreground/30` on hover or focus.
+- One vertical rhythm: 64px between sections and from the last section to the
+  footer's content, 24px from a section title to its content and between the
+  blocks of the home intro, 32px from a page header to the page content. The
+  parent stack sets the space with `gap`; sections carry no outer margins.
+- Grids of content cards use a 24px gap and 16px of card padding.
 - Keep the reading measure and section rhythm stable. Group with space first,
   then a surface, and only then a line.
 - Keep text starts on shared axes across sections. A title and its metadata
