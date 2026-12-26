@@ -1,5 +1,6 @@
 ---
 import { Icon } from "astro-icon/components";
+import Capture from "$lib/components/projects/Capture.astro";
 import LinkTitle from "$lib/components/common/LinkTitle.astro";
 import { getTechnologiesFromJson } from "$lib/common/getTechData.js";
 import { getLocale } from "@paraglide/runtime";
@@ -10,19 +11,31 @@ interface Props {
     repository: string;
     description: string;
     tech: string[];
+    /** Captures from src/assets/projects: the wide one behind, the upright one in front. */
+    captures?: [string, string];
 }
 
 const technologies = getTechnologiesFromJson();
-let { url, title, repository, description, tech }: Props = Astro.props;
+let { url, title, repository, description, tech, captures }: Props = Astro.props;
 ---
 
 <article class="group relative h-full w-full">
     <div
-        class="relative flex h-full p-2
-        border rounded-lg bg-card hover:border-foreground/30 hover:bg-muted/30
-        transition-[border-color,background-color] duration-150 ease-out"
+        class:list={[
+            "relative flex h-full p-2",
+            captures && "flex-col overflow-hidden sm:min-h-64 sm:flex-row",
+            `border rounded-lg bg-card hover:border-foreground/30 hover:bg-muted/30
+        transition-[border-color,background-color] duration-150 ease-out`,
+        ]}
     >
-        <div class="my-2 flex w-full flex-col gap-2 px-2">
+        <div
+            class:list={[
+                "my-2 flex w-full flex-col gap-2 px-2",
+                // The title link covers the card, so a click on a capture works.
+                captures &&
+                    "sm:w-1/2 [&_h3_a]:after:absolute [&_h3_a]:after:inset-0 [&_h3_a]:after:content-[''] [&_[data-tech-list]]:relative [&_[data-tech-list]]:z-10",
+            ]}
+        >
             <div class="flex items-start justify-between gap-3">
                 <LinkTitle title={title} url={url} />
                 {
@@ -84,6 +97,31 @@ let { url, title, repository, description, tech }: Props = Astro.props;
                 </span>
             </div>
         </div>
+        {
+            captures && (
+                <div
+                    aria-hidden="true"
+                    data-captures
+                    class="relative mx-2 mt-2 pointer-events-none aspect-5/3 sm:m-0 sm:aspect-auto sm:w-1/2"
+                >
+                    {captures.map((name, index) => (
+                        <Capture
+                            name={name}
+                            alt=""
+                            sizes="(min-width: 640px) 352px, 80vw"
+                            class={[
+                                "absolute h-auto max-w-none rounded-md border object-cover object-top grayscale",
+                                "transition-[filter,transform] duration-200 ease-out",
+                                "group-hover:grayscale-0 group-focus-within:grayscale-0",
+                                index === 0
+                                    ? "top-0 left-0 aspect-4/3 w-[88%] sm:top-4 sm:left-2 sm:w-80 motion-safe:group-hover:-translate-x-1"
+                                    : "top-[28%] right-0 aspect-3/4 w-[36%] sm:top-16 sm:right-2 sm:w-36 motion-safe:group-hover:-translate-y-1",
+                            ].join(" ")}
+                        />
+                    ))}
+                </div>
+            )
+        }
     </div>
 </article>
 

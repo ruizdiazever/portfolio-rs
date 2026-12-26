@@ -15,6 +15,7 @@ const projectSchema = z.object({
   }),
   readtime: z.number().int().min(0),
   tech: z.array(z.string()),
+  captures: z.tuple([z.string(), z.string()]).optional(),
   tags: z.array(z.string()),
   date: z.coerce.date(),
 });

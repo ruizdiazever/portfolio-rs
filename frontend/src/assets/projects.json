@@ -3,6 +3,7 @@
     {
       "id": "468ebc44-4ef0-4e41-8b05-525010becb11",
       "slug": "berli-system",
+      "captures": ["berli-people", "berli-edu"],
       "author": [
         "Ever Ruiz Diaz"
       ],
