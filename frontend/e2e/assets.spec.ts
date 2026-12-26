@@ -60,7 +60,7 @@ test.describe("assets", () => {
     expect(response.status()).toBe(200);
   });
 
-  test("content images come from S3 or the Steam capsule host", async ({ page }) => {
+  test("content images come from S3, Steam or the project captures", async ({ page }) => {
     for (const path of ["/en", "/en/sections/library", "/en/blog/hardware/minisforum-ms-01", "/en/blog/portfolio-wasm"]) {
       await page.goto(path);
 
@@ -73,8 +73,12 @@ test.describe("assets", () => {
         const steam = /^https:\/\/cdn\.akamai\.steamstatic\.com\/steam\/apps\/\d+\/library_600x900_2x\.jpg$/.test(
           src,
         );
+        // Project captures ship with the build. No other image may.
+        const capture =
+          path === "/en" &&
+          /\/_astro\/berli-(people|edu)-(800|1600)\.[\w-]+\.(avif|webp)$/.test(src);
         expect(
-          steam || /^https:\/\/s3\.berli\.app\/portfolio\/v1\//.test(src),
+          steam || capture || /^https:\/\/s3\.berli\.app\/portfolio\/v1\//.test(src),
           `${path} image ${src}`,
         ).toBe(true);
         const response = await page.request.get(src);

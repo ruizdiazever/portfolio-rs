@@ -226,10 +226,14 @@ A bordered card with a title, a three-line description, an optional repository l
 technology row. Technology targets are at least 24px. The row stays on one line:
 when the remaining marks do not fit they collapse into a `+N` count, and the
 count names the hidden marks on hover and for screen readers. The full
-description and stack live on the project page. Cards in the grid share height
+description and stack live on the project page. Cards in a row share height
 and keep their technology row on the same baseline; a trailing odd card stays
-in the leading column. Technology marks stay grayscale until the card is
-hovered or contains focus, then show their brand color.
+in the leading column. A project with `captures` in `projects.json` takes the
+full width: text on the left and two overlapping captures cut by the bottom
+edge, a wide one behind and an upright crop in front. Under 640px they sit below
+the text. The captures are decorative, follow the same grayscale rule and part
+by 4px on hover. Technology marks stay grayscale until the card is hovered or
+contains focus, then show their brand color.
 
 ### Library card
 

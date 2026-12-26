@@ -29,8 +29,9 @@ test.describe("performance budget", () => {
       };
     });
 
-    // Four of these are the lazy AVIF miniatures in the section cards.
-    expect(metrics.resources).toBeLessThan(20);
+    // Six of these are lazy AVIF images: four miniatures in the section cards
+    // and the two BERLi captures.
+    expect(metrics.resources).toBeLessThan(22);
     // Header scripts, the Morphicons bootstrap, the contribution island and the
     // machine view reader.
     expect(metrics.scripts).toBeLessThanOrEqual(11);

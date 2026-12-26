@@ -44,12 +44,12 @@ const postViews = await Promise.all(
             {m.software()}
         </h2>
         <div
-            class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:auto-rows-fr"
+            class="grid grid-cols-1 lg:grid-cols-2 gap-6"
         >
             {
                 projects.map((entry) => (
                     <div
-                        class="h-full"
+                        class:list={["h-full", entry.captures && "lg:col-span-2"]}
                     >
                         <Project
                             url={`/${getLocale()}${entry.url}`}
@@ -57,6 +57,7 @@ const postViews = await Promise.all(
                             repository={entry.repository}
                             description={entry.description[getLocale()]}
                             tech={entry.tech}
+                            captures={entry.captures}
                         />
                     </div>
                 ))

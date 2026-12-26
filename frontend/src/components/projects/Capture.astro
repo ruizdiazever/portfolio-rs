@@ -3,9 +3,16 @@ interface Props {
     /** File name in src/assets/projects, without the width and extension. */
     name: string;
     alt: string;
+    sizes?: string;
+    class?: string;
 }
 
-const { name, alt } = Astro.props;
+const {
+    name,
+    alt,
+    sizes = "(min-width: 768px) 680px, 100vw",
+    class: className = "mt-5 w-full rounded-lg border",
+} = Astro.props;
 
 const files = import.meta.glob<string>("/src/assets/projects/*.{avif,webp}", {
     eager: true,
@@ -20,7 +27,6 @@ const url = (width: number, format: "avif" | "webp") => {
 };
 const srcset = (format: "avif" | "webp") =>
     `${url(800, format)} 800w, ${url(1600, format)} 1600w`;
-const sizes = "(min-width: 768px) 680px, 100vw";
 ---
 
 <picture>
@@ -34,6 +40,6 @@ const sizes = "(min-width: 768px) 680px, 100vw";
         height="600"
         loading="lazy"
         decoding="async"
-        class="mt-5 w-full rounded-lg border"
+        class={className}
     />
 </picture>
