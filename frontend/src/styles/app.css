@@ -39,7 +39,7 @@
     --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
     --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
     /* 60 to 75 characters of 16px body copy and of an 18px lead. */
-    --container-measure: 36rem;
+    --container-measure: 35rem;
     --container-lead: 42rem;
     --font-weight-medium: 510;
     --font-weight-semibold: 590;

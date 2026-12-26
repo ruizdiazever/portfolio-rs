@@ -96,7 +96,7 @@ Rules:
   size for every viewport; it makes line breaks unpredictable.
 - Enable `cv01` and `ss03`; use `font-variant-numeric: slashed-zero` and
   `tabular-nums` for counters, dates and table figures.
-- Long-form copy is 60 to 75 characters per line: `max-w-measure` (36rem) for
+- Long-form copy is 60 to 75 characters per line: `max-w-measure` (35rem) for
   16px text and `max-w-lead` (42rem) for an 18px lead. Do not use `ch` for this;
   Inter's zero is wider than its average letter. Use `text-wrap: balance` on
   headings and `text-wrap: pretty` on paragraphs, never balance on body copy.

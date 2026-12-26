@@ -120,10 +120,10 @@
 </script>
 
 <div
-    class="flex items-center justify-center px-6 py-1 w-fit text-sm mt-12 gap-x-4 bg-background rounded-full border border-border"
+    class="flex flex-wrap items-center px-6 py-1 w-fit max-w-full text-sm mt-12 gap-x-4 bg-background rounded-3xl border border-border"
 >
     <p class="text-muted-foreground">{m.feedbackLegend()}</p>
-    <div class="flex items-center">
+    <div class="flex flex-wrap items-center">
         <Button
             variant="ghost"
             size="icon"

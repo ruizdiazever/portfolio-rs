@@ -87,19 +87,19 @@ const views = await getVisitRequest(id);
                         </span>
                     ))
                 }
-                <span class="flex items-center gap-1">
+                <div class="flex items-center gap-1">
                     <Icon name="date" aria-hidden="true" class="size-3.5 shrink-0" />
                     <span class="tabular-nums">{formatMonth(date)}</span>
-                </span>
-                <span class="flex items-center gap-1">
+                </div>
+                <div class="flex items-center gap-1">
                     <Icon name="timer" aria-hidden="true" class="size-3.5 shrink-0" />
                     <span class="tabular-nums">{readTime} min read</span>
-                </span>
-                <span class="flex items-center gap-1" title={tags.join(", ")}>
+                </div>
+                <div class="flex items-center gap-1" title={tags.join(", ")}>
                     <Icon name="tag" aria-hidden="true" class="size-3.5 shrink-0" />
                     <span class="tabular-nums">{tags.length} {m.tags()}</span>
-                </span>
-                <span class="flex items-center gap-1">
+                </div>
+                <div class="flex items-center gap-1">
                     <Icon name="eye" aria-hidden="true" class="size-3.5 shrink-0" />
                     <span class="tabular-nums" data-post-views={id}>
                         {views.visits}
@@ -110,7 +110,7 @@ const views = await getVisitRequest(id);
                         data-many={m.views()}
                         >{views.visits === 1 ? m.viewSingular() : m.views()}</span
                     >
-                </span>
+                </div>
             </div>
         </header>
         <div class="article-body pt-8"><slot /></div>

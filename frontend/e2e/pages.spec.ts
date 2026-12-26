@@ -324,3 +324,31 @@ test("links inside an article look like links", async ({ page }) => {
     page.getByRole("main").getByRole("link", { name: "Vercel" }),
   ).toHaveCSS("text-decoration-line", "underline");
 });
+
+test("articles and projects keep their actions on screen at 200 percent", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  for (const path of ["/en/blog/portfolio-wasm", "/en/projects/berli-system"]) {
+    await page.goto(path);
+    await page.evaluate(() => {
+      document.documentElement.style.fontSize = "32px";
+    });
+    const right = await page
+      .locator("main article :is(a, button):visible")
+      .evaluateAll((items) =>
+        Math.max(...items.map((item) => item.getBoundingClientRect().right)),
+      );
+    expect(right, path).toBeLessThanOrEqual(320);
+  }
+});
+
+test("the Markdown version keeps article metadata apart", async ({ request }) => {
+  const body = await (
+    await request.get("/en/blog/portfolio-wasm", {
+      headers: { accept: "text/markdown" },
+    })
+  ).text();
+  expect(body).toMatch(/^Jun 2024$/m);
+  expect(body).toMatch(/^2 min read$/m);
+});

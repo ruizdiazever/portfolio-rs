@@ -57,7 +57,7 @@ The applied roles:
 | Body | 16px | 16px | `text-md` |
 | Metadata | 13px | 13px | `text-xs` |
 
-Widths: `max-w-measure` (36rem) for body copy and `max-w-lead` (42rem) for an
+Widths: `max-w-measure` (35rem) for body copy and `max-w-lead` (42rem) for an
 18px lead. Both land at 60 to 75 characters.
 
 ## Decisions
