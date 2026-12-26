@@ -167,7 +167,7 @@ test.describe("structured data", () => {
 
     for (const question of faq?.mainEntity ?? []) {
       await expect(
-        page.locator("dt").filter({ hasText: question.name }).first(),
+        page.locator("summary").filter({ hasText: question.name }).first(),
       ).toBeVisible();
     }
   });

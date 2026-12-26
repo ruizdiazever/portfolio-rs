@@ -1,12 +1,19 @@
 ---
+import { Icon } from "astro-icon/components";
 import * as m from "@paraglide/messages.js";
-import type { FaqEntry } from "$lib/common/schema";
+import type { FaqItem } from "$lib/common/faq";
 
 interface Props {
-    entries: FaqEntry[];
+    entries: FaqItem[];
 }
 
 const { entries } = Astro.props;
+
+// A link to the page the reader is already on goes nowhere, and /contact
+// serves the same page as its localized address.
+const here = Astro.url.pathname.replace(/\/$/, "");
+const isHere = (href: string) =>
+    href === here || (here === "/contact" && href.endsWith("/sections/contact"));
 ---
 
 <section aria-labelledby="questions-title">
@@ -16,18 +23,118 @@ const { entries } = Astro.props;
     >
         {m.faqTitle()}
     </h2>
-    <dl class="grid gap-6 sm:grid-cols-2">
+    <div class="border-b border-border">
         {
-            entries.map((entry) => (
-                <div class="rounded-lg border border-border bg-card p-4">
-                    <dt class="text-base font-medium text-foreground">
-                        {entry.question}
-                    </dt>
-                    <dd class="mt-2 text-sm leading-relaxed text-pretty text-secondary-foreground">
-                        {entry.answer}
-                    </dd>
-                </div>
+            entries.map((entry, index) => (
+                <details name="questions" class="question" open={index === 0}>
+                    <summary>
+                        <h3 class="text-lg font-medium">{entry.question}</h3>
+                        <span class="sign" aria-hidden="true" />
+                    </summary>
+                    <div class="max-w-measure pb-6">
+                        <p class="text-md text-pretty text-secondary-foreground">
+                            {entry.answer}
+                        </p>
+                        {!isHere(entry.link.href) && (
+                            <a
+                                href={entry.link.href}
+                                class="group mt-2 inline-flex min-h-6 items-center gap-1.5 text-sm font-medium text-foreground"
+                            >
+                                {entry.link.label}
+                                <Icon
+                                    name="arrow-right"
+                                    aria-hidden="true"
+                                    class="size-3.5 shrink-0 transition-transform duration-150 ease-out motion-safe:group-hover:translate-x-[1.5px]"
+                                />
+                            </a>
+                        )}
+                    </div>
+                </details>
             ))
         }
-    </dl>
+    </div>
 </section>
+
+<style>
+    .question {
+        border-top: 1px solid var(--border);
+        interpolate-size: allow-keywords;
+    }
+
+    summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        min-height: 3.75rem;
+        padding-block: 0.75rem;
+        color: var(--muted-foreground);
+        cursor: pointer;
+        list-style: none;
+        transition: color 150ms var(--ease-out);
+    }
+
+    summary::-webkit-details-marker {
+        display: none;
+    }
+
+    summary:hover,
+    summary:focus-visible,
+    .question[open] summary {
+        color: var(--foreground);
+    }
+
+    /* Headings carry their own color; here the summary sets it. */
+    h3 {
+        color: inherit;
+    }
+
+    .sign {
+        position: relative;
+        flex: none;
+        width: 14px;
+        height: 14px;
+    }
+
+    .sign::before,
+    .sign::after {
+        position: absolute;
+        inset: 6px 0;
+        background: currentColor;
+        content: "";
+    }
+
+    .sign::after {
+        transform: rotate(90deg);
+    }
+
+    .question[open] .sign::after {
+        transform: none;
+    }
+
+    /* Browsers without ::details-content open and close at once. */
+    @media (prefers-reduced-motion: no-preference) {
+        .sign::after {
+            transition: transform 180ms var(--ease-out);
+        }
+
+        .question::details-content {
+            height: 0;
+            overflow: clip;
+            transition:
+                height 180ms var(--ease-out),
+                content-visibility 180ms allow-discrete;
+        }
+
+        .question[open]::details-content {
+            height: auto;
+        }
+    }
+
+    @media (forced-colors: active) {
+        .sign::before,
+        .sign::after {
+            background: CanvasText;
+        }
+    }
+</style>

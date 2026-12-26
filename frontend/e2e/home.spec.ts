@@ -209,3 +209,47 @@ test.describe("home", () => {
     expect(await markdown.text()).toContain("[About Based in Rome, Italy]");
   });
 });
+
+test.describe("questions", () => {
+  test("opens one answer at a time, by click and by keyboard", async ({
+    page,
+  }) => {
+    await page.goto("/en");
+    const items = page.locator("details.question");
+    const open = page.locator("details.question[open]");
+    await expect(items).toHaveCount(4);
+    await expect(open).toHaveCount(1);
+    await expect(items.first()).toHaveAttribute("open");
+
+    await items.nth(1).locator("summary").click();
+    await expect(items.nth(1)).toHaveAttribute("open");
+    await expect(open).toHaveCount(1);
+    await expect(
+      items.nth(1).getByRole("link", { name: "See the project" }),
+    ).toHaveAttribute("href", "/en/projects/berli-system");
+
+    await items.nth(2).locator("summary").focus();
+    await page.keyboard.press("Enter");
+    await expect(items.nth(2)).toHaveAttribute("open");
+    await expect(open).toHaveCount(1);
+  });
+
+  test("the contact pages do not link to themselves", async ({ page }) => {
+    for (const path of ["/en/sections/contact", "/contact"]) {
+      await page.goto(path);
+      await expect(page.locator("details.question a")).toHaveCount(3);
+      await expect(
+        page.locator("details.question a", { hasText: "Go to contact" }),
+      ).toHaveCount(0);
+    }
+  });
+
+  test("closed answers stay in the Markdown version", async ({ request }) => {
+    const markdown = await request.get("/en", {
+      headers: { Accept: "text/markdown" },
+    });
+    const text = await markdown.text();
+    expect(text).toContain("### Can agents read this site?");
+    expect(text).toContain("Training use is not permitted.");
+  });
+});
