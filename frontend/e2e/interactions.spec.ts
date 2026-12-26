@@ -340,7 +340,7 @@ test.describe("interactions", () => {
       page.getByRole("link", { name: "关于", exact: true }).first(),
     ).toHaveAttribute("href", "/zh/sections/about");
     await expect(
-      page.getByRole("link", { name: "收藏", exact: true }).first(),
+      page.getByRole("link", { name: "收藏 游戏、书与漫画", exact: true }).first(),
     ).toHaveAttribute(
       "href",
       "/zh/sections/library?filter=technical",
