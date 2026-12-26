@@ -201,12 +201,11 @@
   "showEmail": "Show email",
   "projectVisit": "Visit {name}",
   "cvDownload": "Download PDF",
-  "cvUpdated": "The same data generates this page and the PDF.",
   "privateIncluded": "The yearly total also includes private work.",
   "feedbackLimitError": "You’ve sent several messages already. Try again in an hour.",
   "viewGithubContributions": "Contribution graph",
   "sectionAboutHint": "Based in Rome, Italy",
-  "sectionCvHint": "PDF in EN, IT and ES",
+  "sectionCvHint": "Experience and skills",
   "sectionContactHint": "I read every message",
   "sectionLibraryHint": "Games, books, comics"
 }

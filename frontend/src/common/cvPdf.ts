@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import PDFDocument from "pdfkit";
 import decompress from "woff2-encoder/decompress";
-import { getCv, type CvLocale } from "./cv";
+import { getCv } from "./cv";
 
 const require = createRequire(import.meta.url);
 
@@ -25,8 +25,8 @@ const MARGIN = 48;
  * applicant tracking systems parse reliably. Tagged, so screen readers get
  * headings, lists and a reading order.
  */
-async function render(locale: CvLocale): Promise<Buffer> {
-  const cv = getCv(locale);
+async function render(): Promise<Buffer> {
+  const cv = getCv("en");
   const [regular, medium, semibold] = await Promise.all([
     font(400),
     font(500),
@@ -37,7 +37,7 @@ async function render(locale: CvLocale): Promise<Buffer> {
     margins: { top: 38, bottom: 34, left: MARGIN, right: MARGIN },
     pdfVersion: "1.7",
     tagged: true,
-    lang: locale,
+    lang: "en",
     displayTitle: true,
     info: {
       Title: `${cv.name} - ${cv.headline}`,
@@ -222,15 +222,15 @@ async function render(locale: CvLocale): Promise<Buffer> {
   return done;
 }
 
-const cache = new Map<CvLocale, Promise<Buffer>>();
+let cache: Promise<Buffer> | undefined;
 
-/** The data only changes with a deploy, so each language renders once. */
-export function getCvPdf(locale: CvLocale): Promise<Buffer> {
-  let pdf = cache.get(locale);
-  if (!pdf) {
-    pdf = render(locale);
-    pdf.catch(() => cache.delete(locale));
-    cache.set(locale, pdf);
+/** The data only changes with a deploy, so the file renders once. */
+export function getCvPdf(): Promise<Buffer> {
+  if (!cache) {
+    cache = render();
+    cache.catch(() => {
+      cache = undefined;
+    });
   }
-  return pdf;
+  return cache;
 }

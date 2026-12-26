@@ -9,17 +9,10 @@ import { seoConfig } from "./seoConfig";
  * Phone number, street address and identity numbers are left out on purpose:
  * the file is public and indexed.
  */
-export const CV_LOCALES = ["en", "it", "es"] as const;
-export type CvLocale = (typeof CV_LOCALES)[number] | "zh";
+export type CvLocale = "en" | "zh";
 
-/** The PDF embeds a Latin font, so Chinese readers get the other languages. */
-export const cvLanguageNames: Record<(typeof CV_LOCALES)[number], string> = {
-  en: "English",
-  it: "Italiano",
-  es: "Español",
-};
-
-export const cvPdfPath = (locale: string) => `/cv/${locale}.pdf`;
+/** The CV is written in English only; the site around it is EN/ZH. */
+export const cvPdfPath = "/cv/en.pdf";
 export const cvJsonPath = "/cv.json";
 
 const base = seoConfig.baseURL.replace(/\/$/, "");
@@ -27,8 +20,6 @@ const base = seoConfig.baseURL.replace(/\/$/, "");
 const intlLocale: Record<CvLocale, string> = {
   en: "en-US",
   zh: "zh-CN",
-  it: "it-IT",
-  es: "es-ES",
 };
 
 const copy = {
@@ -80,56 +71,6 @@ const copy = {
       ["西班牙语", "母语"],
       ["意大利语", "C2"],
       ["英语", "B2"],
-    ],
-  },
-  it: {
-    headline: "Senior Backend Engineer",
-    location: "Roma, Italia",
-    summary:
-      "Senior backend engineer con oltre 5 anni di esperienza nello sviluppo e nella modernizzazione di sistemi critici. Oggi seguo end to end il backend e l’infrastruttura di un prodotto IoT. Progetto API, pipeline di dati e database con attenzione alle prestazioni: una migrazione da Flask a FastAPI ha triplicato il throughput e dimezzato la latenza. Lavoro soprattutto in Python e Rust, con un interesse per prodotto e design che porto avanti con TypeScript, Svelte e Astro.",
-    present: "Presente",
-    headings: {
-      summary: "Profilo",
-      experience: "Esperienza",
-      projects: "Progetti",
-      skills: "Competenze",
-      education: "Istruzione",
-      languages: "Lingue",
-    },
-    skills: ["Linguaggi", "Backend", "Dati", "Infrastruttura", "Frontend", "Strumenti AI"],
-    project:
-      "Cofondatore. Work OS modulare in Rust, Axum e Postgres che riunisce progetti, timesheet e HR in un unico posto, e un'app di lettura con AI per bambini. In corso.",
-    degree: "Tecnico informatico in software",
-    school: "Formazione tecnica superiore, Buenos Aires, Argentina",
-    spoken: [
-      ["Spagnolo", "Madrelingua"],
-      ["Italiano", "C2"],
-      ["Inglese", "B2"],
-    ],
-  },
-  es: {
-    headline: "Senior Backend Engineer",
-    location: "Roma, Italia",
-    summary:
-      "Senior backend engineer con más de 5 años de experiencia construyendo y modernizando sistemas críticos. Hoy me encargo de punta a punta del backend y la infraestructura de un producto IoT. Diseño API, pipelines de datos y bases de datos con foco en el rendimiento: una migración de Flask a FastAPI triplicó el rendimiento y redujo la latencia a la mitad. Trabajo sobre todo en Python y Rust, con un interés por el producto y el diseño que aplico con TypeScript, Svelte y Astro.",
-    present: "Actualidad",
-    headings: {
-      summary: "Perfil",
-      experience: "Experiencia",
-      projects: "Proyectos",
-      skills: "Habilidades",
-      education: "Educación",
-      languages: "Idiomas",
-    },
-    skills: ["Lenguajes", "Backend", "Datos", "Infraestructura", "Frontend", "Herramientas de IA"],
-    project:
-      "Cofundador. Work OS modular en Rust, Axum y Postgres que reúne proyectos, horas y RR. HH. en un solo lugar, y una app de lectura con IA para niños. En curso.",
-    degree: "Técnico en Informática, Software",
-    school: "Formación técnica superior, Buenos Aires, Argentina",
-    spoken: [
-      ["Español", "Nativo"],
-      ["Italiano", "C2"],
-      ["Inglés", "B2"],
     ],
   },
 } as const;

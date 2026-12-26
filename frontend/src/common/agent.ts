@@ -172,7 +172,7 @@ export function getAgentManifest(locale: AgentLocale = "en") {
       llms: `${base}/llms.txt`,
       brief: `${base}/agent.md`,
       manifest: `${base}/agent.json`,
-      cv: `${base}${cvPdfPath("en")}`,
+      cv: `${base}${cvPdfPath}`,
       jsonResume: `${base}${cvJsonPath}`,
       sitemap: `${base}/sitemap.xml`,
       robots: `${base}/robots.txt`,

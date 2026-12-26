@@ -176,7 +176,8 @@ The full system lives in [DESIGN.md](DESIGN.md). The short version:
 - `/agent.md` and `/agent.json` remain the English canonical files. The view
   exposes no model, chat endpoint, A2A server or MCP server, and no generated
   claims. No private data enters the brief.
-- The CV page, `/cv/{en,it,es}.pdf` and `/cv.json` (JSON Resume) read
+- The CV is in English only. The CV page (a short version, EN/ZH like the rest
+  of the site), `/cv/en.pdf` and `/cv.json` (JSON Resume) read
   `src/common/cv.ts`; work history lives in `src/assets/experiences.json`, which
   the home page shares. The PDF is rendered on the first request. Never add a
   phone number, street address, identity number or photo to any of them.

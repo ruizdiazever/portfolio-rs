@@ -200,13 +200,12 @@
   "work": "项目",
   "showEmail": "显示邮箱",
   "projectVisit": "访问 {name}",
-  "cvDownload": "下载 PDF",
-  "cvUpdated": "本页与 PDF 由同一份数据生成。",
+  "cvDownload": "下载英文 PDF",
   "privateIncluded": "全年总数也包含私有仓库的工作。",
   "feedbackLimitError": "你已经发送了多条反馈，请一小时后再试。",
   "viewGithubContributions": "贡献图",
   "sectionAboutHint": "现居意大利罗马",
-  "sectionCvHint": "英意西三语 PDF",
+  "sectionCvHint": "经历与技能",
   "sectionContactHint": "每条消息我都会读",
   "sectionLibraryHint": "游戏、书与漫画"
 }
