@@ -50,7 +50,8 @@ pnpm -C frontend test:e2e   # needs the build that check.sh leaves in dist/
 Run `scripts/check.sh` before pushing. It covers fmt, clippy and the tests for the
 API, and types and build for the frontend. CI also runs the release build and
 all of Playwright. Without open network access, the e2e tests that need the font
-API, Steam or a GitHub token fail on any branch, so compare with `main`.
+API, Steam or a GitHub token fail on any branch (about 11), so compare with
+`main`.
 
 Add a Playwright test when behavior has a user-visible contract. Use a free port
 for local runs (`PORT=4399`), because `4321` and `4322` are often taken.

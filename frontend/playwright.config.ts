@@ -26,7 +26,7 @@ export default defineConfig({
     baseURL,
     trace: "on-first-retry",
     screenshot: "only-on-failure",
-    video: process.env.CI ? "off" : "retain-on-failure",
+    video: process.env.CI || process.env.CHROMIUM_PATH ? "off" : "retain-on-failure",
   },
   projects: [
     {
@@ -34,6 +34,11 @@ export default defineConfig({
       use: {
         ...devices["Desktop Chrome"],
         ...(process.env.CI ? { channel: "chrome" } : {}),
+        // Cloud sessions ship their own Chromium, not the build this version pins,
+        // and no video recorder.
+        ...(process.env.CHROMIUM_PATH
+          ? { launchOptions: { executablePath: process.env.CHROMIUM_PATH } }
+          : {}),
       },
     },
   ],

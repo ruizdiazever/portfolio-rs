@@ -49,6 +49,8 @@ API on port 3012 directly. To test a form or a visit from the browser, use
   the change.
 - **Tests for the area:** `PORT=4399 pnpm -C frontend exec playwright test
   e2e/<file>.spec.ts --trace off` uses the site that is already running.
+  In a cloud session add `CHROMIUM_PATH=/opt/pw-browsers/chromium`, because the
+  browser this Playwright version pins is not installed there.
 
 ## Stop it
 
