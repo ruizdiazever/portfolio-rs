@@ -23,27 +23,6 @@ do not duplicate the design system or the skill instructions.
 - `deploy/`: the production Compose stack, Caddy routing and update timer.
 - `leptos/`: a legacy implementation. Do not build, test or deploy it.
 
-## Repository map
-
-```text
-frontend/
-  src/pages/          Astro routes and endpoints
-  src/layouts/        Page shells
-  src/components/     Common, landing, blog, projects, sections and UI primitives
-  src/common/         Data loaders, API boundaries, media and SEO helpers
-  src/styles/         Tailwind entry, tokens, motion and light/dark mapping
-  e2e/                Playwright tests
-api/
-  src/cfg.rs          Validated, redacted runtime configuration
-  src/routes.rs       Router, HTTP client, timeouts and shutdown
-  src/services/       Feedback and visit handlers
-  src/redis/          Redis persistence and visitor logic
-  src/security/       Errors and SMTP delivery
-  src/common/         Request metadata, IP, HTML, rate limit and helpers
-deploy/               Compose stack and production operations
-docs/skills/          Skill routing and review criteria
-```
-
 ## Local development
 
 Prerequisites: Node 24, pnpm 10, Rust 1.99 and Docker.
@@ -62,23 +41,19 @@ The frontend runs at `127.0.0.1:4321`. Vite proxies `/api` to
 
 ## Checks
 
-Run the checks for every touched side before pushing:
-
 ```bash
-pnpm -C frontend install --frozen-lockfile
-pnpm -C frontend build
-pnpm -C frontend test:e2e
-
-(cd api && cargo fmt --all --check)
-(cd api && cargo clippy --all-targets -- -D warnings)
-(cd api && cargo test --locked)
-(cd api && cargo build --release --locked)
+scripts/check.sh        # the sides you changed since main
+scripts/check.sh all    # both sides
+pnpm -C frontend test:e2e   # needs the build that check.sh leaves in dist/
 ```
 
-Playwright covers routing, 320px layout, SEO, S3 assets, the library, language,
-feedback, theme behavior, the organizations table and the agent surfaces. Add a
-test when behavior has a user-visible contract. Use a free port for local runs; do not assume
-`4321` or `4322` is available.
+Run `scripts/check.sh` before pushing. It covers fmt, clippy and the tests for the
+API, and types and build for the frontend. CI also runs the release build and
+all of Playwright. Without open network access, the e2e tests that need the font
+API, Steam or a GitHub token fail on any branch, so compare with `main`.
+
+Add a Playwright test when behavior has a user-visible contract. Use a free port
+for local runs (`PORT=4399`), because `4321` and `4322` are often taken.
 
 ## Architecture invariants
 
@@ -152,69 +127,12 @@ The full system lives in [DESIGN.md](DESIGN.md). The short version:
 
 ## Machine view
 
-- The machine view is a public inspection mode, not a chatbot. It lives at
-  `?view=machine`; the old `?mode=agent` link canonicalizes to it and
-  `?mode=human` returns to Human. It adds `html[data-view="machine"]`, renders a
-  floating Human/Machine switch and stores the `portfolio-view` key, migrating
-  `portfolio-agent-mode`. The human page, header and footer are hidden and the
-  generated brief for the current locale renders in a 720px mono column inside
-  `main`.
-- The header control is an icon-only Terminal button with no visible label, the
-  same size and styling as the theme control. It opens the view. The floating
-  switch and `Shift+M` return to Human and restore the reader's theme. The
-  switch's shortcut hint uses the shadcn-svelte `Kbd` keycaps.
-- The view is dark only. The header, footer, theme and language controls are
-  hidden. Copy as Markdown, the `agent.md` link, the source line and the
-  Human/Machine switch are the only controls.
-- The brief types in once per URL entry in the transient green. The machine
-  head, the copy action and the agent.md link enter in the same green. When the
-  first screen finishes, a green scanline sweeps the viewport and leaves each
-  line behind its core in the normal colour; the head decodes as the core
-  passes. Reduced motion skips the whole entrance; scroll, touch, a key or a
-  pointer finishes it without the scan. The green never becomes permanent UI
-  chrome.
-- `/agent.md` and `/agent.json` remain the English canonical files. The view
-  exposes no model, chat endpoint, A2A server or MCP server, and no generated
-  claims. No private data enters the brief.
-- The CV is in English only. The CV page (a short version, EN/ZH like the rest
-  of the site), `/cv/en.pdf` and `/cv.json` (JSON Resume) read
-  `src/common/cv.ts`; work history lives in `src/assets/experiences.json`, which
-  the home page shares. The PDF is rendered on the first request. Never add a
-  phone number, street address, identity number or photo to any of them.
-- Keep `/llms.txt`, `/agent.md` and `/agent.json` generated from the same data
-  as the pages. Every HTML page carries the `describedby`, Markdown alternate,
-  RSS, JSON Feed and JSON-LD discovery tags.
-- `robots.txt` carries the public content signal and the AIPREF line:
-  `search=yes, ai-input=yes, ai-train=no, use=reference` and
-  `search=y, ai-input=y, train-ai=n`. It points at `/sitemap.xml`.
-- `/sitemap.xml` is the urlset with hreflang alternates; `/sitemap-index.xml`
-  indexes it. The page list lives in `src/common/siteRoutes.ts`.
-- `/AGENTS.md` is the site guide for visiting agents. It is not this file: this
-  one is for people and agents working on the repository.
-- The sitemap, robots, sitemap index, agent guide and machine files are
-  root-level, not locale-prefixed. Keep them in the middleware root bypass so a
-  browser document request is not redirected to `/en/...` or `/zh/...`.
-- `/about`, `/contact` and `/privacy` answer at the root in English. Astro only
-  serves page routes under a locale prefix, so those aliases are injected
-  routes (`astro.config.mjs`), not files in `src/pages`. Their canonical URL is
-  the localized page.
-- Any HTML page answers `Accept: text/markdown` with Markdown and `Vary: Accept`.
-  Keep the conversion in `src/common/markdown.ts`; do not hand-write a second
-  copy of a page.
-- The app owns `Content-Security-Policy`. The edge owns HSTS, `nosniff`, frame
-  options and `Referrer-Policy`. If the edge starts sending CSP too, remove the
-  app header in the same change; two policies intersect.
-- The FAQ JSON-LD and the visible questions read `src/common/faq.ts`. Never let
-  the graph describe a question the page does not show.
-- Do not add an A2A card, MCP server card, OpenAPI or API catalog unless there
-  is a real callable service. The portfolio has none, and adding the document
-  turns the API category on and changes the score. Do not add a model, chat
-  endpoint or generated claims to the machine view.
-- The brief, manifest and agent guide are public. Never add private email,
-  admin state, analytics identifiers or session data to them.
-- Run `e2e/agent.spec.ts` and `e2e/agent-readiness.spec.ts` when changing the
-  machine view, the endpoints, the manifest shape, the discovery headers or the
-  trust pages.
+The rules for the machine view, `/agent.md`, `/agent.json`, the CV, robots, the
+sitemap, the CSP, the FAQ graph and the root trust pages live in
+[docs/agent-readiness.md](docs/agent-readiness.md#rules-for-changes). Read them
+before touching any of those, because the pages, the public files and the tests
+must change together. Nothing private goes in them: no phone number, street
+address, identity number or photo.
 
 ## Environment and secrets
 

@@ -122,6 +122,72 @@ Markdown brief an agent receives:
 The human view is one switch away. The machine view is a reader, not a chat
 window.
 
+## Rules for changes
+
+- The machine view is a public inspection mode, not a chatbot. It lives at
+  `?view=machine`; the old `?mode=agent` link canonicalizes to it and
+  `?mode=human` returns to Human. It adds `html[data-view="machine"]`, renders a
+  floating Human/Machine switch and stores the `portfolio-view` key, migrating
+  `portfolio-agent-mode`. The human page, header and footer are hidden and the
+  generated brief for the current locale renders in a 720px mono column inside
+  `main`.
+- The header control is an icon-only Terminal button with no visible label, the
+  same size and styling as the theme control. It opens the view. The floating
+  switch and `Shift+M` return to Human and restore the reader's theme. The
+  switch's shortcut hint uses the shadcn-svelte `Kbd` keycaps.
+- The view is dark only. The header, footer, theme and language controls are
+  hidden. Copy as Markdown, the `agent.md` link, the source line and the
+  Human/Machine switch are the only controls.
+- The brief types in once per URL entry in the transient green. The machine
+  head, the copy action and the agent.md link enter in the same green. When the
+  first screen finishes, a green scanline sweeps the viewport and leaves each
+  line behind its core in the normal colour; the head decodes as the core
+  passes. Reduced motion skips the whole entrance; scroll, touch, a key or a
+  pointer finishes it without the scan. The green never becomes permanent UI
+  chrome.
+- `/agent.md` and `/agent.json` remain the English canonical files. The view
+  exposes no model, chat endpoint, A2A server or MCP server, and no generated
+  claims. No private data enters the brief.
+- The CV is in English only. The CV page (a short version, EN/ZH like the rest
+  of the site), `/cv/en.pdf` and `/cv.json` (JSON Resume) read
+  `src/common/cv.ts`; work history lives in `src/assets/experiences.json`, which
+  the home page shares. The PDF is rendered on the first request. Never add a
+  phone number, street address, identity number or photo to any of them.
+- Keep `/llms.txt`, `/agent.md` and `/agent.json` generated from the same data
+  as the pages. Every HTML page carries the `describedby`, Markdown alternate,
+  RSS, JSON Feed and JSON-LD discovery tags.
+- `robots.txt` carries the public content signal and the AIPREF line:
+  `search=yes, ai-input=yes, ai-train=no, use=reference` and
+  `search=y, ai-input=y, train-ai=n`. It points at `/sitemap.xml`.
+- `/sitemap.xml` is the urlset with hreflang alternates; `/sitemap-index.xml`
+  indexes it. The page list lives in `src/common/siteRoutes.ts`.
+- `/AGENTS.md` is the site guide for visiting agents. The `AGENTS.md` at the root
+  of the repository is another file, for people and agents working on the code.
+- The sitemap, robots, sitemap index, agent guide and machine files are
+  root-level, not locale-prefixed. Keep them in the middleware root bypass so a
+  browser document request is not redirected to `/en/...` or `/zh/...`.
+- `/about`, `/contact` and `/privacy` answer at the root in English. Astro only
+  serves page routes under a locale prefix, so those aliases are injected
+  routes (`astro.config.mjs`), not files in `src/pages`. Their canonical URL is
+  the localized page.
+- Any HTML page answers `Accept: text/markdown` with Markdown and `Vary: Accept`.
+  Keep the conversion in `src/common/markdown.ts`; do not hand-write a second
+  copy of a page.
+- The app owns `Content-Security-Policy`. The edge owns HSTS, `nosniff`, frame
+  options and `Referrer-Policy`. If the edge starts sending CSP too, remove the
+  app header in the same change; two policies intersect.
+- The FAQ JSON-LD and the visible questions read `src/common/faq.ts`. Never let
+  the graph describe a question the page does not show.
+- Do not add an A2A card, MCP server card, OpenAPI or API catalog unless there
+  is a real callable service. The portfolio has none, and adding the document
+  turns the API category on and changes the score. Do not add a model, chat
+  endpoint or generated claims to the machine view.
+- The brief, manifest and agent guide are public. Never add private email,
+  admin state, analytics identifiers or session data to them.
+- Run `e2e/agent.spec.ts` and `e2e/agent-readiness.spec.ts` when changing the
+  machine view, the endpoints, the manifest shape, the discovery headers or the
+  trust pages.
+
 ## Verification
 
 - `pnpm -C frontend build` completes with no errors.

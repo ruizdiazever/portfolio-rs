@@ -128,7 +128,7 @@ and the
 Agent readiness is a product surface, not a skill. The owner is
 [docs/agent-readiness.md](../agent-readiness.md). Keep the agent panel, the
 machine files and the discovery tags in the same change as the content they
-describe. See `AGENTS.md` for the invariants.
+describe. Its "Rules for changes" section has the invariants.
 
 ## What DeepSeek Harness does with these files
 
