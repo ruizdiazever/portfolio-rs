@@ -18,10 +18,11 @@ feedback test never sends a real email.
 redis-server --port 6399 --save '' --daemonize yes
 
 (cd api && cargo build)
-PRODUCTION=false API_VERSION=test API_SERVER_URL=127.0.0.1:3012 \
+# From api/, because it loads its templates and patterns from src/assets
+(cd api && PRODUCTION=false API_VERSION=test API_SERVER_URL=127.0.0.1:3012 \
   EMAIL=test@example.com LOGO=x REDIS_URL=redis://127.0.0.1:6399/ REDIS_PASSWORD= \
   SMTP_HOST=127.0.0.1 SMTP_PORT=9 SMTP_USERNAME=test@example.com SMTP_PASSWORD=x \
-  RUST_LOG=api=info api/target/debug/api >/tmp/verify-api.log 2>&1 &
+  RUST_LOG=api=info exec target/debug/api) >/tmp/verify-api.log 2>&1 &
 echo $! >/tmp/verify-api.pid
 
 API_URL=/api INTERNAL_API_URL=http://127.0.0.1:3012 scripts/check.sh all
