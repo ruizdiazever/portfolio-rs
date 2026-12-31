@@ -109,6 +109,8 @@ for local runs (`PORT=4399`), because `4321` and `4322` are often taken.
 - Without both variables every protected route answers 404. Keep it failing closed.
 - Send every file through `protectedFile()` after `hasSession()`, and keep these
   pages out of the sitemap, the machine files and the public links.
+- The site puts its own header and footer around the sealed `index.html`, which is
+  only content. They use the `extraWide` layout; no other page does.
 - To add or change one, edit its private source, then run
   `PROTECTED_KEY=... node frontend/scripts/seal-page.mjs <name> <folder>`.
 

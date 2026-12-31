@@ -25,6 +25,7 @@ const TYPES: Record<string, string> = {
   js: "text/javascript; charset=utf-8",
   json: "application/json; charset=utf-8",
   glb: "model/gltf-binary",
+  webp: "image/webp",
   woff2: "font/woff2",
 };
 
@@ -184,6 +185,12 @@ export const PRIVATE_HEADERS = {
   "Cache-Control": "private, no-store",
   "X-Robots-Tag": "noindex, nofollow, noarchive",
 };
+
+/** The content of a page, to put inside the site's layout. Call it only after `hasSession`. */
+export async function protectedContent(page: string): Promise<string | null> {
+  const packed = (await getBundle(page))?.get("index.html");
+  return packed ? gunzipSync(packed).toString("utf8") : null;
+}
 
 /** One file of a page. Call it only after `hasSession`. */
 export async function protectedFile(

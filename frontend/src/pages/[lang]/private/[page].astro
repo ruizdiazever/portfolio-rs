@@ -2,7 +2,7 @@
 import Layout from "$lib/layouts/Layout.astro";
 import PageHeader from "$lib/components/common/PageHeader.astro";
 import { buttonVariants } from "$lib/components/ui/button/index.js";
-import { hasPage, hasSession, PRIVATE_HEADERS, protectedFile, SESSION_COOKIE } from "$lib/common/protectedPages";
+import { hasPage, hasSession, PRIVATE_HEADERS, protectedContent, SESSION_COOKIE } from "$lib/common/protectedPages";
 import * as m from "@paraglide/messages.js";
 import { getLocale } from "@paraglide/runtime";
 
@@ -12,10 +12,8 @@ if (!(await hasPage(name))) {
     return new Response(null, { status: 404 });
 }
 
-if (hasSession(Astro.cookies.get(SESSION_COOKIE)?.value)) {
-    const page = await protectedFile(name, "index.html", Astro.request);
-    if (page) return page;
-}
+const open = hasSession(Astro.cookies.get(SESSION_COOKIE)?.value);
+const content = open ? await protectedContent(name) : null;
 
 for (const [name, value] of Object.entries(PRIVATE_HEADERS)) {
     Astro.response.headers.set(name, value);
@@ -26,9 +24,11 @@ for (const [name, value] of Object.entries(PRIVATE_HEADERS)) {
     title={m.titleProtected()}
     description={m.protectedIntro()}
     image={new URL("/og/home.png", Astro.site).href}
+    extraWide={content !== null}
     noindex
 >
-    <div class="min-h-[60vh]">
+    {content !== null && <Fragment set:html={content} />}
+    {content === null && <div class="min-h-[60vh]">
         <PageHeader title={m.protectedTitle()} description={m.protectedIntro()}>
             <form
                 class="max-w-sm space-y-2 pt-2"
@@ -66,7 +66,7 @@ for (const [name, value] of Object.entries(PRIVATE_HEADERS)) {
                 </noscript>
             </form>
         </PageHeader>
-    </div>
+    </div>}
 </Layout>
 
 <script>
