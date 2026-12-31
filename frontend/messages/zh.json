@@ -212,13 +212,13 @@
   "sectionCvHint": "经历与技能",
   "sectionContactHint": "每条消息我都会读",
   "sectionLibraryHint": "游戏、书与漫画",
-  "titleHabitat": "Habitat · Ever Ruiz Diaz",
-  "habitat": "Habitat",
-  "habitatIntro": "此页面不公开。请输入你收到的 PIN 码。",
-  "habitatPin": "PIN 码",
-  "habitatOpen": "打开",
-  "habitatWrong": "PIN 码不正确，请核对后重试。",
-  "habitatLimited": "尝试次数过多，请 15 分钟后再试。",
-  "habitatFailed": "暂时无法验证 PIN 码，请检查网络后重试。",
-  "habitatNoScript": "请启用 JavaScript 后输入 PIN 码。"
+  "titleProtected": "私密页面 · Ever Ruiz Diaz",
+  "protectedTitle": "私密页面",
+  "protectedIntro": "请输入你收到的 PIN 码以打开此页面。",
+  "protectedPin": "PIN 码",
+  "protectedOpen": "打开",
+  "protectedWrong": "PIN 码不正确，请核对后重试。",
+  "protectedLimited": "尝试次数过多，请 15 分钟后再试。",
+  "protectedFailed": "暂时无法验证 PIN 码，请检查网络后重试。",
+  "protectedNoScript": "请启用 JavaScript 后输入 PIN 码。"
 }

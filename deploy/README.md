@@ -25,14 +25,14 @@ Caddy edge on `www.everdev.it`.
 Caddy routes `www.everdev.it/api/*` to `portfolio:3002` (prefix stripped) and
 everything else to `portfolio:4321`. Browser API calls are same-origin.
 
-## Private page
+## Protected pages
 
-`/en/habitat` stays off (404) until `/etc/portfolio/env` has both lines. Ansible
+`/en/private/<name>` stays off (404) until `/etc/portfolio/env` has both lines. Ansible
 owns that file, so add them to its vault too.
 
 ```bash
-HABITAT_PIN=<6 to 12 digits>
-HABITAT_KEY=<the key that sealed frontend/src/assets/habitat/habitat.sealed>
+PROTECTED_PIN=<6 to 12 digits>
+PROTECTED_KEY=<the key that sealed frontend/src/assets/protected/*.sealed>
 ```
 
 The next run of the update timer applies them. Changing the PIN closes every

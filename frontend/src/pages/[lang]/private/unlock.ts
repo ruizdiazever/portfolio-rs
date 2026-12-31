@@ -3,16 +3,16 @@ import {
   checkPin,
   clientAddress,
   createSession,
-  habitatReady,
   PRIVATE_HEADERS,
+  protectedPagesOn,
   SESSION_COOKIE,
   SESSION_SECONDS,
-} from "$lib/common/habitat";
+} from "$lib/common/protectedPages";
 
 const answer = (status: number) => Response.json({ open: status === 200 }, { status, headers: PRIVATE_HEADERS });
 
 export const POST: APIRoute = async ({ clientAddress: peer, cookies, request }) => {
-  if (!(await habitatReady())) return new Response(null, { status: 404, headers: PRIVATE_HEADERS });
+  if (!protectedPagesOn) return new Response(null, { status: 404, headers: PRIVATE_HEADERS });
   // JSON only: another site cannot send it without a preflight, which fails.
   if (!request.headers.get("content-type")?.startsWith("application/json")) return answer(415);
 

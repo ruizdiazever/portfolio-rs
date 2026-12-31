@@ -1,17 +1,19 @@
 import { createDecipheriv, createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { BlockList, isIP } from "node:net";
 import { gunzipSync } from "node:zlib";
-import { HABITAT_FILE, HABITAT_KEY, HABITAT_PIN } from "astro:env/server";
+import { PROTECTED_DIR, PROTECTED_KEY, PROTECTED_PIN } from "astro:env/server";
 
 /**
- * The gate of the private Habitat page. The repository and the images are
- * public, so the page only exists here encrypted: without HABITAT_KEY and
- * HABITAT_PIN in the server environment there is nothing to serve, and every
- * Habitat route answers 404.
+ * The gate of the protected pages, /{en,zh}/private/<name>. One PIN opens all
+ * of them. The repository and the images are public, so each page only exists
+ * here encrypted, as src/assets/protected/<name>.sealed: without PROTECTED_KEY
+ * and PROTECTED_PIN in the server environment there is nothing to serve, and
+ * every protected route answers 404.
  */
 
-export const SESSION_COOKIE = "__Host-habitat";
+export const SESSION_COOKIE = "__Host-protected";
 export const SESSION_SECONDS = 7 * 24 * 60 * 60;
 
 const WINDOW_MS = 15 * 60 * 1000;
@@ -32,13 +34,13 @@ interface Config {
 }
 
 function readConfig(): Config | null {
-  if (!HABITAT_PIN && !HABITAT_KEY) return null;
-  const key = Buffer.from(HABITAT_KEY ?? "", "base64url");
-  if (key.length !== 32 || !/^\d{6,12}$/.test(HABITAT_PIN ?? "")) {
-    console.error("habitat: HABITAT_PIN needs 6 to 12 digits and HABITAT_KEY 32 bytes. The page stays off.");
+  if (!PROTECTED_PIN && !PROTECTED_KEY) return null;
+  const key = Buffer.from(PROTECTED_KEY ?? "", "base64url");
+  if (key.length !== 32 || !/^\d{6,12}$/.test(PROTECTED_PIN ?? "")) {
+    console.error("protected pages: PROTECTED_PIN needs 6 to 12 digits and PROTECTED_KEY 32 bytes. They stay off.");
     return null;
   }
-  return { pin: HABITAT_PIN as string, key };
+  return { pin: PROTECTED_PIN as string, key };
 }
 
 const config = readConfig();
@@ -48,16 +50,28 @@ function mac(settings: Config, value: string): Buffer {
 }
 
 type Bundle = Map<string, Buffer>;
-let bundle: Promise<Bundle | null> | undefined;
+const bundles = new Map<string, Promise<Bundle | null>>();
 
-async function openBundle({ key }: Config): Promise<Bundle | null> {
+const sealedPages = import.meta.glob<string>("../assets/protected/*.sealed", {
+  query: "?raw",
+  import: "default",
+});
+
+async function readSealed(page: string): Promise<string | null> {
+  if (!/^[a-z0-9-]{1,64}$/.test(page)) return null;
+  if (PROTECTED_DIR) {
+    return readFile(join(PROTECTED_DIR, `${page}.sealed`), "utf8").catch(() => null);
+  }
+  return (await sealedPages[`../assets/protected/${page}.sealed`]?.()) ?? null;
+}
+
+async function openBundle({ key }: Config, page: string): Promise<Bundle | null> {
+  const text = await readSealed(page);
+  if (text === null) return null;
   try {
-    const text = HABITAT_FILE
-      ? await readFile(HABITAT_FILE, "utf8")
-      : (await import("$lib/assets/habitat/habitat.sealed?raw")).default;
     const sealed = Buffer.from(text, "base64");
     const decipher = createDecipheriv("aes-256-gcm", key, sealed.subarray(0, 12));
-    decipher.setAAD(Buffer.from("habitat-1"));
+    decipher.setAAD(Buffer.from(`page-1:${page}`));
     decipher.setAuthTag(sealed.subarray(12, 28));
     const plain = Buffer.concat([decipher.update(sealed.subarray(28)), decipher.final()]);
     const files = JSON.parse(gunzipSync(plain).toString("utf8")) as Record<string, string>;
@@ -65,16 +79,28 @@ async function openBundle({ key }: Config): Promise<Bundle | null> {
       Object.entries(files).map(([name, data]) => [name, Buffer.from(data, "base64")]),
     );
   } catch {
-    console.error("habitat: HABITAT_KEY does not open the sealed page. The page stays off.");
+    console.error(`protected pages: PROTECTED_KEY does not open "${page}". It stays off.`);
     return null;
   }
 }
 
-/** Whether the page can be served at all. */
-export async function habitatReady(): Promise<boolean> {
-  if (!config) return false;
-  bundle ??= openBundle(config);
-  return (await bundle) !== null;
+/** The gate only answers when the server has both settings. */
+export const protectedPagesOn = config !== null;
+
+async function getBundle(page: string): Promise<Bundle | null> {
+  if (!config) return null;
+  const known = bundles.get(page);
+  if (known) return known;
+  const opening = openBundle(config, page);
+  bundles.set(page, opening);
+  // Any address can be asked for, so only real pages are remembered.
+  if ((await opening) === null) bundles.delete(page);
+  return opening;
+}
+
+/** Whether a page exists and can be served. */
+export async function hasPage(page: string): Promise<boolean> {
+  return (await getBundle(page)) !== null;
 }
 
 /** The PIN is part of the signature, so changing it closes every session. */
@@ -83,7 +109,7 @@ function sessionMac(settings: Config, expires: string): Buffer {
 }
 
 export function createSession(now = Date.now()): string {
-  if (!config) throw new Error("habitat is off");
+  if (!config) throw new Error("protected pages are off");
   const expires = String(Math.floor(now / 1000) + SESSION_SECONDS);
   return `${expires}.${sessionMac(config, expires).toString("base64url")}`;
 }
@@ -159,10 +185,13 @@ export const PRIVATE_HEADERS = {
   "X-Robots-Tag": "noindex, nofollow, noarchive",
 };
 
-/** One file of the page. Call it only after `hasSession`. */
-export async function habitatFile(name: string, request: Request): Promise<Response | null> {
-  if (!(await habitatReady())) return null;
-  const packed = (await bundle)?.get(name);
+/** One file of a page. Call it only after `hasSession`. */
+export async function protectedFile(
+  page: string,
+  name: string,
+  request: Request,
+): Promise<Response | null> {
+  const packed = (await getBundle(page))?.get(name);
   const type = TYPES[name.split(".").pop() ?? ""];
   if (!packed || !type) return null;
 
