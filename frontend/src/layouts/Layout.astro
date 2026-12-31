@@ -19,6 +19,8 @@ interface Props {
     showHeader?: boolean;
     showFooter?: boolean;
     maxWithMd?: boolean;
+    /** Only for a protected page that needs the room, such as a 3D model. */
+    extraWide?: boolean;
     pageType?: string;
     article?: ArticleMeta;
     faq?: FaqEntry[];
@@ -34,12 +36,19 @@ const {
     showHeader = true,
     showFooter = true,
     maxWithMd = true,
+    extraWide = false,
     pageType,
     article,
     faq,
     project,
     noindex,
 } = Astro.props;
+
+const maxWidth = extraWide
+    ? "max-w-[90rem]"
+    : maxWithMd
+      ? "max-w-(--breakpoint-md)"
+      : "max-w-(--breakpoint-lg)";
 ---
 
 <!doctype html>
@@ -215,18 +224,18 @@ const {
         >
             {m.skipToContent()}
         </a>
-        {showHeader && <Header wide={!maxWithMd} />}
+        {showHeader && <Header maxWidth={maxWidth} />}
         <main
             id="main"
             tabindex="-1"
-            class={`flex flex-col px-4 sm:px-6 lg:px-8 overflow-x-clip flex-1 justify-center mx-auto gap-4 antialiased ${maxWithMd ? "max-w-(--breakpoint-md)" : "max-w-(--breakpoint-lg)"}`}
+            class={`flex flex-col px-4 sm:px-6 lg:px-8 overflow-x-clip flex-1 justify-center mx-auto gap-4 antialiased ${maxWidth}`}
         >
             <div class="human-view flex w-full flex-col gap-4">
                 <slot />
             </div>
             <MachineView />
         </main>
-        {showFooter && <Footer wide={!maxWithMd} />}
+        {showFooter && <Footer maxWidth={maxWidth} />}
     </body>
 </html>
 

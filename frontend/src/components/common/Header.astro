@@ -10,10 +10,11 @@ import { localizedPath } from "$lib/common/siteRoutes";
 import { languageIcons } from "$lib/common/languageIcons";
 
 interface Props {
-    wide?: boolean;
+    /** The width class of the page, so both line up with its content. */
+    maxWidth: string;
 }
 
-const { wide = false } = Astro.props;
+const { maxWidth } = Astro.props;
 
 let showSeparator = false;
 
@@ -45,7 +46,7 @@ const languageIcon = otherLocale === "zh" ? languageIcons.zh : languageIcons.en;
     >
         <div class="w-full">
             <div
-                class={`site-header-inner flex flex-wrap items-center justify-between gap-y-2 ${wide ? "max-w-(--breakpoint-lg)" : "max-w-(--breakpoint-md)"} mx-auto px-4 sm:px-6 lg:px-8 py-3 md:py-4`}
+                class={`site-header-inner flex flex-wrap items-center justify-between gap-y-2 ${maxWidth} mx-auto px-4 sm:px-6 lg:px-8 py-3 md:py-4`}
             >
                 <a href={`/${getLocale()}/`} class="flex min-w-0 flex-col items-start">
                     <p class="text-lg font-medium tracking-[-0.012em] text-foreground md:text-xl">

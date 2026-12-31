@@ -60,6 +60,13 @@ test.describe("protected pages", () => {
     await page.getByRole("button", { name: "Open", exact: true }).click();
     await expect(page.getByRole("heading", { name: "Sealed fixture" })).toBeVisible();
     await expect(page.locator("body")).toHaveAttribute("data-ran", "yes");
+    // The page keeps the header and footer of the site, as wide as its content.
+    const widths = await page.evaluate(() =>
+      [".site-header-inner", "main", ".site-footer-inner"].map(
+        (selector) => document.querySelector(selector)?.getBoundingClientRect().width,
+      ),
+    );
+    expect(new Set(widths).size).toBe(1);
 
     const response = await page.goto("/zh/private/sample");
     expect(response?.headers()["cache-control"]).toContain("no-store");

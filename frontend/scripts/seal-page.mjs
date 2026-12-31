@@ -1,8 +1,9 @@
 /**
  * Seals a protected page into src/assets/protected/<name>.sealed.
  *
- * The folder holds index.html and its files. The page is served at
- * /en/private/<name> and its files at /en/private/<name>/<file>.
+ * The folder holds index.html and its files. index.html is only the content of
+ * the page (its style, markup and script): the site adds its own header and
+ * footer. The page is served at /en/private/<name> and its files at /en/private/<name>/<file>.
  *
  * This repository and its images are public, so a protected page can
  * only be committed encrypted. The key lives in the server

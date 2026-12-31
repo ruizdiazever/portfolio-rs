@@ -5,10 +5,11 @@ import Social from "$lib/components/common/Social.astro";
 import { getUrls } from "$lib/common/urls";
 
 interface Props {
-    wide?: boolean;
+    /** The width class of the page, so both line up with its content. */
+    maxWidth: string;
 }
 
-const { wide = false } = Astro.props;
+const { maxWidth } = Astro.props;
 
 const urls = getUrls();
 const links = [
@@ -24,7 +25,7 @@ const links = [
 
 <footer>
     <div
-        class={`site-footer-inner mx-auto ${wide ? "max-w-(--breakpoint-lg)" : "max-w-(--breakpoint-md)"} py-8 mt-8 antialiased bg-transparent px-4 sm:px-6 lg:px-8`}
+        class={`site-footer-inner mx-auto ${maxWidth} py-8 mt-8 antialiased bg-transparent px-4 sm:px-6 lg:px-8`}
     >
         <div
             class="flex flex-col md:flex-row items-center justify-between gap-y-2"
