@@ -1,0 +1,263 @@
+---
+import { boardPaths, createBoard, type BoardSize } from "$lib/common/snake";
+import { buttonVariants } from "$lib/components/ui/button/index.js";
+import * as m from "@paraglide/messages.js";
+
+const boards = (["narrow", "wide"] satisfies BoardSize[]).map((size) => {
+    const board = createBoard(size);
+    return { size, ...board, paths: boardPaths(board) };
+});
+---
+
+<div
+    class="snake rounded-lg border border-border bg-card p-3 sm:p-4"
+    data-snake
+    data-play={m.snakePlay()}
+    data-stop={m.snakeStop()}
+    data-again={m.snakeAgain()}
+    data-over={m.snakeOver()}
+    data-clear={m.snakeClear()}
+>
+    {
+        boards.map(({ size, width, height, paths }) => (
+            <svg
+                viewBox={`0 0 ${width} ${height}`}
+                role="img"
+                aria-label={m.snakeBoard()}
+                class="w-full"
+                data-board={size}
+            >
+                <defs>
+                    <pattern id={`snake-${size}`} width="1" height="1" patternUnits="userSpaceOnUse">
+                        <path class="empty" d="M.18 .18h.64v.64h-.64z" />
+                    </pattern>
+                </defs>
+                <rect width={width} height={height} fill={`url(#snake-${size})`} />
+                {paths.levels.map((d, level) => (
+                    <path class={`level-${level}`} d={d} data-level />
+                ))}
+                <path class="body" data-body />
+                <path class="head" data-head />
+            </svg>
+        ))
+    }
+    <div class="mt-3 flex min-h-10 flex-wrap items-center justify-between gap-x-4 gap-y-2 sm:mt-4">
+        <div class="text-sm text-muted-foreground">
+            <p data-hint>{m.snakeHint()}</p>
+            <p class="tabular-nums" data-score hidden>
+                {m.snakeCount()} <span class="text-foreground" data-count>0</span>
+            </p>
+            <p role="status" data-result></p>
+        </div>
+        <button
+            type="button"
+            class={`${buttonVariants({ size: "lg" })} h-10 cursor-pointer px-4`}
+            data-toggle
+        >
+            {m.snakePlay()}
+        </button>
+    </div>
+    <noscript><style is:inline>[data-snake] [data-toggle], [data-snake] [data-hint] { display: none; }</style></noscript>
+</div>
+
+<style>
+    /* The same scale as the contribution graph: neutral until it is in use. */
+    .snake {
+        --level-0: light-dark(#8a8a8a, #62666d);
+        --level-1: light-dark(#4d4d4d, #a4a9b3);
+        --level-2: light-dark(#000000, #ffffff);
+    }
+
+    .snake.is-live {
+        --level-0: light-dark(#40c463, #006d32);
+        --level-1: light-dark(#30a14e, #26a641);
+        --level-2: light-dark(#216e39, #39d353);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .snake:hover {
+            --level-0: light-dark(#40c463, #006d32);
+            --level-1: light-dark(#30a14e, #26a641);
+            --level-2: light-dark(#216e39, #39d353);
+        }
+    }
+
+    svg {
+        touch-action: pan-y;
+    }
+
+    /* Not utilities: the global svg rule is unlayered and would beat them. */
+    [data-board="wide"] {
+        display: none;
+    }
+
+    @media (min-width: 640px) {
+        [data-board="wide"] {
+            display: block;
+        }
+
+        [data-board="narrow"] {
+            display: none;
+        }
+    }
+
+    .is-live svg {
+        touch-action: none;
+    }
+
+    path {
+        --fill: var(--secondary);
+        fill: var(--fill);
+        stroke: var(--fill);
+        stroke-width: 0.16;
+        stroke-linejoin: round;
+        transition:
+            fill 150ms ease,
+            stroke 150ms ease;
+    }
+
+    .level-0 {
+        --fill: var(--level-0);
+    }
+
+    .level-1 {
+        --fill: var(--level-1);
+    }
+
+    .level-2 {
+        --fill: var(--level-2);
+    }
+
+    .body {
+        --fill: var(--secondary-foreground);
+    }
+
+    .head {
+        --fill: var(--foreground);
+    }
+</style>
+
+<script>
+    import { boardPaths, createBoard, step, turn, type Board, type Point } from "$lib/common/snake";
+
+    const KEYS: Record<string, Point> = {
+        ArrowUp: [0, -1],
+        ArrowDown: [0, 1],
+        ArrowLeft: [-1, 0],
+        ArrowRight: [1, 0],
+    };
+    const SWIPE = 18;
+    const FRAME = { wide: 95, narrow: 120 };
+
+    function initializeSnake(root: HTMLElement) {
+        const find = <T extends Element>(selector: string) => root.querySelector<T>(selector)!;
+        const button = find<HTMLButtonElement>("[data-toggle]");
+        const hint = find<HTMLElement>("[data-hint]");
+        const score = find<HTMLElement>("[data-score]");
+        const count = find<HTMLElement>("[data-count]");
+        const result = find<HTMLElement>("[data-result]");
+        const wide = window.matchMedia("(min-width: 640px)");
+
+        let board: Board | null = null;
+        let timer = 0;
+
+        const size = () => (wide.matches ? "wide" : "narrow");
+
+        const draw = (state: Board, snake: boolean) => {
+            const svg = find<SVGSVGElement>(`[data-board="${size()}"]`);
+            const paths = boardPaths(state);
+            svg.querySelectorAll("[data-level]").forEach((path, level) =>
+                path.setAttribute("d", paths.levels[level] ?? ""),
+            );
+            svg.querySelector("[data-body]")?.setAttribute("d", snake ? paths.body : "");
+            svg.querySelector("[data-head]")?.setAttribute("d", snake ? paths.head : "");
+            count.textContent = String(state.eaten);
+        };
+
+        const run = () => {
+            window.clearInterval(timer);
+            timer = window.setInterval(tick, FRAME[size()]);
+        };
+
+        const end = (label: string | undefined) => {
+            window.clearInterval(timer);
+            board = null;
+            root.classList.remove("is-live");
+            button.textContent = label ?? "";
+        };
+
+        const tick = () => {
+            if (!board) return;
+            const state = step(board);
+            draw(board, true);
+            if (state === "playing") return;
+            result.textContent = (state === "clear" ? root.dataset.clear : root.dataset.over) ?? "";
+            end(root.dataset.again);
+        };
+
+        const play = () => {
+            board = createBoard(size());
+            root.classList.add("is-live");
+            hint.hidden = true;
+            score.hidden = false;
+            result.textContent = "";
+            button.textContent = root.dataset.stop ?? "";
+            draw(board, true);
+            run();
+        };
+
+        const stop = () => {
+            end(root.dataset.play);
+            hint.hidden = false;
+            score.hidden = true;
+            result.textContent = "";
+            draw(createBoard(size()), false);
+        };
+
+        const steer = (direction: Point) => {
+            if (!board) play();
+            if (board) turn(board, direction);
+        };
+
+        button.addEventListener("click", () => (board ? stop() : play()));
+
+        window.addEventListener("keydown", (event) => {
+            if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+            if (document.documentElement.dataset.view === "machine") return;
+            if (event.key === "Escape" && board) return stop();
+            const direction = KEYS[event.key];
+            // Up and down keep scrolling the page until a game is on.
+            if (!direction || (!board && direction[0] === 0)) return;
+            event.preventDefault();
+            steer(direction);
+        });
+
+        root.querySelectorAll("svg").forEach((svg) => {
+            let from: [number, number] | null = null;
+            svg.addEventListener("pointerdown", (event) => {
+                from = [event.clientX, event.clientY];
+            });
+            svg.addEventListener("pointermove", (event) => {
+                if (!from) return;
+                const x = event.clientX - from[0];
+                const y = event.clientY - from[1];
+                if (Math.max(Math.abs(x), Math.abs(y)) < SWIPE) return;
+                from = [event.clientX, event.clientY];
+                const horizontal = Math.abs(x) > Math.abs(y);
+                if (!board && !horizontal) return;
+                steer(horizontal ? [Math.sign(x), 0] : [0, Math.sign(y)]);
+            });
+            for (const type of ["pointerup", "pointercancel", "pointerleave"]) {
+                svg.addEventListener(type, () => (from = null));
+            }
+        });
+
+        wide.addEventListener("change", stop);
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden) window.clearInterval(timer);
+            else if (board) run();
+        });
+    }
+
+    document.querySelectorAll<HTMLElement>("[data-snake]").forEach(initializeSnake);
+</script>
