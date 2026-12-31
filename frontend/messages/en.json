@@ -211,5 +211,14 @@
   "sectionAboutHint": "Based in Rome, Italy",
   "sectionCvHint": "Experience and skills",
   "sectionContactHint": "I read every message",
-  "sectionLibraryHint": "Games, books, comics"
+  "sectionLibraryHint": "Games, books, comics",
+  "titleHabitat": "Habitat · Ever Ruiz Diaz",
+  "habitat": "Habitat",
+  "habitatIntro": "This page is private. Enter the PIN you were given to open it.",
+  "habitatPin": "PIN",
+  "habitatOpen": "Open",
+  "habitatWrong": "That PIN is not right. Check it and try again.",
+  "habitatLimited": "Too many attempts. Wait 15 minutes and try again.",
+  "habitatFailed": "The PIN could not be checked. Check your connection and try again.",
+  "habitatNoScript": "Turn on JavaScript to enter the PIN."
 }

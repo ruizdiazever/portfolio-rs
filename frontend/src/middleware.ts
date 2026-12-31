@@ -168,7 +168,10 @@ export const onRequest = defineMiddleware(async (context, next) => {
     return response;
   }
 
-  if (wantsMarkdown) {
+  // A private page keeps its own cache rules and never becomes a public format.
+  const isPrivate = response.headers.get("cache-control")?.includes("private");
+
+  if (wantsMarkdown && !isPrivate) {
     const html = await response.text();
     return markdownResponse(htmlToMarkdown(html, context.url.origin));
   }

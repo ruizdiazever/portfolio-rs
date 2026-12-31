@@ -27,6 +27,7 @@ interface Props {
     article?: ArticleMeta;
     faq?: FaqEntry[];
     project?: ProjectMeta;
+    noindex?: boolean;
 }
 
 const {
@@ -39,6 +40,7 @@ const {
     article,
     faq = [],
     project,
+    noindex = false,
 } = Astro.props;
 
 const pagePath = Astro.url.pathname
@@ -65,6 +67,7 @@ const localizedHref = (lang: string) => {
 
 const locales = pageLocales(canonicalPath.replace(/^\/(en|zh)(?=\/|$)/, ""));
 
+const robots = noindex ? "noindex, nofollow" : "index, follow";
 const ogType = article ? "article" : "website";
 const locale = getLocale() as Locale;
 const origin = Astro.site?.origin ?? seoConfig.baseURL;
@@ -235,8 +238,8 @@ const jsonLd = JSON.stringify({
 <script type="application/ld+json" set:html={jsonLd} />
 
 <!-- Robots -->
-<meta name="robots" content="index, follow" />
-<meta name="googlebot" content="index, follow" />
+<meta name="robots" content={robots} />
+<meta name="googlebot" content={robots} />
 
 <!-- Additional Meta Tags -->
 <meta name="msapplication-config" content="/browserconfig.xml" />

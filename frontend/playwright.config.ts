@@ -7,6 +7,10 @@ const webServerEnv: Record<string, string> = {
   PORT: String(PORT),
   HOST: "127.0.0.1",
   INTERNAL_API_URL: process.env.INTERNAL_API_URL ?? "http://127.0.0.1:3002",
+  // A stand-in for the private page, sealed with this throwaway key.
+  HABITAT_PIN: "246813",
+  HABITAT_KEY: "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc",
+  HABITAT_FILE: "e2e/fixtures/habitat.sealed",
 };
 // Only override when the caller has it; otherwise --env-file-if-exists=.env
 // supplies it (local runs).

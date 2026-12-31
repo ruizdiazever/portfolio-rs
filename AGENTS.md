@@ -99,6 +99,18 @@ for local runs (`PORT=4399`), because `4321` and `4322` are often taken.
 - Bind API and frontend ports to `127.0.0.1` in production; Caddy is the only
   public entry point.
 
+### Private page
+
+- `/{en,zh}/habitat` opens with a PIN that the server checks
+  (`src/common/habitat.ts`). This repository and the images are public, so the
+  page is committed only as `src/assets/habitat/habitat.sealed`, encrypted with
+  `HABITAT_KEY`. Never commit its source, its figures, the PIN or the key.
+- Without both variables every Habitat route answers 404. Keep it failing closed.
+- Send every file of the page through `habitatFile()` after `hasSession()`, and
+  keep the page out of the sitemap, the machine files and the public links.
+- To change the page, edit its private source, then run
+  `HABITAT_KEY=... node frontend/scripts/seal-habitat.mjs <folder>`.
+
 ## UI rules
 
 The full system lives in [DESIGN.md](DESIGN.md). The short version:
@@ -140,7 +152,7 @@ address, identity number or photo.
 | File | Purpose |
 | --- | --- |
 | Root `.env` | API, Redis, SMTP and email settings |
-| `frontend/.env` | Public `API_URL` and server-only `INTERNAL_API_URL`, `GITHUB_TOKEN` |
+| `frontend/.env` | Public `API_URL` and server-only `INTERNAL_API_URL`, `GITHUB_TOKEN`, `HABITAT_PIN`, `HABITAT_KEY` |
 
 Production secrets live in `/etc/portfolio/env` on the VM, mode `0600`. Never
 commit a real secret. `.env.template` files are safe examples.

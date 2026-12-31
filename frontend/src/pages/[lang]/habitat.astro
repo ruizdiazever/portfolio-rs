@@ -1,0 +1,96 @@
+---
+import Layout from "$lib/layouts/Layout.astro";
+import PageHeader from "$lib/components/common/PageHeader.astro";
+import { buttonVariants } from "$lib/components/ui/button/index.js";
+import { habitatFile, habitatReady, hasSession, PRIVATE_HEADERS, SESSION_COOKIE } from "$lib/common/habitat";
+import * as m from "@paraglide/messages.js";
+import { getLocale } from "@paraglide/runtime";
+
+if (!(await habitatReady())) {
+    return new Response(null, { status: 404 });
+}
+
+if (hasSession(Astro.cookies.get(SESSION_COOKIE)?.value)) {
+    const page = await habitatFile("index.html", Astro.request);
+    if (page) return page;
+}
+
+for (const [name, value] of Object.entries(PRIVATE_HEADERS)) {
+    Astro.response.headers.set(name, value);
+}
+---
+
+<Layout
+    title={m.titleHabitat()}
+    description={m.habitatIntro()}
+    image={new URL("/og/home.png", Astro.site).href}
+    noindex
+>
+    <div class="min-h-[60vh]">
+        <PageHeader title={m.habitat()} description={m.habitatIntro()}>
+            <form
+                class="max-w-sm space-y-2 pt-2"
+                data-pin-form
+                data-action={`/${getLocale()}/habitat/unlock`}
+                data-wrong={m.habitatWrong()}
+                data-limited={m.habitatLimited()}
+                data-failed={m.habitatFailed()}
+            >
+                <label for="pin" class="block text-sm font-medium text-foreground">
+                    {m.habitatPin()}
+                </label>
+                <div class="flex gap-2">
+                    <input
+                        id="pin"
+                        name="pin"
+                        type="password"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        maxlength="12"
+                        required
+                        aria-describedby="pin-status"
+                        class="h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 text-base tabular-nums text-foreground aria-invalid:border-destructive"
+                    />
+                    <button
+                        type="submit"
+                        class={`${buttonVariants({ size: "lg" })} h-10 shrink-0 cursor-pointer px-4`}
+                    >
+                        {m.habitatOpen()}
+                    </button>
+                </div>
+                <p id="pin-status" role="status" class="min-h-12 text-sm text-destructive"></p>
+                <noscript>
+                    <p class="text-sm text-muted-foreground">{m.habitatNoScript()}</p>
+                </noscript>
+            </form>
+        </PageHeader>
+    </div>
+</Layout>
+
+<script>
+    import { postPin } from "$lib/common/postPin";
+
+    const form = document.querySelector<HTMLFormElement>("[data-pin-form]");
+    const input = form?.querySelector("input");
+    const button = form?.querySelector("button");
+    const status = form?.querySelector("[role=status]");
+
+    form?.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (!input || !button || !status || button.disabled) return;
+        button.disabled = true;
+        status.textContent = "";
+        input.removeAttribute("aria-invalid");
+        const result = await postPin(form.dataset.action ?? "", input.value.trim());
+        if (result === "open") {
+            window.location.reload();
+            return;
+        }
+        button.disabled = false;
+        status.textContent = form.dataset[result] ?? "";
+        if (result === "wrong") {
+            input.setAttribute("aria-invalid", "true");
+            input.select();
+        }
+    });
+</script>

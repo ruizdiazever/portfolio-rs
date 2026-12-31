@@ -135,6 +135,23 @@ export default defineConfig({
         access: "secret",
         optional: false,
       }),
+      // The private page. Unset means off: its routes answer 404.
+      HABITAT_PIN: envField.string({
+        context: "server",
+        access: "secret",
+        optional: true,
+      }),
+      HABITAT_KEY: envField.string({
+        context: "server",
+        access: "secret",
+        optional: true,
+      }),
+      // Only the tests set it, to open a page of their own.
+      HABITAT_FILE: envField.string({
+        context: "server",
+        access: "secret",
+        optional: true,
+      }),
     },
   },
 });
