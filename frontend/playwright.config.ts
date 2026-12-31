@@ -7,6 +7,10 @@ const webServerEnv: Record<string, string> = {
   PORT: String(PORT),
   HOST: "127.0.0.1",
   INTERNAL_API_URL: process.env.INTERNAL_API_URL ?? "http://127.0.0.1:3002",
+  // A stand-in for the protected pages, sealed with this throwaway key.
+  PROTECTED_PIN: "246813",
+  PROTECTED_KEY: "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc",
+  PROTECTED_DIR: "e2e/fixtures/protected",
 };
 // Only override when the caller has it; otherwise --env-file-if-exists=.env
 // supplies it (local runs).

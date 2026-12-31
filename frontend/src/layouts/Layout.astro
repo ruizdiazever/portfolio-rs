@@ -23,6 +23,7 @@ interface Props {
     article?: ArticleMeta;
     faq?: FaqEntry[];
     project?: ProjectMeta;
+    noindex?: boolean;
 }
 const {
     title,
@@ -37,6 +38,7 @@ const {
     article,
     faq,
     project,
+    noindex,
 } = Astro.props;
 ---
 
@@ -83,6 +85,7 @@ const {
             article={article}
             faq={faq}
             project={project}
+            noindex={noindex}
         />
         <script is:inline>
             (() => {

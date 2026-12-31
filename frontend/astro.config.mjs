@@ -135,6 +135,23 @@ export default defineConfig({
         access: "secret",
         optional: false,
       }),
+      // The protected pages. Unset means off: their routes answer 404.
+      PROTECTED_PIN: envField.string({
+        context: "server",
+        access: "secret",
+        optional: true,
+      }),
+      PROTECTED_KEY: envField.string({
+        context: "server",
+        access: "secret",
+        optional: true,
+      }),
+      // Only the tests set it, to open pages of their own.
+      PROTECTED_DIR: envField.string({
+        context: "server",
+        access: "secret",
+        optional: true,
+      }),
     },
   },
 });

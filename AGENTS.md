@@ -99,6 +99,19 @@ for local runs (`PORT=4399`), because `4321` and `4322` are often taken.
 - Bind API and frontend ports to `127.0.0.1` in production; Caddy is the only
   public entry point.
 
+### Protected pages
+
+- `/{en,zh}/private/<name>` opens with `PROTECTED_PIN`, checked by the server
+  (`src/common/protectedPages.ts`). One PIN opens every page. This repository and
+  the images are public, so a page is committed only as
+  `src/assets/protected/<name>.sealed`, encrypted with `PROTECTED_KEY`. Never
+  commit its source, its figures, the PIN or the key.
+- Without both variables every protected route answers 404. Keep it failing closed.
+- Send every file through `protectedFile()` after `hasSession()`, and keep these
+  pages out of the sitemap, the machine files and the public links.
+- To add or change one, edit its private source, then run
+  `PROTECTED_KEY=... node frontend/scripts/seal-page.mjs <name> <folder>`.
+
 ## UI rules
 
 The full system lives in [DESIGN.md](DESIGN.md). The short version:
@@ -140,7 +153,7 @@ address, identity number or photo.
 | File | Purpose |
 | --- | --- |
 | Root `.env` | API, Redis, SMTP and email settings |
-| `frontend/.env` | Public `API_URL` and server-only `INTERNAL_API_URL`, `GITHUB_TOKEN` |
+| `frontend/.env` | Public `API_URL` and server-only `INTERNAL_API_URL`, `GITHUB_TOKEN`, `PROTECTED_PIN`, `PROTECTED_KEY` |
 
 Production secrets live in `/etc/portfolio/env` on the VM, mode `0600`. Never
 commit a real secret. `.env.template` files are safe examples.
