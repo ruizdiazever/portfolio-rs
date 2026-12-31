@@ -339,6 +339,16 @@ between `ChevronsUpDown`, `ArrowUp` and `ArrowDown`, with `reducedMotion="user"`
 Tables never force the page wider than the viewport; the table wrapper scrolls
 if necessary.
 
+### Not found
+
+The page keeps the header and footer. Its board is a contribution grid that
+spells 404, 43 by 17 cells and 21 by 19 below 640px, rendered by the server.
+It follows the contribution graph's rule: neutral until hovered or played, then
+green. Play, a left or right arrow or a sideways swipe starts Snake; up and down
+only steer once a game is on, so they still scroll the page. Escape stops it.
+Nothing moves until the reader starts it. The same page answers every unknown
+address, so its copy never says why one is missing.
+
 ### Feedback dialog
 
 Native `<dialog>` opened with `showModal()`, named with `aria-labelledby`, with

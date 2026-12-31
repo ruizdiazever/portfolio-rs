@@ -195,6 +195,24 @@ test("the 404 page keeps the language", async ({
   );
 });
 
+test("the 404 board plays Snake from the keyboard and stops", async ({ page }) => {
+  await page.goto("/en/this-page-does-not-exist");
+  await expect(
+    page.getByRole("img", { name: "A contribution graph that spells 404" }),
+  ).toBeVisible();
+
+  await page.keyboard.press("ArrowDown");
+  await expect(page.getByRole("button", { name: "Play Snake" })).toBeVisible();
+
+  await page.getByRole("button", { name: "Play Snake" }).click();
+  await page.keyboard.press("ArrowDown");
+  await expect(page.locator("[data-count]")).not.toHaveText("0");
+
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("button", { name: "Play Snake" })).toBeVisible();
+  await expect(page.locator("[data-score]")).toBeHidden();
+});
+
 test.describe("articles exist in English only", () => {
   test("the old Chinese addresses redirect", async ({ request }) => {
     for (const path of [
