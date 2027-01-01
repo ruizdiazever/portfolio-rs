@@ -214,6 +214,11 @@
         transition: none !important;
     }
 
+    /* The input covers all the PIN boxes, so the active box shows the ring. */
+    [data-pin-input-input]:focus-visible {
+        outline: none !important;
+    }
+
     body {
         @apply bg-background text-card-foreground;
         font-feature-settings:

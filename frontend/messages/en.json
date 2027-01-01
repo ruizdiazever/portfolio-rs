@@ -228,5 +228,8 @@
   "protectedWrong": "That PIN is not right. Check it and try again.",
   "protectedLimited": "Too many attempts. Wait 15 minutes and try again.",
   "protectedFailed": "The PIN could not be checked. Check your connection and try again.",
-  "protectedNoScript": "Turn on JavaScript to enter the PIN."
+  "protectedNoScript": "Turn on JavaScript to enter the PIN.",
+  "protectedHint": "6 digits. It opens when you type the last one.",
+  "protectedIncomplete": "The PIN has 6 digits. Type the ones that are missing.",
+  "protectedChecking": "Checking…"
 }

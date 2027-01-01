@@ -31,7 +31,7 @@ everything else to `portfolio:4321`. Browser API calls are same-origin.
 owns that file, so add them to its vault too.
 
 ```bash
-PROTECTED_PIN=<6 to 12 digits>
+PROTECTED_PIN=<exactly 6 digits>
 PROTECTED_KEY=<the key that sealed frontend/src/assets/protected/*.sealed>
 ```
 
