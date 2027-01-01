@@ -228,5 +228,8 @@
   "protectedWrong": "PIN 码不正确，请核对后重试。",
   "protectedLimited": "尝试次数过多，请 15 分钟后再试。",
   "protectedFailed": "暂时无法验证 PIN 码，请检查网络后重试。",
-  "protectedNoScript": "请启用 JavaScript 后输入 PIN 码。"
+  "protectedNoScript": "请启用 JavaScript 后输入 PIN 码。",
+  "protectedHint": "共 6 位数字，输完最后一位会自动打开。",
+  "protectedIncomplete": "PIN 码共 6 位数字，请补全。",
+  "protectedChecking": "正在验证…"
 }

@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { BlockList, isIP } from "node:net";
 import { gunzipSync } from "node:zlib";
 import { PROTECTED_DIR, PROTECTED_KEY, PROTECTED_PIN } from "astro:env/server";
+import { PIN_LENGTH } from "./pin";
 
 /**
  * The gate of the protected pages, /{en,zh}/private/<name>. One PIN opens all
@@ -37,8 +38,8 @@ interface Config {
 function readConfig(): Config | null {
   if (!PROTECTED_PIN && !PROTECTED_KEY) return null;
   const key = Buffer.from(PROTECTED_KEY ?? "", "base64url");
-  if (key.length !== 32 || !/^\d{6,12}$/.test(PROTECTED_PIN ?? "")) {
-    console.error("protected pages: PROTECTED_PIN needs 6 to 12 digits and PROTECTED_KEY 32 bytes. They stay off.");
+  if (key.length !== 32 || !new RegExp(`^\\d{${PIN_LENGTH}}$`).test(PROTECTED_PIN ?? "")) {
+    console.error(`protected pages: PROTECTED_PIN needs ${PIN_LENGTH} digits and PROTECTED_KEY 32 bytes. They stay off.`);
     return null;
   }
   return { pin: PROTECTED_PIN as string, key };

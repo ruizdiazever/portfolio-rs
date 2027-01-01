@@ -441,6 +441,9 @@ area. The mascot stays grayscale until its row is hovered, then shows its color.
 - Every pointer action has a keyboard path. Focus order follows DOM order.
 - Focus is never hidden under the sticky header; `scroll-padding-top` covers it.
 - Targets are at least 24px; primary mobile controls are 40px.
+- The PIN field is one input drawn as six boxes (`ui/input-otp`). The active box
+  carries the focus ring, only the last digit typed is readable, and the sixth
+  digit submits. A wrong PIN clears the boxes and keeps the focus.
 - Form fields have labels, error associations and a 3:1 boundary. Text inputs
   are at least 16px on mobile.
 - Images have dimensions and meaningful alt text. Decorative icons are

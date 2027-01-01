@@ -37,6 +37,41 @@ test.describe("protected pages", () => {
     expect(await markdown.text()).not.toMatch(SECRET);
   });
 
+  test("takes six digits and nothing else", async ({ page }) => {
+    await page.setExtraHTTPHeaders({ "X-Forwarded-For": newAddress() });
+    const sent: unknown[] = [];
+    await page.route("**/private/unlock", (route) => {
+      sent.push(route.request().postDataJSON());
+      return route.fulfill({ status: 429, json: { open: false } });
+    });
+    await page.goto("/en/private/sample");
+    const field = page.getByLabel("PIN");
+    await expect(field).toBeFocused();
+    await expect(page.locator("[data-slot=input-otp-slot]")).toHaveCount(6);
+
+    await page.keyboard.type("1a2-3");
+    await expect(field).toHaveValue("123");
+    await field.press("Enter");
+    await expect(page.getByText("The PIN has 6 digits")).toBeVisible();
+    expect(sent).toEqual([]);
+
+    await field.fill("");
+    await field.evaluate((input) => {
+      const clipboardData = new DataTransfer();
+      clipboardData.setData("text/plain", " 987-654 ");
+      input.dispatchEvent(new ClipboardEvent("paste", { bubbles: true, cancelable: true, clipboardData }));
+    });
+    await expect(page.getByText("Too many attempts")).toBeVisible();
+    await expect(field).toHaveValue("987654");
+    expect(sent).toEqual([{ pin: "987654" }]);
+
+    await page.getByRole("button", { name: "Open", exact: true }).click();
+    await expect.poll(() => sent.length).toBe(2);
+    // The message outlives the input events the component repeats.
+    await page.waitForTimeout(150);
+    await expect(page.getByText("Too many attempts")).toBeVisible();
+  });
+
   test("rejects a forged session", async ({ request }) => {
     const future = Math.floor(Date.now() / 1000) + 3_600;
     for (const value of [`${future}.`, `${future}.${"A".repeat(43)}`, "true", `${future}`]) {
@@ -52,12 +87,14 @@ test.describe("protected pages", () => {
     await page.goto("/en/private/sample");
     const field = page.getByLabel("PIN");
     await field.fill("000000");
-    await field.press("Enter");
     await expect(page.getByText("That PIN is not right")).toBeVisible();
     await expect(field).toHaveAttribute("aria-invalid", "true");
 
-    await field.fill(PIN);
-    await page.getByRole("button", { name: "Open", exact: true }).click();
+    await expect(field).toHaveValue("");
+    await expect(field).toBeFocused();
+
+    // The sixth digit sends it, without a button.
+    await page.keyboard.type(PIN);
     await expect(page.getByRole("heading", { name: "Sealed fixture" })).toBeVisible();
     await expect(page.locator("body")).toHaveAttribute("data-ran", "yes");
     // The page keeps the header and footer of the site, as wide as its content.
