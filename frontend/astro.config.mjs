@@ -38,6 +38,34 @@ export default defineConfig({
     }),
   },
   vite: {
+    environments: {
+      client: {
+        build: {
+          rolldownOptions: {
+            output: {
+              codeSplitting: {
+                // One file for the Svelte runtime and one for what the bits-ui
+                // islands share. Left alone, each new island splits them again
+                // and the home page loads one more file.
+                groups: [
+                  {
+                    name: "svelte",
+                    test: /node_modules\/svelte\//,
+                    minShareCount: 2,
+                    priority: 1,
+                  },
+                  {
+                    name: "bits-shared",
+                    test: /node_modules\/(bits-ui\/dist\/internal|svelte-toolbelt|runed)\//,
+                    minShareCount: 2,
+                  },
+                ],
+              },
+            },
+          },
+        },
+      },
+    },
     server: {
       proxy: {
         "/api": {
