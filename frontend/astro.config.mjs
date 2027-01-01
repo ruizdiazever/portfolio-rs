@@ -174,11 +174,11 @@ export default defineConfig({
         access: "secret",
         optional: true,
       }),
-      // Only the tests set it, to open pages of their own.
+      // Seen from the folder the server starts in. Only the tests change it, to open pages of their own.
       PROTECTED_DIR: envField.string({
         context: "server",
         access: "secret",
-        optional: true,
+        default: "src/assets/protected",
       }),
     },
   },
