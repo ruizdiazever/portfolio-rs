@@ -2,6 +2,9 @@
 @import "tw-animate-css";
 @import "./section-cards.css";
 
+/* Encrypted pages hold no class names, and scanning them takes minutes. */
+@source not "../assets/protected";
+
 
 @custom-variant dark (&:is(.dark *));
 

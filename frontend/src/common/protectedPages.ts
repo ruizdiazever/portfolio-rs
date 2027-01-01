@@ -9,9 +9,10 @@ import { PIN_LENGTH } from "./pin";
 /**
  * The gate of the protected pages, /{en,zh}/private/<name>. One PIN opens all
  * of them. The repository and the images are public, so each page only exists
- * here encrypted, as src/assets/protected/<name>.sealed: without PROTECTED_KEY
- * and PROTECTED_PIN in the server environment there is nothing to serve, and
- * every protected route answers 404.
+ * here encrypted, as src/assets/protected/<name>.sealed. The server reads them
+ * from disk, because megabytes of text do not belong in its code. Without
+ * PROTECTED_KEY and PROTECTED_PIN in the server environment there is nothing to
+ * serve, and every protected route answers 404.
  */
 
 export const SESSION_COOKIE = "__Host-protected";
@@ -52,22 +53,24 @@ function mac(settings: Config, value: string): Buffer {
 }
 
 type Bundle = Map<string, Buffer>;
+/** The pages opened last. The server has little memory and a page can weigh several megabytes. */
+const MAX_OPEN = 4;
 const bundles = new Map<string, Promise<Bundle | null>>();
-
-const sealedPages = import.meta.glob<string>("../assets/protected/*.sealed", {
-  query: "?raw",
-  import: "default",
-});
+/** Opening a page takes several times its size for a moment, so they open one by one. */
+let lastOpening: Promise<unknown> = Promise.resolve();
 
 async function readSealed(page: string): Promise<string | null> {
   if (!/^[a-z0-9-]{1,64}$/.test(page)) return null;
-  if (PROTECTED_DIR) {
-    return readFile(join(PROTECTED_DIR, `${page}.sealed`), "utf8").catch(() => null);
-  }
-  return (await sealedPages[`../assets/protected/${page}.sealed`]?.()) ?? null;
+  return readFile(join(PROTECTED_DIR, `${page}.sealed`), "utf8").catch(() => null);
 }
 
-async function openBundle({ key }: Config, page: string): Promise<Bundle | null> {
+function openBundle(settings: Config, page: string): Promise<Bundle | null> {
+  const opening = lastOpening.then(() => unseal(settings, page));
+  lastOpening = opening;
+  return opening;
+}
+
+async function unseal({ key }: Config, page: string): Promise<Bundle | null> {
   const text = await readSealed(page);
   if (text === null) return null;
   try {
@@ -91,12 +94,12 @@ export const protectedPagesOn = config !== null;
 
 async function getBundle(page: string): Promise<Bundle | null> {
   if (!config) return null;
-  const known = bundles.get(page);
-  if (known) return known;
-  const opening = openBundle(config, page);
+  const opening = bundles.get(page) ?? openBundle(config, page);
+  bundles.delete(page);
   bundles.set(page, opening);
   // Any address can be asked for, so only real pages are remembered.
   if ((await opening) === null) bundles.delete(page);
+  else if (bundles.size > MAX_OPEN) bundles.delete(bundles.keys().next().value as string);
   return opening;
 }
 

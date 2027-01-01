@@ -111,6 +111,9 @@ for local runs (`PORT=4399`), because `4321` and `4322` are often taken.
   pages out of the sitemap, the machine files and the public links.
 - The site puts its own header and footer around the sealed `index.html`, which is
   only content. They use the `extraWide` layout; no other page does.
+- The server reads the sealed files from disk (`PROTECTED_DIR`), one at a time, and
+  keeps the last four open: production has 256 MB. Split a heavy page into several
+  (`habitat-walk-1` to `-7` are the rooms of `habitat`).
 - To add or change one, edit its private source, then run
   `PROTECTED_KEY=... node frontend/scripts/seal-page.mjs <name> <folder>`.
 
